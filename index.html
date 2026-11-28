@@ -79,7 +79,7 @@
       padding: 0 24px;
     }
 
-    /* Floating Pill Navigation (inspiriert vom Referenzbild) */
+    /* Floating Pill Navigation */
     .nav-wrapper {
       position: sticky;
       top: 22px;
@@ -164,15 +164,20 @@
       padding: 12px 26px;
       border-radius: 999px;
       border: 1px solid var(--ink-primary);
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       cursor: pointer;
     }
 
-    .btn-pill:hover {
+    .btn-pill:hover:not(:disabled) {
       background-color: #262626;
       border-color: #262626;
       transform: translateY(-1px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-pill:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
 
     .btn-pill-outline {
@@ -227,7 +232,7 @@
       flex-wrap: wrap;
     }
 
-    /* Section Base (ohne Trennlinien) */
+    /* Section Base */
     section {
       padding: 88px 0;
     }
@@ -431,7 +436,7 @@
       font-size: 0.96rem;
     }
 
-    /* Über uns / Philosophie (Abhaya Libre & Abyssinica SIL im Einsatz) */
+    /* Über uns / Philosophie */
     .about-box {
       background: var(--bg-surface);
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -538,11 +543,16 @@
       background: #ffffff;
     }
 
+    .honeypot {
+      display: none !important;
+    }
+
     .form-status {
       margin-top: 16px;
       font-size: 0.95rem;
       color: var(--ink-primary);
       display: none;
+      text-align: center;
     }
 
     /* Footer */
@@ -907,7 +917,10 @@
           </p>
         </div>
 
-        <form id="contactForm" class="form-grid">
+        <form id="contactForm" class="form-grid" action="https://formspree.io/f/xaeolddk" method="POST">
+          <!-- Unsichtbares Honeypot-Feld gegen Bots -->
+          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" />
+
           <div class="form-group">
             <label for="name">Dein Name</label>
             <input type="text" id="name" name="name" placeholder="Vor- und Nachname" required />
@@ -921,10 +934,10 @@
           <div class="form-group full">
             <label for="service">Gewünschter Schwerpunkt</label>
             <select id="service" name="service">
-              <option value="Komplette Webseite">Neue Webseite (Konzept, Design & Umsetzung)</option>
-              <option value="Relaunch">Relaunch einer bestehenden Webseite</option>
-              <option value="Landingpage">Fokussierte Landingpage</option>
-              <option value="Betreuung">Technische Optimierung & Pflege</option>
+              <option value="Neue Webseite (Konzept, Design & Umsetzung)">Neue Webseite (Konzept, Design & Umsetzung)</option>
+              <option value="Relaunch einer bestehenden Webseite">Relaunch einer bestehenden Webseite</option>
+              <option value="Fokussierte Landingpage">Fokussierte Landingpage</option>
+              <option value="Technische Optimierung & Pflege">Technische Optimierung & Pflege</option>
             </select>
           </div>
 
@@ -934,8 +947,8 @@
           </div>
 
           <div class="form-group full" style="align-items: center; margin-top: 8px;">
-            <button type="submit" class="btn-pill" style="min-width: 240px;">Anfrage absenden</button>
-            <p id="formStatus" class="form-status">Vielen Dank! Deine Anfrage wurde erfolgreich vorbereitet.</p>
+            <button type="submit" id="submitBtn" class="btn-pill" style="min-width: 240px;">Anfrage absenden</button>
+            <p id="formStatus" class="form-status" role="status"></p>
           </div>
         </form>
       </div>
@@ -978,14 +991,46 @@
       });
     });
 
-    // Kontaktformular Feedback
+    // Echter Kontaktformular-Versand via Formspree (AJAX)
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      formStatus.style.display = 'block';
-      contactForm.reset();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet…';
+      formStatus.style.display = 'none';
+
+      const data = new FormData(contactForm);
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: contactForm.method,
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          formStatus.textContent = 'Vielen Dank! Deine Anfrage wurde erfolgreich gesendet.';
+          formStatus.style.display = 'block';
+          contactForm.reset();
+        } else {
+          const result = await response.json();
+          if (result.errors) {
+            formStatus.textContent = result.errors.map(err => err.message).join(', ');
+          } else {
+            formStatus.textContent = 'Beim Senden ist ein Fehler aufgetreten. Bitte versuche es erneut.';
+          }
+          formStatus.style.display = 'block';
+        }
+      } catch (error) {
+        formStatus.textContent = 'Netzwerkfehler. Bitte prüfe deine Internetverbindung.';
+        formStatus.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Anfrage absenden';
+      }
     });
 
     // Fixierter Nach-oben-Button ein-/ausblenden & sanft scrollen
