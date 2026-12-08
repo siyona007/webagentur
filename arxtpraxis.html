@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praxis Dr. med. Elena Bergmann | Innere Medizin & Hausärztliche Versorgung</title>
+    <meta name="description" content="Praxis Dr. med. Elena Bergmann: Moderne hausärztliche und internistische Versorgung, Vorsorgeuntersuchungen, Diagnostik und digitale Terminvereinbarung.">
+    
+    <!-- Google Fonts: Rein serifenlose Kombination aus Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        med: {
+                            white: '#FFFFFF',
+                            clinical: '#F8FAFC',
+                            surface: '#F1F5F9',
+                            border: '#E2E8F0',
+                            ink: '#0F172A',
+                            slate: '#475569',
+                            muted: '#64748B',
+                            teal: '#0F766E',
+                            tealHover: '#115E59',
+                            tealSoft: '#F0FDFA',
+                            tealBorder: '#CCFBF1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-med-white text-med-ink selection:bg-med-teal selection:text-white">
+
+    <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
+    <div class="bg-med-clinical border-b border-med-border py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide text-med-muted">
+            <a href="mockup.html" class="hover:text-med-teal transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-med-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Medizinisches Emblem & Praxisname -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-med-tealSoft border border-med-tealBorder flex items-center justify-center text-med-teal transition-colors group-hover:bg-med-teal group-hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display text-sm sm:text-base font-bold tracking-tight text-med-ink leading-none">
+                        Praxis Dr. med. Bergmann
+                    </span>
+                    <span class="text-[11px] font-medium text-med-muted mt-1">
+                        Innere Medizin & Hausärztliche Versorgung
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-med-slate">
+                <a href="#leistungen" class="hover:text-med-teal transition-colors">Leistungen</a>
+                <a href="#praxis" class="hover:text-med-teal transition-colors">Praxis & Team</a>
+                <a href="#sprechzeiten" class="hover:text-med-teal transition-colors">Sprechzeiten</a>
+                <a href="#termin" class="ml-2 px-5 py-2.5 rounded-lg bg-med-teal text-white text-[13px] font-semibold hover:bg-med-tealHover transition-colors shadow-xs">
+                    Termin vereinbaren
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-med-ink hover:bg-med-surface focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-med-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#leistungen" class="mobile-nav-link block py-2.5 text-sm font-medium text-med-ink border-b border-med-border">Leistungen</a>
+            <a href="#praxis" class="mobile-nav-link block py-2.5 text-sm font-medium text-med-ink border-b border-med-border">Praxis & Team</a>
+            <a href="#sprechzeiten" class="mobile-nav-link block py-2.5 text-sm font-medium text-med-ink border-b border-med-border">Sprechzeiten</a>
+            <div class="pt-2">
+                <a href="#termin" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-med-teal text-white text-sm font-semibold hover:bg-med-tealHover transition-colors">
+                    Online Termin vereinbaren
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-14 pb-20 sm:pt-20 sm:pb-24 bg-med-white border-b border-med-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                
+                <!-- Linke Spalte: Serifenlose, präzise Typografie -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-med-tealSoft border border-med-tealBorder mb-6">
+                        <span class="w-2 h-2 rounded-full bg-med-teal"></span>
+                        <span class="text-xs font-semibold tracking-wide text-med-teal">
+                            Alle gesetzlichen und privaten Kassen
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold text-med-ink leading-[1.12] tracking-tight mb-6">
+                        Moderne Medizin mit Zeit für eine fundierte Diagnose.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-med-slate leading-relaxed max-w-2xl mb-9 font-normal">
+                        In unserer Praxis verbinden wir präzise internistische Diagnostik mit einer strukturierten, persönlichen Betreuung. Kurze Wartezeiten, verständliche Aufklärung und digitale Services stehen bei uns an erster Stelle.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#termin" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-med-teal text-white text-sm font-semibold hover:bg-med-tealHover transition-colors shadow-xs">
+                            Termin online anfragen
+                        </a>
+                        <a href="#sprechzeiten" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white text-med-ink border border-med-border text-sm font-semibold hover:border-med-ink transition-colors">
+                            Sprechzeiten & Akutsprechstunde
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Helles, klinisches Praxisbild -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-med-border bg-med-clinical aspect-[4/3] lg:aspect-[4/4.2] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1100&q=85" 
+                            alt="Heller, moderner Behandlungsraum der Arztpraxis" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <!-- Kompakte Info-Leiste unten -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm border border-med-border rounded-xl px-4 py-3.5 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-med-ink">Akutsprechstunde täglich</p>
+                                <p class="text-[11px] text-med-muted mt-0.5">Montag bis Freitag · 08:00 bis 09:30 Uhr</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-med-tealSoft text-med-teal text-[11px] font-semibold">
+                                Geöffnet
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3 Schnelle Patienten-Services -->
+            <div class="mt-16 pt-8 border-t border-med-border grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-med-surface flex items-center justify-center text-med-teal font-display font-bold text-xs shrink-0">
+                        01
+                    </div>
+                    <div>
+                        <p class="font-display text-sm font-bold text-med-ink">Digitale Terminvergabe</p>
+                        <p class="text-xs text-med-muted mt-1 leading-relaxed">Buchen Sie Vorsorge oder Kontrolltermine rund um die Uhr ohne Warteschleife.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-med-surface flex items-center justify-center text-med-teal font-display font-bold text-xs shrink-0">
+                        02
+                    </div>
+                    <div>
+                        <p class="font-display text-sm font-bold text-med-ink">Moderne Diagnostik</p>
+                        <p class="text-xs text-med-muted mt-1 leading-relaxed">Ultraschall, Ruhe und Belastungs EKG, Lungenfunktion und eigenes Praxislabor.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-med-surface flex items-center justify-center text-med-teal font-display font-bold text-xs shrink-0">
+                        03
+                    </div>
+                    <div>
+                        <p class="font-display text-sm font-bold text-med-ink">Barrierefreie Praxis</p>
+                        <p class="text-xs text-med-muted mt-1 leading-relaxed">Aufzug im Haus, ebenerdiger Zugang und gute Anbindung an öffentliche Verkehrsmittel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MEDIZINISCHE LEISTUNGEN ==================== -->
+    <section id="leistungen" class="py-20 sm:py-28 bg-med-clinical border-b border-med-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-semibold uppercase tracking-widest text-med-teal mb-2.5">
+                    Medizinisches Spektrum
+                </p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-med-ink tracking-tight mb-4">
+                    Unsere Schwerpunkte für Ihre Gesundheit.
+                </h2>
+                <p class="text-sm sm:text-base text-med-slate leading-relaxed">
+                    Von der regelmäßigen Gesundheitsvorsorge bis zur Abklärung komplexer internistischer Beschwerden begleiten wir Sie nach aktuellen medizinischen Leitlinien.
+                </p>
+            </div>
+
+            <!-- Klinische, strukturierte Leistungsliste -->
+            <div class="border-t border-med-border divide-y divide-med-border">
+                
+                <!-- Leistung 01 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-4">
+                        <span class="text-xs font-semibold text-med-teal block mb-1">01 · Prävention</span>
+                        <h3 class="font-display text-xl font-bold text-med-ink">
+                            Vorsorge & Check Up
+                        </h3>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-sm text-med-slate leading-relaxed">
+                            Umfassende Gesundheitsuntersuchungen zur Früherkennung von Herz Kreislauf Erkrankungen, Stoffwechselstörungen und Diabetes einschließlich ausführlicher Blutbildanalyse und Impfberatung.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Leistung 02 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-4">
+                        <span class="text-xs font-semibold text-med-teal block mb-1">02 · Bildgebung & Funktion</span>
+                        <h3 class="font-display text-xl font-bold text-med-ink">
+                            Internistische Diagnostik
+                        </h3>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-sm text-med-slate leading-relaxed">
+                            Hochauflösende Sonographie der Bauchorgane und Schilddrüse, Ruhe EKG, Langzeit Blutdruckmessung sowie Lungenfunktionsprüfung direkt vor Ort ohne lange Überweisungswege.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Leistung 03 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-4">
+                        <span class="text-xs font-semibold text-med-teal block mb-1">03 · Langzeitbegleitung</span>
+                        <h3 class="font-display text-xl font-bold text-med-ink">
+                            Chronische Erkrankungen
+                        </h3>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-sm text-med-slate leading-relaxed">
+                            Strukturierte Behandlungsprogramme für Bluthochdruck, koronare Herzerkrankung, Asthma, COPD und Schilddrüsenerkrankungen mit regelmäßigen Kontrollintervallen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Leistung 04 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-4">
+                        <span class="text-xs font-semibold text-med-teal block mb-1">04 · Akute Hilfe</span>
+                        <h3 class="font-display text-xl font-bold text-med-ink">
+                            Hausärztliche Akutversorgung
+                        </h3>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="text-sm text-med-slate leading-relaxed">
+                            Schnelle medizinische Abklärung bei akuten Infekten, Schmerzen oder plötzlichen Beschwerden während unserer täglichen Akutsprechstunde sowie Ausstellung elektronischer Rezepte.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRAXIS & ÄRZTLICHE LEITUNG ==================== -->
+    <section id="praxis" class="py-20 sm:py-28 bg-med-white border-b border-med-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Linke Spalte: Ärztin Bild -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-med-border bg-med-clinical aspect-[4/5]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85" 
+                            alt="Dr. med. Elena Bergmann, Fachärztin für Innere Medizin" 
+                            class="w-full h-full object-cover object-top"
+                        >
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Vorstellung -->
+                <div class="lg:col-span-7">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-med-teal mb-2.5">
+                        Ärztliche Leitung
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-med-ink tracking-tight mb-2">
+                        Dr. med. Elena Bergmann
+                    </h2>
+                    <p class="text-sm font-medium text-med-muted mb-6">
+                        Fachärztin für Innere Medizin · Zusatzbezeichnung Notfallmedizin
+                    </p>
+
+                    <div class="space-y-4 text-sm sm:text-base text-med-slate leading-relaxed mb-8">
+                        <p>
+                            Nach langjähriger klinischer Tätigkeit in der Kardiologie und Allgemeinen Inneren Medizin habe ich diese Praxis mit dem Anspruch gegründet, universitäre Diagnostik und persönliche Zuwendung unter einem Dach zu vereinen.
+                        </p>
+                        <p>
+                            Gemeinsam mit meinem erfahrenen Team aus medizinischen Fachangestellten sorge ich dafür, dass Sie sich vom Empfang bis zur Befundbesprechung gut aufgehoben und transparent informiert fühlen.
+                        </p>
+                    </div>
+
+                    <!-- Qualifikations-Fakten -->
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-med-border text-xs">
+                        <div>
+                            <dt class="text-med-muted mb-0.5">Mitgliedschaften</dt>
+                            <dd class="font-semibold text-med-ink">Deutsche Gesellschaft für Innere Medizin</dd>
+                        </div>
+                        <div>
+                            <dt class="text-med-muted mb-0.5">Sprachen in der Praxis</dt>
+                            <dd class="font-semibold text-med-ink">Deutsch, Englisch, Französisch</dd>
+                        </div>
+                    </dl>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPRECHZEITEN & ANFAHRT ==================== -->
+    <section id="sprechzeiten" class="py-20 sm:py-24 bg-med-clinical border-b border-med-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Sprechzeiten Tabelle -->
+                <div class="lg:col-span-7">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-med-teal mb-2.5">
+                        Erreichbarkeit
+                    </p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-med-ink tracking-tight mb-6">
+                        Unsere Sprechzeiten
+                    </h2>
+
+                    <div class="bg-white border border-med-border rounded-xl divide-y divide-med-border text-sm">
+                        <div class="px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-medium text-med-ink">Montag</span>
+                            <span class="text-med-slate">08:00 – 13:00 Uhr & 15:00 – 18:00 Uhr</span>
+                        </div>
+                        <div class="px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-medium text-med-ink">Dienstag</span>
+                            <span class="text-med-slate">08:00 – 13:00 Uhr & 15:00 – 19:00 Uhr</span>
+                        </div>
+                        <div class="px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-medium text-med-ink">Mittwoch</span>
+                            <span class="text-med-slate">08:00 – 13:00 Uhr</span>
+                        </div>
+                        <div class="px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-medium text-med-ink">Donnerstag</span>
+                            <span class="text-med-slate">08:00 – 13:00 Uhr & 15:00 – 18:00 Uhr</span>
+                        </div>
+                        <div class="px-5 py-3.5 flex items-center justify-between">
+                            <span class="font-medium text-med-ink">Freitag</span>
+                            <span class="text-med-slate">08:00 – 13:00 Uhr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standort & Notruf Hinweis -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-widest text-med-teal mb-2.5">
+                            Standort & Kontakt
+                        </p>
+                        <h3 class="font-display text-2xl font-bold text-med-ink tracking-tight mb-6">
+                            So finden Sie uns
+                        </h3>
+
+                        <div class="space-y-4 text-sm text-med-slate">
+                            <div>
+                                <p class="font-semibold text-med-ink">Praxis Dr. med. Elena Bergmann</p>
+                                <p>Lindenallee 44 · 14467 Potsdam</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-med-ink">Telefon & Rezepttelefon</p>
+                                <p class="text-med-teal font-medium">0331 982 41 10</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-med-ink">Anfahrt</p>
+                                <p class="text-xs leading-relaxed">
+                                    Straßenbahn Haltestelle Platz der Einheit direkt vor dem Gebäude. Parkhaus in 100 Metern Entfernung.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 rounded-xl bg-med-tealSoft border border-med-tealBorder text-xs text-med-ink leading-relaxed">
+                        <strong>Ärztlicher Bereitschaftsdienst:</strong> Außerhalb unserer Sprechzeiten erreichen Sie den bundesweiten Bereitschaftsdienst unter <strong>116 117</strong>. In lebensbedrohlichen Notfällen wählen Sie bitte <strong>112</strong>.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ONLINE TERMINVEREINBARUNG ==================== -->
+    <section id="termin" class="py-20 sm:py-28 bg-med-white">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+            <div class="text-center mb-12">
+                <p class="text-xs font-semibold uppercase tracking-widest text-med-teal mb-2.5">
+                    Terminservice
+                </p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-med-ink tracking-tight mb-3">
+                    Termin online anfragen
+                </h2>
+                <p class="text-sm sm:text-base text-med-slate">
+                    Wählen Sie Ihr Anliegen und Ihren Wunschzeitraum. Unser Praxisteam bestätigt Ihren Termin zeitnah per E-Mail oder Telefon.
+                </p>
+            </div>
+
+            <div class="bg-med-clinical border border-med-border rounded-2xl p-7 sm:p-10">
+                <form id="appointmentForm" class="space-y-5" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patientName" class="block text-xs font-semibold text-med-ink mb-2">
+                                Vorname und Nachname *
+                            </label>
+                            <input type="text" id="patientName" required placeholder="Julia Schneider"
+                                class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink placeholder-med-muted/70 focus:outline-none focus:border-med-teal transition-colors">
+                        </div>
+                        <div>
+                            <label for="patientPhone" class="block text-xs font-semibold text-med-ink mb-2">
+                                Telefonnummer für Rückfragen *
+                            </label>
+                            <input type="tel" id="patientPhone" required placeholder="0171 234 56 78"
+                                class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink placeholder-med-muted/70 focus:outline-none focus:border-med-teal transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patientEmail" class="block text-xs font-semibold text-med-ink mb-2">
+                                E-Mail Adresse *
+                            </label>
+                            <input type="email" id="patientEmail" required placeholder="name@beispiel.de"
+                                class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink placeholder-med-muted/70 focus:outline-none focus:border-med-teal transition-colors">
+                        </div>
+                        <div>
+                            <label for="insurance" class="block text-xs font-semibold text-med-ink mb-2">
+                                Versicherungsart
+                            </label>
+                            <select id="insurance"
+                                class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink focus:outline-none focus:border-med-teal transition-colors">
+                                <option value="Gesetzlich versichert">Gesetzlich versichert</option>
+                                <option value="Privat versichert / Selbstzahler">Privat versichert / Selbstzahler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="reason" class="block text-xs font-semibold text-med-ink mb-2">
+                                Grund des Besuchs
+                            </label>
+                            <select id="reason"
+                                class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink focus:outline-none focus:border-med-teal transition-colors">
+                                <option value="Allgemeine Sprechstunde">Allgemeine Sprechstunde</option>
+                                <option value="Vorsorge & Check Up">Vorsorge & Check Up</option>
+                                <option value="Ultraschall / EKG Diagnostik">Ultraschall / EKG Diagnostik</option>
+                                <option value="Impfberatung">Impfberatung</option>
+                                <option value="Folgerezept / Befundbesprechung">Folgerezept / Befundbesprechung</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="preferredTime" class="block text-xs font-semibold text-med-ink mb-2">
+                                Bevorzugte Tageszeit
+                            </label>
+                            <select id="preferredTime"
+                                class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink focus:outline-none focus:border-med-teal transition-colors">
+                                <option value="Vormittags (08:00 – 12:30 Uhr)">Vormittags (08:00 – 12:30 Uhr)</option>
+                                <option value="Nachmittags (15:00 – 18:00 Uhr)">Nachmittags (15:00 – 18:00 Uhr)</option>
+                                <option value="Flexibel">Flexibel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="notes" class="block text-xs font-semibold text-med-ink mb-2">
+                            Hinweise an das Praxisteam (optional)
+                        </label>
+                        <textarea id="notes" rows="3" placeholder="Optional: Wunschtag oder kurze Information zu Ihrem Anliegen..."
+                            class="w-full px-4 py-3 rounded-lg bg-white border border-med-border text-sm text-med-ink placeholder-med-muted/70 focus:outline-none focus:border-med-teal transition-colors"></textarea>
+                    </div>
+
+                    <div id="formError" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                        Bitte füllen Sie Ihren Namen, Ihre Telefonnummer und eine gültige E-Mail Adresse aus.
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-lg bg-med-teal text-white text-sm font-semibold hover:bg-med-tealHover transition-colors cursor-pointer">
+                        Terminwunsch absenden
+                    </button>
+                </form>
+
+                <!-- Bestätigung -->
+                <div id="formSuccess" class="hidden py-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-med-tealSoft text-med-teal mx-auto flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-med-ink mb-2">
+                        Ihre Terminanfrage ist eingegangen
+                    </h3>
+                    <p id="successText" class="text-sm text-med-slate max-w-md mx-auto leading-relaxed mb-6">
+                        Vielen Dank. Unser Empfangsteam meldet sich in Kürze mit einem konkreten Terminvorschlag bei Ihnen.
+                    </p>
+                    <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg bg-white border border-med-border text-xs font-semibold text-med-ink hover:border-med-ink transition-colors cursor-pointer">
+                        Neuen Termin anfragen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-med-clinical border-t border-med-border py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-med-border">
+                <div>
+                    <span class="font-display text-sm font-bold text-med-ink">
+                        Praxis Dr. med. Elena Bergmann
+                    </span>
+                    <span class="text-xs text-med-muted block mt-1">
+                        Innere Medizin & Hausärztliche Versorgung · Lindenallee 44 · 14467 Potsdam
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-med-slate">
+                    <a href="#leistungen" class="hover:text-med-teal transition-colors">Leistungen</a>
+                    <a href="#praxis" class="hover:text-med-teal transition-colors">Praxis & Team</a>
+                    <a href="#sprechzeiten" class="hover:text-med-teal transition-colors">Sprechzeiten</a>
+                    <a href="mockup.html" class="text-med-teal font-semibold hover:underline">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-med-muted">
+                <p>Design Beispiel von <a href="index.html" class="text-med-ink font-medium hover:underline">Twin Web Studio</a></p>
+                <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white border border-med-border text-med-ink shadow-md hover:border-med-teal hover:text-med-teal flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Terminformular Validierung & Bestätigung
+            const appointmentForm = document.getElementById('appointmentForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const successText = document.getElementById('successText');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            appointmentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('patientName').value.trim();
+                const phone = document.getElementById('patientPhone').value.trim();
+                const email = document.getElementById('patientEmail').value.trim();
+                const reason = document.getElementById('reason').value;
+
+                if (!name || !phone || !email.includes('@')) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                appointmentForm.classList.add('hidden');
+                successText.textContent = `Vielen Dank, ${name}. Ihre Anfrage für den Bereich "${reason}" ist eingegangen. Wir melden uns telefonisch unter ${phone} oder per E-Mail bei Ihnen.`;
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                appointmentForm.reset();
+                formSuccess.classList.add('hidden');
+                appointmentForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
