@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Loft am Park | Stilvolles Ferienapartment & Direktbuchung</title>
+    <meta name="description" content="Atelier Loft am Park: Lichtdurchflutetes Ferienapartment mit Südbalkon, Designküche, schnellem WLAN und persönlicher Betreuung direkt vom Gastgeber.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        stay: {
+                            chalk: '#FCFBF9',
+                            sand: '#F4EFEA',
+                            white: '#FFFFFF',
+                            border: '#E7DFD7',
+                            ink: '#24201D',
+                            umber: '#595049',
+                            muted: '#8A7F76',
+                            terra: '#C26D4F',
+                            terraDark: '#A6583D',
+                            terraSoft: '#F9EFEA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FCFBF9;
+            color: #24201D;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-stay-chalk text-stay-ink selection:bg-stay-terra selection:text-white">
+
+    <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
+    <div class="bg-stay-sand border-b border-stay-border py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide text-stay-muted">
+            <a href="mockup.html" class="hover:text-stay-terra transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-stay-chalk/95 backdrop-blur-md border-b border-stay-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Apartment Logo & Name -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-stay-terraSoft border border-stay-border flex items-center justify-center text-stay-terra transition-colors group-hover:bg-stay-terra group-hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold text-stay-ink leading-none">
+                        Atelier Loft am Park
+                    </span>
+                    <span class="text-[10px] tracking-[0.16em] uppercase text-stay-muted mt-1">
+                        Ferienapartment · Direktbuchung
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-stay-umber">
+                <a href="#galerie" class="hover:text-stay-terra transition-colors">Räume & Einblicke</a>
+                <a href="#ausstattung" class="hover:text-stay-terra transition-colors">Ausstattung</a>
+                <a href="#gastgeber" class="hover:text-stay-terra transition-colors">Gastgeber & Lage</a>
+                <a href="#buchen" class="ml-2 px-5 py-2.5 rounded-xl bg-stay-terra text-white text-[13px] font-medium tracking-wide hover:bg-stay-terraDark transition-colors">
+                    Aufenthalt buchen
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-stay-ink hover:bg-stay-sand focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-stay-chalk border-b border-stay-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#galerie" class="mobile-nav-link block py-2.5 text-base font-medium text-stay-ink border-b border-stay-border/70">Räume & Einblicke</a>
+            <a href="#ausstattung" class="mobile-nav-link block py-2.5 text-base font-medium text-stay-ink border-b border-stay-border/70">Ausstattung</a>
+            <a href="#gastgeber" class="mobile-nav-link block py-2.5 text-base font-medium text-stay-ink border-b border-stay-border/70">Gastgeber & Lage</a>
+            <div class="pt-2">
+                <a href="#buchen" class="mobile-nav-link block w-full text-center py-3 rounded-xl bg-stay-terra text-white text-sm font-medium hover:bg-stay-terraDark transition-colors">
+                    Aufenthalt buchen
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO & RAUMGALERIE ==================== -->
+    <section id="galerie" class="pt-12 pb-20 sm:pt-16 sm:pb-24 bg-stay-chalk border-b border-stay-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            
+            <!-- Kopfbereich mit Bewertung & Eckdaten -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2.5 mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-stay-terraSoft text-stay-terra text-xs font-semibold">
+                            ★ 4,96 (84 Bewertungen)
+                        </span>
+                        <span class="text-xs font-medium text-stay-muted">
+                            Superhost · Potsdam Holländisches Viertel
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold text-stay-ink leading-[1.08] tracking-tight mb-4">
+                        Lichtdurchflutetes Altbau Loft mit Südbalkon und Blick ins Grüne.
+                    </h1>
+                    <p class="text-sm sm:text-base text-stay-umber">
+                        Bis zu 4 Gäste · 2 Schlafzimmer · 78 m² Wohnfläche · Eigener Arbeitsplatz & Espressomaschine
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <a href="#buchen" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-stay-ink text-white text-sm font-medium hover:bg-stay-terra transition-colors">
+                        Direkt ohne Portalgebühr anfragen
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kuratierte Foto Collage (1 Großes Hauptbild + 2 Detailbilder) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-stay-border bg-stay-sand aspect-[16/10]">
+                    <img 
+                        src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1300&q=85" 
+                        alt="Heller Wohnbereich des Atelier Lofts mit hohen Decken und Naturholz" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
+                    <div class="rounded-2xl overflow-hidden border border-stay-border bg-stay-sand aspect-[16/10] lg:aspect-auto lg:h-full">
+                        <img 
+                            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=85" 
+                            alt="Gemütliches Schlafzimmer mit Leinenbettwäsche" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-stay-border bg-stay-sand aspect-[16/10] lg:aspect-auto lg:h-full">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" 
+                            alt="Moderne offene Wohnküche mit Essbereich" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== BESCHREIBUNG & AUSSTATTUNG ==================== -->
+    <section id="ausstattung" class="py-20 sm:py-28 bg-stay-white border-b border-stay-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Linke Spalte: Wohngefühl -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-stay-terra mb-3">
+                        Über die Unterkunft
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stay-ink leading-tight mb-6">
+                        Ankommen, durchatmen und sich sofort wie zu Hause fühlen.
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base text-stay-umber leading-relaxed">
+                        <p>
+                            Im dritten Obergeschoss eines liebevoll sanierten Altbaus erwartet Sie unser ruhig gelegenes Loft. Große Sprossenfenster, aufgearbeitete Holzdielen und ausgewählte Designklassiker schaffen eine warme, unaufgeregte Atmosphäre.
+                        </p>
+                        <p>
+                            Starten Sie den Tag mit einem frisch gebrühten Espresso auf dem sonnigen Südbalkon, erkunden Sie zu Fuß die historischen Cafés und Gassen der Innenstadt oder nutzen Sie den separaten Schreibtisch für konzentriertes Arbeiten im Homeoffice.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Strukturierte Ausstattungsliste -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-stay-terra mb-3">
+                        Inklusive Ausstattung
+                    </p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-stay-ink mb-6">
+                        Alles für einen entspannten Aufenthalt.
+                    </h3>
+
+                    <div class="border-t border-stay-border divide-y divide-stay-border text-sm">
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <span class="font-medium text-stay-ink">Schlafen & Komfort</span>
+                            <span class="text-xs text-stay-umber text-right">Kingsize Bett (180x200), Bio Leinenbettwäsche, Verdunkelung</span>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <span class="font-medium text-stay-ink">Küche & Genuss</span>
+                            <span class="text-xs text-stay-umber text-right">Siebträger Espressomaschine, Induktionsherd, Geschirrspüler</span>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <span class="font-medium text-stay-ink">Arbeiten & WLAN</span>
+                            <span class="text-xs text-stay-umber text-right">Glasfaser Internet (250 Mbit), Schreibtisch & Monitoranschluss</span>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <span class="font-medium text-stay-ink">Check In & Flexibilität</span>
+                            <span class="text-xs text-stay-umber text-right">Kontaktloser Schlüssel Safe ab 15:00 Uhr oder persönliche Begrüßung</span>
+                        </div>
+                        <div class="py-4 flex items-center justify-between gap-4">
+                            <span class="font-medium text-stay-ink">Extras inklusive</span>
+                            <span class="text-xs text-stay-umber text-right">Zwei City Fahrräder im Innenhof, Handtücher & Endreinigung</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GASTGEBER & NACHBARSCHAFT ==================== -->
+    <section id="gastgeber" class="py-20 sm:py-24 bg-stay-chalk border-b border-stay-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Gastgeber Porträt -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-stay-border bg-stay-sand aspect-[4/4.2]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" 
+                            alt="Gastgeberin Sophie Richter" 
+                            class="w-full h-full object-cover object-top"
+                        >
+                    </div>
+                </div>
+
+                <!-- Gastgeber Vorstellung & Lage -->
+                <div class="lg:col-span-7">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-stay-terra mb-3">
+                        Ihre Gastgeberin
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stay-ink mb-4">
+                        Persönliche Tipps von Sophie.
+                    </h2>
+                    <p class="text-sm sm:text-base text-stay-umber leading-relaxed mb-8">
+                        Hallo und herzlich willkommen! Als Architektin habe ich dieses Apartment mit viel Liebe zum Detail selbst eingerichtet. Bei Ihrer Ankunft liegt mein persönlicher Stadtguide mit den besten Bäckereien, kleinen Galerien und ruhigen Badeplätzen am See für Sie bereit.
+                    </p>
+
+                    <div class="pt-6 border-t border-stay-border grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-stay-ink">3 Min. zu Fuß</p>
+                            <p class="text-stay-muted mt-0.5">Cafés, Wochenmarkt und Boutiquen</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-stay-ink">10 Min. zu Fuß</p>
+                            <p class="text-stay-muted mt-0.5">Schlosspark Sanssouci & Uferpromenade</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-stay-ink">100 Prozent</p>
+                            <p class="text-stay-muted mt-0.5">Antwortrate innerhalb einer Stunde</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DIREKTBUCHUNG & PREISRECHNER ==================== -->
+    <section id="buchen" class="py-20 sm:py-28 bg-stay-sand/70">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Linke Spalte: Transparente Preisübersicht -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-semibold tracking-[0.16em] uppercase text-stay-terra mb-3">
+                            Direkt buchen & sparen
+                        </p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-stay-ink leading-tight mb-6">
+                            Wunschtermin direkt anfragen.
+                        </h2>
+                        <p class="text-sm sm:text-base text-stay-umber leading-relaxed mb-8">
+                            Bei einer Buchung direkt über unsere Website entfallen sämtliche Vermittlungsgebühren externer Buchungsportale. Ab 5 Nächten gewähren wir automatisch 10 Prozent Langzeitrabatt.
+                        </p>
+
+                        <!-- Dynamische Preisübersicht -->
+                        <div class="bg-stay-white border border-stay-border rounded-2xl p-6 space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-stay-umber">135 € × <span id="nightsDisplay">3</span> Nächte</span>
+                                <span id="subtotalDisplay" class="font-medium text-stay-ink">405 €</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-stay-umber">Endreinigung & Wäschepaket</span>
+                                <span class="font-medium text-stay-ink">45 €</span>
+                            </div>
+                            <div class="flex items-center justify-between text-stay-terra text-xs">
+                                <span>Portal Servicegebühr</span>
+                                <span class="font-semibold">0 € (Direktbucher Vorteil)</span>
+                            </div>
+                            <div class="pt-3 border-t border-stay-border flex items-baseline justify-between">
+                                <span class="font-semibold text-stay-ink">Geschätzter Gesamtpreis</span>
+                                <span id="totalDisplay" class="font-serif text-2xl font-semibold text-stay-ink">450 €</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-stay-border">
+                        <p class="text-xs text-stay-muted leading-relaxed">
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-stay-terra font-medium hover:underline">Twin Web Studio</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Anfrageformular -->
+                <div class="lg:col-span-7">
+                    <div class="bg-stay-white border border-stay-border rounded-2xl p-7 sm:p-10 shadow-xs">
+                        <h3 class="font-serif text-2xl font-semibold text-stay-ink mb-1">
+                            Aufenthalt unverbindlich anfragen
+                        </h3>
+                        <p class="text-xs text-stay-muted mb-7">
+                            Kostenfreie Stornierung bis 7 Tage vor Anreise. Keine Vorauszahlung bei Anfrage nötig.
+                        </p>
+
+                        <form id="airbnbForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="guestName" class="block text-xs font-semibold text-stay-ink mb-2">
+                                        Ihr Name *
+                                    </label>
+                                    <input type="text" id="guestName" required placeholder="Lukas Berg"
+                                        class="w-full px-4 py-3 rounded-xl bg-stay-chalk border border-stay-border text-sm text-stay-ink placeholder-stay-muted/70 focus:outline-none focus:bg-white focus:border-stay-terra transition-colors">
+                                </div>
+                                <div>
+                                    <label for="guestEmail" class="block text-xs font-semibold text-stay-ink mb-2">
+                                        E-Mail Adresse *
+                                    </label>
+                                    <input type="email" id="guestEmail" required placeholder="name@beispiel.de"
+                                        class="w-full px-4 py-3 rounded-xl bg-stay-chalk border border-stay-border text-sm text-stay-ink placeholder-stay-muted/70 focus:outline-none focus:bg-white focus:border-stay-terra transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nightsSelect" class="block text-xs font-semibold text-stay-ink mb-2">
+                                        Aufenthaltsdauer
+                                    </label>
+                                    <select id="nightsSelect"
+                                        class="w-full px-4 py-3 rounded-xl bg-stay-chalk border border-stay-border text-sm text-stay-ink focus:outline-none focus:bg-white focus:border-stay-terra transition-colors">
+                                        <option value="2">2 Nächte (Wochenende)</option>
+                                        <option value="3" selected>3 Nächte</option>
+                                        <option value="4">4 Nächte</option>
+                                        <option value="5">5 Nächte</option>
+                                        <option value="7">7 Nächte (1 Woche)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="travelDate" class="block text-xs font-semibold text-stay-ink mb-2">
+                                        Gewünschtes Anreisedatum *
+                                    </label>
+                                    <input type="text" id="travelDate" required placeholder="z. B. 12. Juli, 2 Erwachsene"
+                                        class="w-full px-4 py-3 rounded-xl bg-stay-chalk border border-stay-border text-sm text-stay-ink placeholder-stay-muted/70 focus:outline-none focus:bg-white focus:border-stay-terra transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="guestMessage" class="block text-xs font-semibold text-stay-ink mb-2">
+                                    Nachricht an Gastgeberin Sophie (optional)
+                                </label>
+                                <textarea id="guestMessage" rows="3" placeholder="Ungefähre Ankunftszeit, Frage zu den Fahrrädern oder Empfehlungen..."
+                                    class="w-full px-4 py-3 rounded-xl bg-stay-chalk border border-stay-border text-sm text-stay-ink placeholder-stay-muted/70 focus:outline-none focus:bg-white focus:border-stay-terra transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                                Bitte tragen Sie Ihren Namen, eine gültige E-Mail Adresse und Ihr gewünschtes Anreisedatum ein.
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-stay-terra text-white text-sm font-medium tracking-wide hover:bg-stay-terraDark transition-colors cursor-pointer">
+                                Verfügbarkeit unverbindlich anfragen
+                            </button>
+                        </form>
+
+                        <!-- Bestätigung -->
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <div class="w-12 h-12 rounded-full bg-stay-terraSoft text-stay-terra mx-auto flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl font-semibold text-stay-ink mb-2">
+                                Ihre Reiseanfrage ist eingegangen
+                            </h4>
+                            <p id="successText" class="text-sm text-stay-umber max-w-md mx-auto leading-relaxed mb-6">
+                                Vielen Dank! Sophie bestätigt Ihren Wunschtermin in Kürze persönlich per E-Mail.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-xl border border-stay-border text-xs font-medium text-stay-ink hover:border-stay-ink transition-colors cursor-pointer">
+                                Weitere Anfrage senden
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-stay-chalk border-t border-stay-border py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-stay-border">
+                <div>
+                    <span class="font-serif text-lg font-semibold text-stay-ink">
+                        Atelier Loft am Park · Ferienapartment Potsdam
+                    </span>
+                    <span class="text-xs text-stay-muted block mt-1">
+                        Mittelstraße 19 · 14467 Potsdam
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-stay-umber">
+                    <a href="#galerie" class="hover:text-stay-terra transition-colors">Räume & Einblicke</a>
+                    <a href="#ausstattung" class="hover:text-stay-terra transition-colors">Ausstattung</a>
+                    <a href="#gastgeber" class="hover:text-stay-terra transition-colors">Gastgeber & Lage</a>
+                    <a href="mockup.html" class="text-stay-terra font-semibold hover:underline">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-stay-muted">
+                <p>Design Beispiel von <a href="index.html" class="text-stay-ink font-medium hover:underline">Twin Web Studio</a></p>
+                <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-stay-white border border-stay-border text-stay-ink shadow-md hover:border-stay-terra hover:text-stay-terra flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Live Preisrechner bei Änderung der Nächte
+            const nightsSelect = document.getElementById('nightsSelect');
+            const nightsDisplay = document.getElementById('nightsDisplay');
+            const subtotalDisplay = document.getElementById('subtotalDisplay');
+            const totalDisplay = document.getElementById('totalDisplay');
+
+            nightsSelect.addEventListener('change', () => {
+                const nights = parseInt(nightsSelect.value, 10) || 3;
+                const nightlyRate = 135;
+                const cleaningFee = 45;
+                const subtotal = nights * nightlyRate;
+                const total = subtotal + cleaningFee;
+
+                nightsDisplay.textContent = nights;
+                subtotalDisplay.textContent = `${subtotal} €`;
+                totalDisplay.textContent = `${total} €`;
+            });
+
+            // 4. Buchungsformular Bestätigung
+            const airbnbForm = document.getElementById('airbnbForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const successText = document.getElementById('successText');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            airbnbForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('guestName').value.trim();
+                const email = document.getElementById('guestEmail').value.trim();
+                const date = document.getElementById('travelDate').value.trim();
+                const nights = nightsSelect.value;
+
+                if (!name || !email.includes('@') || !date) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                airbnbForm.classList.add('hidden');
+                successText.textContent = `Vielen Dank, ${name}. Ihre unverbindliche Anfrage für ${nights} Nächte (${date}) ist bei Gastgeberin Sophie eingegangen.`;
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                airbnbForm.reset();
+                nightsDisplay.textContent = '3';
+                subtotalDisplay.textContent = '405 €';
+                totalDisplay.textContent = '450 €';
+                formSuccess.classList.add('hidden');
+                airbnbForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
