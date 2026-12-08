@@ -6,10 +6,10 @@
     <title>Seehotel Kronberg | Boutique Hotel & Spa am Wasser</title>
     <meta name="description" content="Seehotel Kronberg: Stilvolle Zimmer und Suiten direkt am See, privater Spa Bereich, feine regionale Küche und persönliche Gastfreundschaft.">
     
-    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <!-- Google Fonts: Playfair Display & DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,21 +18,21 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
                     },
                     colors: {
                         hotel: {
-                            alabaster: '#FAF8F5',
-                            sand: '#F2EDE6',
+                            glacier: '#F6F8FA',
+                            ice: '#EDF2F7',
                             white: '#FFFFFF',
-                            border: '#E5DDD3',
-                            navy: '#1C2B33',
-                            slate: '#4B585F',
-                            muted: '#7B868C',
-                            brass: '#A48356',
-                            brassDark: '#876940',
-                            brassSoft: '#F5EFE7'
+                            border: '#DCE3EC',
+                            sapphire: '#0F1D2E',
+                            slate: '#425266',
+                            muted: '#738296',
+                            steel: '#3B5978',
+                            steelDark: '#273E57',
+                            steelSoft: '#EBF1F6'
                         }
                     }
                 }
@@ -42,9 +42,8 @@
 
     <style>
         body {
-            background-color: #FAF8F5;
-            color: #1C2B33;
-            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            background-color: #F6F8FA;
+            color: #0F1D2E;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -64,12 +63,12 @@
         }
     </style>
 </head>
-<body class="bg-hotel-alabaster text-hotel-navy selection:bg-hotel-brass selection:text-white">
+<body class="bg-hotel-glacier text-hotel-sapphire selection:bg-hotel-steel selection:text-white">
 
     <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
-    <div class="bg-hotel-sand border-b border-hotel-border py-2 px-5 sm:px-8">
+    <div class="bg-hotel-ice border-b border-hotel-border py-2 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide text-hotel-muted">
-            <a href="mockup.html" class="hover:text-hotel-brass transition-colors flex items-center gap-2">
+            <a href="mockup.html" class="hover:text-hotel-steel transition-colors flex items-center gap-2">
                 <span>← Zurück zur Mockup Übersicht</span>
             </a>
             <span class="hidden sm:inline">Design Konzept · Twin Web Studio</span>
@@ -77,16 +76,16 @@
     </div>
 
     <!-- ==================== STICKY HEADER ==================== -->
-    <header id="top" class="sticky top-0 z-40 bg-hotel-alabaster/95 backdrop-blur-md border-b border-hotel-border">
+    <header id="top" class="sticky top-0 z-40 bg-hotel-white/95 backdrop-blur-md border-b border-hotel-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
             
             <!-- Hotel Logo & Name -->
             <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
-                <div class="w-10 h-10 rounded-full border border-hotel-brass/60 flex items-center justify-center text-hotel-brass font-serif text-lg font-semibold transition-colors group-hover:bg-hotel-navy group-hover:text-hotel-alabaster group-hover:border-hotel-navy">
+                <div class="w-10 h-10 rounded-full border border-hotel-sapphire/25 bg-hotel-steelSoft flex items-center justify-center text-hotel-sapphire font-serif text-lg font-semibold transition-colors group-hover:bg-hotel-sapphire group-hover:text-white">
                     K
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-hotel-navy leading-none">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-hotel-sapphire leading-none">
                         Seehotel Kronberg
                     </span>
                     <span class="text-[10px] tracking-[0.2em] uppercase text-hotel-muted mt-1">
@@ -97,16 +96,16 @@
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-hotel-slate">
-                <a href="#zimmer" class="hover:text-hotel-brass transition-colors">Zimmer & Suiten</a>
-                <a href="#spa" class="hover:text-hotel-brass transition-colors">Spa & Kulinarik</a>
-                <a href="#lage" class="hover:text-hotel-brass transition-colors">Lage & Anreise</a>
-                <a href="#buchung" class="ml-2 px-5 py-2.5 rounded-lg bg-hotel-navy text-hotel-alabaster text-[13px] font-medium tracking-wide hover:bg-hotel-brass transition-colors">
+                <a href="#zimmer" class="hover:text-hotel-sapphire transition-colors">Zimmer & Suiten</a>
+                <a href="#spa" class="hover:text-hotel-sapphire transition-colors">Spa & Kulinarik</a>
+                <a href="#lage" class="hover:text-hotel-sapphire transition-colors">Lage & Anreise</a>
+                <a href="#buchung" class="ml-2 px-5 py-2.5 rounded-lg bg-hotel-sapphire text-white text-[13px] font-medium tracking-wide hover:bg-hotel-steel transition-colors">
                     Aufenthalt anfragen
                 </a>
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-hotel-navy hover:bg-hotel-sand focus:outline-none" aria-label="Menü öffnen">
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-hotel-sapphire hover:bg-hotel-ice focus:outline-none" aria-label="Menü öffnen">
                 <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
                 </svg>
@@ -117,95 +116,87 @@
         </div>
 
         <!-- Mobile Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden bg-hotel-alabaster border-b border-hotel-border px-5 pt-3 pb-6 space-y-3">
-            <a href="#zimmer" class="mobile-nav-link block py-2.5 text-base font-medium text-hotel-navy border-b border-hotel-border/70">Zimmer & Suiten</a>
-            <a href="#spa" class="mobile-nav-link block py-2.5 text-base font-medium text-hotel-navy border-b border-hotel-border/70">Spa & Kulinarik</a>
-            <a href="#lage" class="mobile-nav-link block py-2.5 text-base font-medium text-hotel-navy border-b border-hotel-border/70">Lage & Anreise</a>
+        <div id="mobileMenu" class="hidden md:hidden bg-hotel-white border-b border-hotel-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#zimmer" class="mobile-nav-link block py-2.5 text-base font-medium text-hotel-sapphire border-b border-hotel-border/70">Zimmer & Suiten</a>
+            <a href="#spa" class="mobile-nav-link block py-2.5 text-base font-medium text-hotel-sapphire border-b border-hotel-border/70">Spa & Kulinarik</a>
+            <a href="#lage" class="mobile-nav-link block py-2.5 text-base font-medium text-hotel-sapphire border-b border-hotel-border/70">Lage & Anreise</a>
             <div class="pt-2">
-                <a href="#buchung" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-hotel-navy text-hotel-alabaster text-sm font-medium hover:bg-hotel-brass transition-colors">
+                <a href="#buchung" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-hotel-sapphire text-white text-sm font-medium hover:bg-hotel-steel transition-colors">
                     Aufenthalt anfragen
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="pt-14 pb-20 sm:pt-22 sm:pb-28 bg-hotel-alabaster border-b border-hotel-border">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                
-                <!-- Linke Spalte -->
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2.5 mb-6">
-                        <span class="w-2 h-2 rounded-full bg-hotel-brass"></span>
-                        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-brass">
-                            Direkt am Ufer · 28 individuelle Zimmer
-                        </span>
-                    </div>
-
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-hotel-navy leading-[1.08] tracking-tight mb-6">
-                        Stille am Wasser, zeitlose Architektur und herzliche Gastlichkeit.
-                    </h1>
-
-                    <p class="text-base sm:text-lg text-hotel-slate leading-relaxed max-w-2xl mb-9 font-normal">
-                        Eingebettet in alte Parkbäume am Ufer des Templiner Sees erwartet Sie ein persönliches Refugium mit direktem Seezugang, großzügigem Wellnessbereich und regionaler Abendküche.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                        <a href="#buchung" class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-hotel-navy text-hotel-alabaster text-sm font-medium tracking-wide hover:bg-hotel-brass transition-colors">
-                            Verfügbarkeit prüfen
-                        </a>
-                        <a href="#zimmer" class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-hotel-white text-hotel-navy border border-hotel-border text-sm font-medium tracking-wide hover:border-hotel-navy transition-colors">
-                            Zimmer & Suiten ansehen
-                        </a>
-                    </div>
+    <!-- ==================== HERO SECTION (ÜBERSCHRIFT -> BILD OHNE BOX -> ALLGEMEINER TEXT) ==================== -->
+    <section class="pt-14 pb-20 sm:pt-20 sm:pb-24 bg-hotel-white border-b border-hotel-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            
+            <!-- 1. Überschrift ganz oben -->
+            <div class="max-w-3xl mb-10">
+                <div class="inline-flex items-center gap-2.5 mb-5">
+                    <span class="w-2 h-2 rounded-full bg-hotel-steel"></span>
+                    <span class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-steel">
+                        Direkt am Ufer · 28 individuelle Zimmer
+                    </span>
                 </div>
 
-                <!-- Rechte Spalte: Hotel Fotografie -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl overflow-hidden border border-hotel-border bg-hotel-sand aspect-[4/4.6] shadow-xs">
-                        <img 
-                            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" 
-                            alt="Boutique Hotel Terrasse und Blick aufs Wasser" 
-                            class="w-full h-full object-cover object-center"
-                        >
-                        <div class="absolute bottom-5 left-5 right-5 bg-hotel-white/95 backdrop-blur-sm border border-hotel-border rounded-xl px-5 py-4 flex items-center justify-between">
-                            <div>
-                                <p class="font-serif text-lg font-semibold text-hotel-navy">Direktbucher Vorteil</p>
-                                <p class="text-xs text-hotel-muted mt-0.5">Inklusive Frühstück am See & Spa Nutzung</p>
-                            </div>
-                            <span class="text-xs font-semibold text-hotel-brass">Ab 185 €</span>
-                        </div>
-                    </div>
-                </div>
-
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold text-hotel-sapphire leading-[1.1] tracking-tight">
+                    Stille am Wasser, zeitlose Architektur und herzliche Gastlichkeit.
+                </h1>
             </div>
+
+            <!-- 2. Foto direkt unter der Überschrift (ohne Box darin) -->
+            <div class="rounded-2xl overflow-hidden border border-hotel-border bg-hotel-ice aspect-[16/9] sm:aspect-[21/9] mb-10">
+                <img 
+                    src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85" 
+                    alt="Boutique Hotel Terrasse und Blick aufs Wasser" 
+                    class="w-full h-full object-cover object-center"
+                >
+            </div>
+
+            <!-- 3. Kleiner allgemeiner Text zum Hotel & Buttons direkt unter dem Foto -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <p class="text-base sm:text-lg text-hotel-slate leading-relaxed max-w-2xl">
+                    Eingebettet in alte Parkbäume am Ufer des Templiner Sees erwartet Sie ein persönliches Refugium mit direktem Seezugang, großzügigem Wellnessbereich und regionaler Abendküche.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
+                    <a href="#buchung" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-hotel-sapphire text-white text-sm font-medium tracking-wide hover:bg-hotel-steel transition-colors">
+                        Verfügbarkeit prüfen
+                    </a>
+                    <a href="#zimmer" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-hotel-glacier text-hotel-sapphire border border-hotel-border text-sm font-medium tracking-wide hover:border-hotel-sapphire transition-colors">
+                        Zimmer ansehen
+                    </a>
+                </div>
+            </div>
+
         </div>
     </section>
 
     <!-- ==================== ZIMMER & SUITEN ==================== -->
-    <section id="zimmer" class="py-20 sm:py-28 bg-hotel-white border-b border-hotel-border">
+    <section id="zimmer" class="py-20 sm:py-28 bg-hotel-glacier border-b border-hotel-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
                 <div class="max-w-2xl">
-                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-brass mb-3">
+                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-steel mb-3">
                         Wohnen & Rückzug
                     </p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-hotel-navy leading-tight">
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-hotel-sapphire leading-tight">
                         Unsere Zimmer und Suiten.
                     </h2>
                 </div>
                 <p class="text-sm text-hotel-slate max-w-md leading-relaxed">
-                    Natürliche Eichenböden, feine Leinenstoffe und ruhige Ausblicke in den Park oder auf das Wasser prägen jedes unserer Zimmer.
+                    Helle Naturböden, feine Stoffe und ruhige Ausblicke in den Park oder auf das Wasser prägen jedes unserer Zimmer.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-9">
                 
                 <!-- Kategorie 1 -->
-                <article class="group border border-hotel-border bg-hotel-alabaster/50 rounded-2xl overflow-hidden flex flex-col justify-between">
+                <article class="group border border-hotel-border bg-hotel-white rounded-2xl overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="aspect-[16/10] overflow-hidden bg-hotel-sand">
+                        <div class="aspect-[16/10] overflow-hidden bg-hotel-ice">
                             <img 
                                 src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=85" 
                                 alt="Parkblick Doppelzimmer im Seehotel Kronberg" 
@@ -217,7 +208,7 @@
                                 <span>28 m² · 1 bis 2 Personen</span>
                                 <span>Gartenseite</span>
                             </div>
-                            <h3 class="font-serif text-2xl font-semibold text-hotel-navy mb-2.5">
+                            <h3 class="font-serif text-2xl font-semibold text-hotel-sapphire mb-2.5">
                                 Parkblick Zimmer
                             </h3>
                             <p class="text-xs sm:text-sm text-hotel-slate leading-relaxed">
@@ -225,27 +216,27 @@
                             </p>
                         </div>
                     </div>
-                    <div class="px-7 py-5 border-t border-hotel-border bg-hotel-white flex items-center justify-between">
+                    <div class="px-7 py-5 border-t border-hotel-border bg-hotel-glacier/60 flex items-center justify-between">
                         <div>
                             <span class="text-[11px] text-hotel-muted block">Pro Nacht inkl. Frühstück</span>
-                            <span class="font-serif text-2xl font-semibold text-hotel-navy">185 €</span>
+                            <span class="font-serif text-2xl font-semibold text-hotel-sapphire">185 €</span>
                         </div>
-                        <button type="button" data-room="Parkblick Zimmer (ab 185 € / Nacht)" class="room-select-btn text-xs font-semibold uppercase tracking-wider text-hotel-brass hover:text-hotel-navy transition-colors cursor-pointer">
+                        <button type="button" data-room="Parkblick Zimmer (ab 185 € / Nacht)" class="room-select-btn text-xs font-semibold uppercase tracking-wider text-hotel-steel hover:text-hotel-sapphire transition-colors cursor-pointer">
                             Anfragen →
                         </button>
                     </div>
                 </article>
 
                 <!-- Kategorie 2 -->
-                <article class="group border-2 border-hotel-brass bg-hotel-white rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs">
+                <article class="group border-2 border-hotel-steel bg-hotel-white rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs">
                     <div>
-                        <div class="aspect-[16/10] overflow-hidden bg-hotel-sand relative">
+                        <div class="aspect-[16/10] overflow-hidden bg-hotel-ice relative">
                             <img 
                                 src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85" 
                                 alt="Seeblick Loggia Zimmer im Seehotel Kronberg" 
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             >
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-hotel-navy text-hotel-alabaster text-[10px] font-semibold uppercase tracking-widest">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-hotel-sapphire text-white text-[10px] font-semibold uppercase tracking-widest">
                                 Beliebt
                             </span>
                         </div>
@@ -254,7 +245,7 @@
                                 <span>36 m² · 2 Personen</span>
                                 <span>Direkter Seeblick</span>
                             </div>
-                            <h3 class="font-serif text-2xl font-semibold text-hotel-navy mb-2.5">
+                            <h3 class="font-serif text-2xl font-semibold text-hotel-sapphire mb-2.5">
                                 Seeblick Loggia
                             </h3>
                             <p class="text-xs sm:text-sm text-hotel-slate leading-relaxed">
@@ -262,21 +253,21 @@
                             </p>
                         </div>
                     </div>
-                    <div class="px-7 py-5 border-t border-hotel-border bg-hotel-alabaster/40 flex items-center justify-between">
+                    <div class="px-7 py-5 border-t border-hotel-border bg-hotel-steelSoft/60 flex items-center justify-between">
                         <div>
                             <span class="text-[11px] text-hotel-muted block">Pro Nacht inkl. Frühstück</span>
-                            <span class="font-serif text-2xl font-semibold text-hotel-navy">245 €</span>
+                            <span class="font-serif text-2xl font-semibold text-hotel-sapphire">245 €</span>
                         </div>
-                        <button type="button" data-room="Seeblick Loggia (ab 245 € / Nacht)" class="room-select-btn text-xs font-semibold uppercase tracking-wider text-hotel-brass hover:text-hotel-navy transition-colors cursor-pointer">
+                        <button type="button" data-room="Seeblick Loggia (ab 245 € / Nacht)" class="room-select-btn text-xs font-semibold uppercase tracking-wider text-hotel-steel hover:text-hotel-sapphire transition-colors cursor-pointer">
                             Anfragen →
                         </button>
                     </div>
                 </article>
 
                 <!-- Kategorie 3 -->
-                <article class="group border border-hotel-border bg-hotel-alabaster/50 rounded-2xl overflow-hidden flex flex-col justify-between">
+                <article class="group border border-hotel-border bg-hotel-white rounded-2xl overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="aspect-[16/10] overflow-hidden bg-hotel-sand">
+                        <div class="aspect-[16/10] overflow-hidden bg-hotel-ice">
                             <img 
                                 src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85" 
                                 alt="Kronberg Panorama Suite im Seehotel Kronberg" 
@@ -288,7 +279,7 @@
                                 <span>58 m² · Bis zu 3 Personen</span>
                                 <span>Ecklage & Terrasse</span>
                             </div>
-                            <h3 class="font-serif text-2xl font-semibold text-hotel-navy mb-2.5">
+                            <h3 class="font-serif text-2xl font-semibold text-hotel-sapphire mb-2.5">
                                 Kronberg Panorama Suite
                             </h3>
                             <p class="text-xs sm:text-sm text-hotel-slate leading-relaxed">
@@ -296,12 +287,12 @@
                             </p>
                         </div>
                     </div>
-                    <div class="px-7 py-5 border-t border-hotel-border bg-hotel-white flex items-center justify-between">
+                    <div class="px-7 py-5 border-t border-hotel-border bg-hotel-glacier/60 flex items-center justify-between">
                         <div>
                             <span class="text-[11px] text-hotel-muted block">Pro Nacht inkl. Frühstück</span>
-                            <span class="font-serif text-2xl font-semibold text-hotel-navy">340 €</span>
+                            <span class="font-serif text-2xl font-semibold text-hotel-sapphire">340 €</span>
                         </div>
-                        <button type="button" data-room="Kronberg Panorama Suite (ab 340 € / Nacht)" class="room-select-btn text-xs font-semibold uppercase tracking-wider text-hotel-brass hover:text-hotel-navy transition-colors cursor-pointer">
+                        <button type="button" data-room="Kronberg Panorama Suite (ab 340 € / Nacht)" class="room-select-btn text-xs font-semibold uppercase tracking-wider text-hotel-steel hover:text-hotel-sapphire transition-colors cursor-pointer">
                             Anfragen →
                         </button>
                     </div>
@@ -312,13 +303,13 @@
     </section>
 
     <!-- ==================== SPA, SEE & KULINARIK ==================== -->
-    <section id="spa" class="py-20 sm:py-28 bg-hotel-alabaster border-b border-hotel-border">
+    <section id="spa" class="py-20 sm:py-28 bg-hotel-white border-b border-hotel-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 
                 <!-- Bild -->
                 <div class="lg:col-span-5">
-                    <div class="rounded-2xl overflow-hidden border border-hotel-border bg-hotel-sand aspect-[4/4.4]">
+                    <div class="rounded-2xl overflow-hidden border border-hotel-border bg-hotel-ice aspect-[4/4.4]">
                         <img 
                             src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=85" 
                             alt="Wellness und Spa Bereich mit Blick in die Natur" 
@@ -329,10 +320,10 @@
 
                 <!-- Text -->
                 <div class="lg:col-span-7">
-                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-brass mb-3">
+                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-steel mb-3">
                         Erholung & Genuss
                     </p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-hotel-navy leading-tight mb-6">
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-hotel-sapphire leading-tight mb-6">
                         Wärme im Seehaus Spa und feine Küche am Abend.
                     </h2>
                     <p class="text-base text-hotel-slate leading-relaxed mb-8">
@@ -341,15 +332,15 @@
 
                     <div class="border-t border-hotel-border divide-y divide-hotel-border text-sm">
                         <div class="py-4 flex items-baseline justify-between gap-4">
-                            <span class="font-semibold text-hotel-navy">Frühstück am Wasser</span>
+                            <span class="font-semibold text-hotel-sapphire">Frühstück am Wasser</span>
                             <span class="text-xs text-hotel-slate">Täglich von 07:30 bis 11:00 Uhr auf der Seeterrasse</span>
                         </div>
                         <div class="py-4 flex items-baseline justify-between gap-4">
-                            <span class="font-semibold text-hotel-navy">Badehaus & Sauna</span>
+                            <span class="font-semibold text-hotel-sapphire">Badehaus & Sauna</span>
                             <span class="text-xs text-hotel-slate">Für Hotelgäste kostenfrei von 08:00 bis 21:00 Uhr</span>
                         </div>
                         <div class="py-4 flex items-baseline justify-between gap-4">
-                            <span class="font-semibold text-hotel-navy">Restaurant Uferblick</span>
+                            <span class="font-semibold text-hotel-sapphire">Restaurant Uferblick</span>
                             <span class="text-xs text-hotel-slate">Saisonale Drei und Vier Gang Menüs ab 18:00 Uhr</span>
                         </div>
                     </div>
@@ -360,17 +351,17 @@
     </section>
 
     <!-- ==================== LAGE & BUCHUNGSANFRAGE ==================== -->
-    <section id="lage" class="py-20 sm:py-28 bg-hotel-sand/70">
+    <section id="lage" class="py-20 sm:py-28 bg-hotel-ice/80">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 
                 <!-- Linke Spalte: Lage & Kontakt -->
                 <div class="lg:col-span-5 flex flex-col justify-between">
                     <div>
-                        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-brass mb-3">
+                        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-hotel-steel mb-3">
                             Anreise & Kontakt
                         </p>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-hotel-navy leading-tight mb-6">
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-hotel-sapphire leading-tight mb-6">
                             Nur 35 Minuten von Berlin entfernt.
                         </h2>
                         <p class="text-sm sm:text-base text-hotel-slate leading-relaxed mb-8">
@@ -380,11 +371,11 @@
                         <div class="space-y-4 pt-6 border-t border-hotel-border text-sm">
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-hotel-muted mb-1">Anschrift</p>
-                                <p class="font-medium text-hotel-navy">Seehotel Kronberg · Am Uferhain 14 · 14471 Potsdam</p>
+                                <p class="font-medium text-hotel-sapphire">Seehotel Kronberg · Am Uferhain 14 · 14471 Potsdam</p>
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-hotel-muted mb-1">Rezeption & Reservierung</p>
-                                <p class="text-hotel-brass font-medium">0331 582 90 40</p>
+                                <p class="text-hotel-steel font-medium">0331 582 90 40</p>
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-hotel-muted mb-1">Check In & Check Out</p>
@@ -395,7 +386,7 @@
 
                     <div class="mt-10 pt-6 border-t border-hotel-border">
                         <p class="text-xs text-hotel-muted leading-relaxed">
-                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-hotel-brass font-medium hover:underline">Twin Web Studio</a>.
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-hotel-steel font-medium hover:underline">Twin Web Studio</a>.
                         </p>
                     </div>
                 </div>
@@ -403,7 +394,7 @@
                 <!-- Rechte Spalte: Buchungsanfrage -->
                 <div id="buchung" class="lg:col-span-7">
                     <div class="bg-hotel-white border border-hotel-border rounded-2xl p-7 sm:p-10 shadow-xs">
-                        <h3 class="font-serif text-2xl font-semibold text-hotel-navy mb-1">
+                        <h3 class="font-serif text-2xl font-semibold text-hotel-sapphire mb-1">
                             Unverbindliche Zimmeranfrage
                         </h3>
                         <p class="text-xs text-hotel-muted mb-7">
@@ -413,48 +404,48 @@
                         <form id="hotelForm" class="space-y-5" novalidate>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
-                                    <label for="guestName" class="block text-xs font-semibold text-hotel-navy mb-2">
+                                    <label for="guestName" class="block text-xs font-semibold text-hotel-sapphire mb-2">
                                         Ihr Name *
                                     </label>
                                     <input type="text" id="guestName" required placeholder="Maximilian von Stein"
-                                        class="w-full px-4 py-3 rounded-lg bg-hotel-alabaster border border-hotel-border text-sm text-hotel-navy placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-brass transition-colors">
+                                        class="w-full px-4 py-3 rounded-lg bg-hotel-glacier border border-hotel-border text-sm text-hotel-sapphire placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-steel transition-colors">
                                 </div>
                                 <div>
-                                    <label for="guestEmail" class="block text-xs font-semibold text-hotel-navy mb-2">
+                                    <label for="guestEmail" class="block text-xs font-semibold text-hotel-sapphire mb-2">
                                         E-Mail Adresse *
                                     </label>
                                     <input type="email" id="guestEmail" required placeholder="name@beispiel.de"
-                                        class="w-full px-4 py-3 rounded-lg bg-hotel-alabaster border border-hotel-border text-sm text-hotel-navy placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-brass transition-colors">
+                                        class="w-full px-4 py-3 rounded-lg bg-hotel-glacier border border-hotel-border text-sm text-hotel-sapphire placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-steel transition-colors">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
-                                    <label for="roomCategory" class="block text-xs font-semibold text-hotel-navy mb-2">
+                                    <label for="roomCategory" class="block text-xs font-semibold text-hotel-sapphire mb-2">
                                         Gewünschte Kategorie
                                     </label>
                                     <select id="roomCategory"
-                                        class="w-full px-4 py-3 rounded-lg bg-hotel-alabaster border border-hotel-border text-sm text-hotel-navy focus:outline-none focus:bg-white focus:border-hotel-brass transition-colors">
+                                        class="w-full px-4 py-3 rounded-lg bg-hotel-glacier border border-hotel-border text-sm text-hotel-sapphire focus:outline-none focus:bg-white focus:border-hotel-steel transition-colors">
                                         <option value="Parkblick Zimmer (ab 185 € / Nacht)">Parkblick Zimmer (ab 185 € / Nacht)</option>
                                         <option value="Seeblick Loggia (ab 245 € / Nacht)">Seeblick Loggia (ab 245 € / Nacht)</option>
                                         <option value="Kronberg Panorama Suite (ab 340 € / Nacht)">Kronberg Panorama Suite (ab 340 € / Nacht)</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label for="stayDates" class="block text-xs font-semibold text-hotel-navy mb-2">
+                                    <label for="stayDates" class="block text-xs font-semibold text-hotel-sapphire mb-2">
                                         Reisezeitraum *
                                     </label>
                                     <input type="text" id="stayDates" required placeholder="z. B. 18. bis 20. Juni, 2 Personen"
-                                        class="w-full px-4 py-3 rounded-lg bg-hotel-alabaster border border-hotel-border text-sm text-hotel-navy placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-brass transition-colors">
+                                        class="w-full px-4 py-3 rounded-lg bg-hotel-glacier border border-hotel-border text-sm text-hotel-sapphire placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-steel transition-colors">
                                 </div>
                             </div>
 
                             <div>
-                                <label for="specialWishes" class="block text-xs font-semibold text-hotel-navy mb-2">
+                                <label for="specialWishes" class="block text-xs font-semibold text-hotel-sapphire mb-2">
                                     Wünsche zum Aufenthalt (optional)
                                 </label>
                                 <textarea id="specialWishes" rows="3" placeholder="Spa Anwendung, Tischreservierung im Restaurant oder späte Anreise..."
-                                    class="w-full px-4 py-3 rounded-lg bg-hotel-alabaster border border-hotel-border text-sm text-hotel-navy placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-brass transition-colors"></textarea>
+                                    class="w-full px-4 py-3 rounded-lg bg-hotel-glacier border border-hotel-border text-sm text-hotel-sapphire placeholder-hotel-muted/70 focus:outline-none focus:bg-white focus:border-hotel-steel transition-colors"></textarea>
                             </div>
 
                             <div id="formError" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
@@ -462,25 +453,25 @@
                             </div>
 
                             <button type="submit"
-                                class="w-full py-3.5 px-6 rounded-lg bg-hotel-navy text-hotel-alabaster text-sm font-medium tracking-wide hover:bg-hotel-brass transition-colors cursor-pointer">
+                                class="w-full py-3.5 px-6 rounded-lg bg-hotel-sapphire text-white text-sm font-medium tracking-wide hover:bg-hotel-steel transition-colors cursor-pointer">
                                 Verfügbarkeit unverbindlich anfragen
                             </button>
                         </form>
 
                         <!-- Bestätigung -->
                         <div id="formSuccess" class="hidden py-8 text-center">
-                            <div class="w-12 h-12 rounded-full bg-hotel-brassSoft text-hotel-brass mx-auto flex items-center justify-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-hotel-steelSoft text-hotel-steel mx-auto flex items-center justify-center mb-4">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                                 </svg>
                             </div>
-                            <h4 class="font-serif text-2xl font-semibold text-hotel-navy mb-2">
+                            <h4 class="font-serif text-2xl font-semibold text-hotel-sapphire mb-2">
                                 Vielen Dank für Ihre Reiseanfrage
                             </h4>
                             <p id="successText" class="text-sm text-hotel-slate max-w-md mx-auto leading-relaxed mb-6">
                                 Unser Reservierungsteam prüft Ihren Wunschtermin und sendet Ihnen in Kürze ein persönliches Angebot.
                             </p>
-                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg border border-hotel-border text-xs font-medium text-hotel-navy hover:border-hotel-navy transition-colors cursor-pointer">
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg border border-hotel-border text-xs font-medium text-hotel-sapphire hover:border-hotel-sapphire transition-colors cursor-pointer">
                                 Weitere Anfrage senden
                             </button>
                         </div>
@@ -492,11 +483,11 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-hotel-alabaster border-t border-hotel-border py-12">
+    <footer class="bg-hotel-white border-t border-hotel-border py-12">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-hotel-border">
                 <div>
-                    <span class="font-serif text-lg font-semibold text-hotel-navy">
+                    <span class="font-serif text-lg font-semibold text-hotel-sapphire">
                         Seehotel Kronberg · Boutique Hotel & Spa
                     </span>
                     <span class="text-xs text-hotel-muted block mt-1">
@@ -504,14 +495,14 @@
                     </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-hotel-slate">
-                    <a href="#zimmer" class="hover:text-hotel-brass transition-colors">Zimmer & Suiten</a>
-                    <a href="#spa" class="hover:text-hotel-brass transition-colors">Spa & Kulinarik</a>
-                    <a href="#lage" class="hover:text-hotel-brass transition-colors">Lage & Anreise</a>
-                    <a href="mockup.html" class="text-hotel-brass font-semibold hover:underline">Alle Mockups</a>
+                    <a href="#zimmer" class="hover:text-hotel-steel transition-colors">Zimmer & Suiten</a>
+                    <a href="#spa" class="hover:text-hotel-steel transition-colors">Spa & Kulinarik</a>
+                    <a href="#lage" class="hover:text-hotel-steel transition-colors">Lage & Anreise</a>
+                    <a href="mockup.html" class="text-hotel-steel font-semibold hover:underline">Alle Mockups</a>
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-hotel-muted">
-                <p>Design Beispiel von <a href="index.html" class="text-hotel-navy font-medium hover:underline">Twin Web Studio</a></p>
+                <p>Design Beispiel von <a href="index.html" class="text-hotel-sapphire font-medium hover:underline">Twin Web Studio</a></p>
                 <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
             </div>
         </div>
@@ -519,7 +510,7 @@
 
     <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
     <button id="backToTop" type="button" aria-label="Nach oben scrollen"
-        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-hotel-white border border-hotel-border text-hotel-navy shadow-md hover:border-hotel-brass hover:text-hotel-brass flex items-center justify-center cursor-pointer focus:outline-none">
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-hotel-white border border-hotel-border text-hotel-sapphire shadow-md hover:border-hotel-steel hover:text-hotel-steel flex items-center justify-center cursor-pointer focus:outline-none">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
         </svg>
