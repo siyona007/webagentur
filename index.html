@@ -490,6 +490,88 @@
         </div>
     </section>
 
+    <!-- ==================== MOCKUPS & KONZEPTE (GESTAPELTER FOTO-ORDNER) ==================== -->
+    <section id="mockups" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Linke Seite: Text & Direktlink zu mockup.html -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
+                        Design & Konzepte
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-studio-ink leading-tight mb-5">
+                        Einblicke in unsere Design-Welt.
+                    </h2>
+                    <p class="text-sm sm:text-base text-studio-slate leading-relaxed mb-8">
+                        Ob minimalistisch, klassisch oder modern: Stöbern Sie durch ausgewählte Website-Mockups und Design-Konzepte aus verschiedenen Branchen und Systemen.
+                    </p>
+                    <a href="mockup.html" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-studio-ink text-white text-sm font-medium tracking-wide hover:bg-studio-blue transition-colors shadow-sm">
+                        <span>Alle Mockups ansehen</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <!-- Rechte Seite: Interaktiver gestapelter Foto-Ordner -->
+                <div class="lg:col-span-7 flex justify-center lg:justify-end">
+                    <a href="mockup.html" class="group relative block w-full max-w-[440px] pt-6 pb-8 px-4 focus:outline-none" aria-label="Mockup-Ordner öffnen">
+                        
+                        <!-- Stapel-Container -->
+                        <div class="relative h-[260px] sm:h-[300px] w-full">
+                            
+                            <!-- Hinteres Bild (Links geneigt) -->
+                            <div class="absolute inset-0 rounded-2xl overflow-hidden border border-studio-border bg-studio-offwhite shadow-sm transform -rotate-6 -translate-x-3 translate-y-2 transition-all duration-500 ease-out group-hover:-rotate-12 group-hover:-translate-x-7 group-hover:translate-y-1">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Website Mockup Vorschau 1" 
+                                    class="w-full h-full object-cover opacity-90"
+                                >
+                            </div>
+
+                            <!-- Mittleres Bild (Rechts geneigt) -->
+                            <div class="absolute inset-0 rounded-2xl overflow-hidden border border-studio-border bg-studio-offwhite shadow-md transform rotate-6 translate-x-3 translate-y-1 transition-all duration-500 ease-out group-hover:rotate-12 group-hover:translate-x-7 group-hover:translate-y-0">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Website Mockup Vorschau 2" 
+                                    class="w-full h-full object-cover opacity-95"
+                                >
+                            </div>
+
+                            <!-- Vorderes Hauptbild (Gerade mit Ordner-Etikett) -->
+                            <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-studio-border bg-white shadow-lg transform transition-all duration-500 ease-out group-hover:-translate-y-2">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" 
+                                    alt="Website Mockup Hauptansicht" 
+                                    class="w-full h-full object-cover"
+                                >
+                                
+                                <!-- Dezentes Ordner-Label unten -->
+                                <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-sm border border-studio-border rounded-xl px-4 py-3 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-studio-blue"></span>
+                                        <div>
+                                            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-studio-ink">
+                                                Mockup-Archiv
+                                            </p>
+                                            <p class="text-[11px] text-studio-muted">
+                                                Design-Konzepte & Layouts öffnen
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-studio-blue group-hover:translate-x-1 transition-transform">
+                                        Öffnen →
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== PREISE & PAKETE (KEEPING BOXES AS REQUESTED) ==================== -->
     <section id="pakete" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
