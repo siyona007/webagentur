@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Bohne | Spezialitätenrösterei & Tagescafé</title>
+    <meta name="description" content="Atelier Bohne: Handgerösteter Spezialitätenkaffee, hausgemachtes Sauerteiggebäck, Frühstück und eine ruhige Atmosphäre mitten in der Stadt.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        cafe: {
+                            cream: '#FBF8F3',
+                            oat: '#F3ECE1',
+                            milk: '#FFFFFF',
+                            border: '#E6DDD0',
+                            espresso: '#231A15',
+                            roast: '#57483F',
+                            muted: '#87786E',
+                            caramel: '#A86B3E',
+                            caramelDark: '#8C562F',
+                            caramelSoft: '#F6EDE5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FBF8F3;
+            color: #231A15;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cafe-cream text-cafe-espresso selection:bg-cafe-caramel selection:text-white">
+
+    <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
+    <div class="bg-cafe-oat border-b border-cafe-border py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide text-cafe-muted">
+            <a href="mockup.html" class="hover:text-cafe-caramel transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-cafe-cream/95 backdrop-blur-md border-b border-cafe-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo & Name -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-10 h-10 rounded-full bg-cafe-caramelSoft border border-cafe-border flex items-center justify-center text-cafe-caramel transition-colors group-hover:bg-cafe-espresso group-hover:text-cafe-cream">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold text-cafe-espresso leading-none">
+                        Atelier Bohne
+                    </span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-cafe-muted mt-1">
+                        Rösterei & Tagescafé
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-cafe-roast">
+                <a href="#karte" class="hover:text-cafe-caramel transition-colors">Karte</a>
+                <a href="#roesterei" class="hover:text-cafe-caramel transition-colors">Rösterei</a>
+                <a href="#besuch" class="hover:text-cafe-caramel transition-colors">Öffnungszeiten</a>
+                <a href="#reservierung" class="ml-2 px-5 py-2.5 rounded-full bg-cafe-espresso text-cafe-cream text-[13px] font-medium tracking-wide hover:bg-cafe-caramel transition-colors">
+                    Tisch & Brunch anfragen
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-cafe-espresso hover:bg-cafe-oat focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cafe-cream border-b border-cafe-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#karte" class="mobile-nav-link block py-2.5 text-base font-medium text-cafe-espresso border-b border-cafe-border/70">Karte</a>
+            <a href="#roesterei" class="mobile-nav-link block py-2.5 text-base font-medium text-cafe-espresso border-b border-cafe-border/70">Rösterei</a>
+            <a href="#besuch" class="mobile-nav-link block py-2.5 text-base font-medium text-cafe-espresso border-b border-cafe-border/70">Öffnungszeiten & Ort</a>
+            <div class="pt-2">
+                <a href="#reservierung" class="mobile-nav-link block w-full text-center py-3 rounded-full bg-cafe-espresso text-cafe-cream text-sm font-medium hover:bg-cafe-caramel transition-colors">
+                    Tisch & Brunch anfragen
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-14 pb-20 sm:pt-22 sm:pb-28 bg-cafe-cream border-b border-cafe-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cafe-caramel"></span>
+                        <span class="text-xs font-semibold tracking-[0.16em] uppercase text-cafe-caramel">
+                            Frisch geröstet · Täglich ab 08:00 Uhr
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-cafe-espresso leading-[1.08] tracking-tight mb-6">
+                        Handgerösteter Kaffee, warmes Sauerteigbrot und Zeit zum Verweilen.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-cafe-roast leading-relaxed max-w-2xl mb-9 font-normal">
+                        Im Atelier Bohne rösten wir ausgewählte Hochlandkaffees im schonenden Trommelverfahren und backen jeden Morgen frisch mit regionalem Bio Getreide. Ein heller Ort für ruhige Morgenstunden und entspannte Nachmittage.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#karte" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-cafe-espresso text-cafe-cream text-sm font-medium tracking-wide hover:bg-cafe-caramel transition-colors">
+                            Tageskarte entdecken
+                        </a>
+                        <a href="#reservierung" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-cafe-milk text-cafe-espresso border border-cafe-border text-sm font-medium tracking-wide hover:border-cafe-espresso transition-colors">
+                            Wochenend Brunch anfragen
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Café Fotografie -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-cafe-border bg-cafe-oat aspect-[4/4.5] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Frisch zubereiteter Cappuccino und Gebäck im Atelier Bohne" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <div class="absolute bottom-5 left-5 right-5 bg-cafe-milk/95 backdrop-blur-sm border border-cafe-border rounded-2xl px-5 py-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-serif text-lg font-semibold text-cafe-espresso">Eigene Hausrösterei</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Bohnen auch frisch gemahlen für zu Hause</p>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cafe-caramel shrink-0"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TAGESKARTE & SPEZIALITÄTEN ==================== -->
+    <section id="karte" class="py-20 sm:py-28 bg-cafe-milk border-b border-cafe-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-cafe-caramel mb-3">
+                        Speisen & Getränke
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cafe-espresso leading-tight">
+                        Aus unserer Kaffeebar & Backstube.
+                    </h2>
+                </div>
+                <p class="text-sm text-cafe-roast max-w-sm leading-relaxed">
+                    Alle Kaffeespezialitäten servieren wir auf Wunsch ohne Aufpreis mit Bio Haferdrink oder frischer Weidemilch.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                
+                <!-- Spalte 1: Kaffee & Matcha -->
+                <div>
+                    <h3 class="font-serif text-2xl font-semibold text-cafe-espresso pb-3 mb-6 border-b border-cafe-border">
+                        Kaffeebar & Tee
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Flat White · Hausröstung Äthiopien</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Doppelter Espresso mit feinporigem Milchschaum, Noten von Haselnuss und Kakao</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">4,20 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Handfilter Pour Over · Single Origin</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Frisch aufgebrüht im Keramikfilter, fruchtig klar mit feiner Zitrusnote</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">4,80 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Ceremonial Matcha Latte</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Bio Tencha Grüntee aus Uji, traditionell mit dem Bambusbesen aufgeschlagen</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">5,10 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Hausgemachter Kardamom Chai</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Schwarztee mit frisch gemörsertem Kardamom, Ingwer, Zimt und Blütenhonig</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">4,60 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spalte 2: Frühstück & Gebäck -->
+                <div>
+                    <h3 class="font-serif text-2xl font-semibold text-cafe-espresso pb-3 mb-6 border-b border-cafe-border">
+                        Frühstück & Gebäck
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Geröstetes Sauerteigbrot mit Avocado</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Aufgeschlagener Ziegenfrischkäse, eingelegte Radieschen, Dukkah und Kresse</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">11,50 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Bio Rührei auf Brioche</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Cremig gebratene Freilandeier, Schnittlauchbutter und geschmorte Kirschtomaten</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">10,80 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Warme Zimt und Kardamonschnecke</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Aus unserer eigenen Backstube, mit brauner Butter und Bourbon Vanille</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">4,40 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-cafe-espresso">Zitronen Olivenöl Kuchen</p>
+                                <p class="text-xs text-cafe-muted mt-0.5">Saftiger Rührkuchen mit Amalfi Zitrone, Rosmarinzucker und Crème Fraîche</p>
+                            </div>
+                            <span class="font-serif text-lg font-semibold text-cafe-caramel shrink-0">4,90 €</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RÖSTEREI & BOHNEN FÜR ZU HAUSE ==================== -->
+    <section id="roesterei" class="py-20 sm:py-28 bg-cafe-cream border-b border-cafe-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Bild -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl overflow-hidden border border-cafe-border bg-cafe-oat aspect-[4/4.2]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" 
+                            alt="Frisch geröstete Kaffeebohnen und Pour Over Zubereitung" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="lg:col-span-7">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-cafe-caramel mb-3">
+                        Unsere Philosophie
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cafe-espresso leading-tight mb-6">
+                        Direkter Handel und schonende Röstung in kleinen Chargen.
+                    </h2>
+                    <div class="space-y-4 text-base text-cafe-roast leading-relaxed mb-8">
+                        <p>
+                            Wir beziehen unsere Rohkaffees direkt von familiär geführten Kooperativen in Äthiopien, Kolumbien und Guatemala. Durch langfristige Partnerschaften garantieren wir faire Preise deutlich über dem Weltmarktniveau.
+                        </p>
+                        <p>
+                            Jede Woche rösten wir frisch vor Ort in unserem Gusseisen Trommelröster. Alle Sorten erhalten Sie an unserer Theke als ganze Bohne oder frisch vermahlen für Siebträger, Handfilter und French Press.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 border-t border-cafe-border grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-cafe-espresso">100 Prozent</p>
+                            <p class="text-cafe-muted mt-0.5">Direkt gehandelte Spezialitätenbohnen</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-cafe-espresso">Wöchentlich</p>
+                            <p class="text-cafe-muted mt-0.5">Frische Röstchargen direkt im Haus</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-cafe-espresso">Bio & Regional</p>
+                            <p class="text-cafe-muted mt-0.5">Mehl, Eier und Milch aus Brandenburg</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÖFFNUNGSZEITEN & RESERVIERUNG ==================== -->
+    <section id="besuch" class="py-20 sm:py-28 bg-cafe-oat/70">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Linke Spalte: Öffnungszeiten & Standort -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-semibold tracking-[0.16em] uppercase text-cafe-caramel mb-3">
+                            Besuchen Sie uns
+                        </p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cafe-espresso leading-tight mb-6">
+                            Wir freuen uns auf Ihren Besuch.
+                        </h2>
+                        <p class="text-sm sm:text-base text-cafe-roast leading-relaxed mb-8">
+                            Für einen spontanen Kaffee auf die Hand oder einen Platz an der Sonne brauchen Sie keine Reservierung. Für den Wochenend Brunch empfehlen wir eine kurze Anfrage vorab.
+                        </p>
+
+                        <div class="space-y-4 pt-6 border-t border-cafe-border text-sm">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-cafe-muted mb-1">Adresse</p>
+                                <p class="font-medium text-cafe-espresso">Atelier Bohne · Charlottenstraße 52 · 14467 Potsdam</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-cafe-muted mb-1">Öffnungszeiten</p>
+                                <p class="text-cafe-roast">Montag bis Freitag · 08:00 bis 18:00 Uhr</p>
+                                <p class="text-cafe-roast">Samstag & Sonntag · 09:00 bis 18:00 Uhr</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-cafe-border">
+                        <p class="text-xs text-cafe-muted leading-relaxed">
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-cafe-caramel font-medium hover:underline">Twin Web Studio</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Tischreservierung Formular -->
+                <div id="reservierung" class="lg:col-span-7">
+                    <div class="bg-cafe-milk border border-cafe-border rounded-3xl p-7 sm:p-10 shadow-xs">
+                        <h3 class="font-serif text-2xl font-semibold text-cafe-espresso mb-1">
+                            Tisch oder Brunch reservieren
+                        </h3>
+                        <p class="text-xs text-cafe-muted mb-7">
+                            Ideal für Frühstücksrunden ab zwei Personen oder gemütliche Nachmittage.
+                        </p>
+
+                        <form id="cafeForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="guestName" class="block text-xs font-semibold text-cafe-espresso mb-2">
+                                        Ihr Name *
+                                    </label>
+                                    <input type="text" id="guestName" required placeholder="Clara Hoffmann"
+                                        class="w-full px-4 py-3 rounded-xl bg-cafe-cream border border-cafe-border text-sm text-cafe-espresso placeholder-cafe-muted/70 focus:outline-none focus:bg-white focus:border-cafe-caramel transition-colors">
+                                </div>
+                                <div>
+                                    <label for="guestEmail" class="block text-xs font-semibold text-cafe-espresso mb-2">
+                                        E-Mail Adresse *
+                                    </label>
+                                    <input type="email" id="guestEmail" required placeholder="name@beispiel.de"
+                                        class="w-full px-4 py-3 rounded-xl bg-cafe-cream border border-cafe-border text-sm text-cafe-espresso placeholder-cafe-muted/70 focus:outline-none focus:bg-white focus:border-cafe-caramel transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="guestsCount" class="block text-xs font-semibold text-cafe-espresso mb-2">
+                                        Anzahl Personen
+                                    </label>
+                                    <select id="guestsCount"
+                                        class="w-full px-4 py-3 rounded-xl bg-cafe-cream border border-cafe-border text-sm text-cafe-espresso focus:outline-none focus:bg-white focus:border-cafe-caramel transition-colors">
+                                        <option value="2 Personen">2 Personen</option>
+                                        <option value="3 bis 4 Personen">3 bis 4 Personen</option>
+                                        <option value="5 bis 6 Personen">5 bis 6 Personen</option>
+                                        <option value="Größere Gruppe">Größere Gruppe auf Anfrage</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="visitTime" class="block text-xs font-semibold text-cafe-espresso mb-2">
+                                        Wunschtag & Uhrzeit *
+                                    </label>
+                                    <input type="text" id="visitTime" required placeholder="z. B. Sonntag, 10:30 Uhr"
+                                        class="w-full px-4 py-3 rounded-xl bg-cafe-cream border border-cafe-border text-sm text-cafe-espresso placeholder-cafe-muted/70 focus:outline-none focus:bg-white focus:border-cafe-caramel transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="guestNotes" class="block text-xs font-semibold text-cafe-espresso mb-2">
+                                    Besondere Wünsche (optional)
+                                </label>
+                                <textarea id="guestNotes" rows="3" placeholder="Platz am Fenster, Kinderstuhl oder Allergien..."
+                                    class="w-full px-4 py-3 rounded-xl bg-cafe-cream border border-cafe-border text-sm text-cafe-espresso placeholder-cafe-muted/70 focus:outline-none focus:bg-white focus:border-cafe-caramel transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                                Bitte tragen Sie Ihren Namen, eine gültige E-Mail Adresse und Ihren Wunschtermin ein.
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-full bg-cafe-espresso text-cafe-cream text-sm font-medium tracking-wide hover:bg-cafe-caramel transition-colors cursor-pointer">
+                                Tisch unverbindlich reservieren
+                            </button>
+                        </form>
+
+                        <!-- Bestätigung -->
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <div class="w-12 h-12 rounded-full bg-cafe-caramelSoft text-cafe-caramel mx-auto flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl font-semibold text-cafe-espresso mb-2">
+                                Wir halten Ihren Tisch bereit
+                            </h4>
+                            <p id="successText" class="text-sm text-cafe-roast max-w-md mx-auto leading-relaxed mb-6">
+                                Vielen Dank für Ihre Reservierung. Wir haben Ihnen eine Bestätigung per E-Mail gesendet.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-full border border-cafe-border text-xs font-medium text-cafe-espresso hover:border-cafe-espresso transition-colors cursor-pointer">
+                                Weitere Reservierung senden
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-cafe-cream border-t border-cafe-border py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-cafe-border">
+                <div>
+                    <span class="font-serif text-lg font-semibold text-cafe-espresso">
+                        Atelier Bohne · Rösterei & Tagescafé
+                    </span>
+                    <span class="text-xs text-cafe-muted block mt-1">
+                        Charlottenstraße 52 · 14467 Potsdam
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-cafe-roast">
+                    <a href="#karte" class="hover:text-cafe-caramel transition-colors">Karte</a>
+                    <a href="#roesterei" class="hover:text-cafe-caramel transition-colors">Rösterei</a>
+                    <a href="#besuch" class="hover:text-cafe-caramel transition-colors">Öffnungszeiten</a>
+                    <a href="mockup.html" class="text-cafe-caramel font-semibold hover:underline">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-cafe-muted">
+                <p>Design Beispiel von <a href="index.html" class="text-cafe-espresso font-medium hover:underline">Twin Web Studio</a></p>
+                <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-cafe-milk border border-cafe-border text-cafe-espresso shadow-md hover:border-cafe-caramel hover:text-cafe-caramel flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Tischreservierung Bestätigung
+            const cafeForm = document.getElementById('cafeForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const successText = document.getElementById('successText');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            cafeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('guestName').value.trim();
+                const email = document.getElementById('guestEmail').value.trim();
+                const count = document.getElementById('guestsCount').value;
+                const time = document.getElementById('visitTime').value.trim();
+
+                if (!name || !email.includes('@') || !time) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                cafeForm.classList.add('hidden');
+                successText.textContent = `Vielen Dank, ${name}. Ihre Reservierung für ${count} (${time}) ist eingegangen. Wir freuen uns auf Sie!`;
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                cafeForm.reset();
+                formSuccess.classList.add('hidden');
+                cafeForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
