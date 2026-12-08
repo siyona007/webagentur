@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIK STUDIO | Performance Club & Boutique Gym</title>
+    <meta name="description" content="KINETIK STUDIO: Modernes Krafttraining, Athletik, Reformer Pilates, Personal Coaching und Recovery Lounge in architektonischer Atmosphäre.">
+    
+    <!-- Google Fonts: Space Grotesk & Inter (Sportlich & Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        gym: {
+                            obsidian: '#0E1012',
+                            carbon: '#16191D',
+                            steel: '#1F2329',
+                            border: '#2B3038',
+                            white: '#F7F8FA',
+                            silver: '#A3ABB8',
+                            muted: '#6E7684',
+                            volt: '#C8F135',
+                            voltHover: '#D6F75C'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0E1012;
+            color: #F7F8FA;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gym-obsidian text-gym-white selection:bg-gym-volt selection:text-gym-obsidian">
+
+    <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
+    <div class="bg-gym-carbon border-b border-gym-border py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wider uppercase text-gym-silver">
+            <a href="mockup.html" class="hover:text-gym-volt transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline text-gym-muted">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-gym-obsidian/95 backdrop-blur-md border-b border-gym-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Sportliches Logo -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-9 h-9 rounded-lg bg-gym-volt text-gym-obsidian flex items-center justify-center font-display font-bold text-lg tracking-tighter transition-transform group-hover:scale-105">
+                    K
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display text-base sm:text-lg font-bold tracking-[0.14em] uppercase text-gym-white leading-none">
+                        Kinetik Studio
+                    </span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-gym-volt mt-1">
+                        Performance & Athletic Club
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wider uppercase text-gym-silver">
+                <a href="#bereiche" class="hover:text-gym-volt transition-colors">Training</a>
+                <a href="#kursplan" class="hover:text-gym-volt transition-colors">Kursplan</a>
+                <a href="#mitgliedschaft" class="hover:text-gym-volt transition-colors">Mitgliedschaft</a>
+                <a href="#probetraining" class="ml-2 px-5 py-2.5 rounded-lg bg-gym-volt text-gym-obsidian text-xs font-bold tracking-[0.12em] uppercase hover:bg-gym-voltHover transition-colors">
+                    Probetraining buchen
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-gym-white hover:bg-gym-steel focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gym-carbon border-b border-gym-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#bereiche" class="mobile-nav-link block py-2.5 text-sm font-medium uppercase tracking-wider text-gym-white border-b border-gym-border">Training</a>
+            <a href="#kursplan" class="mobile-nav-link block py-2.5 text-sm font-medium uppercase tracking-wider text-gym-white border-b border-gym-border">Kursplan</a>
+            <a href="#mitgliedschaft" class="mobile-nav-link block py-2.5 text-sm font-medium uppercase tracking-wider text-gym-white border-b border-gym-border">Mitgliedschaft</a>
+            <div class="pt-2">
+                <a href="#probetraining" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-gym-volt text-gym-obsidian text-xs font-bold uppercase tracking-[0.12em] hover:bg-gym-voltHover transition-colors">
+                    Probetraining buchen
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-14 pb-20 sm:pt-20 sm:pb-28 bg-gym-obsidian border-b border-gym-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-gym-steel border border-gym-border mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gym-volt"></span>
+                        <span class="text-xs font-semibold tracking-[0.14em] uppercase text-gym-volt">
+                            Open Gym · 06:00 bis 23:00 Uhr
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold text-gym-white leading-[1.04] tracking-tight mb-6">
+                        Kraft, Ausdauer und Fokus auf einem neuen Level.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gym-silver leading-relaxed max-w-2xl mb-10 font-normal">
+                        Auf 1.400 Quadratmetern verbindet das Kinetik Studio professionelles Kraft und Athletiktraining mit kleinen Performance Kursen, erstklassiger Ausstattung und einer motivierenden Trainingskultur ohne Massenabfertigung.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#probetraining" class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-gym-volt text-gym-obsidian text-xs font-bold tracking-[0.14em] uppercase hover:bg-gym-voltHover transition-colors">
+                            Kostenloses Probetraining
+                        </a>
+                        <a href="#bereiche" class="inline-flex items-center justify-center px-8 py-4 rounded-lg border border-gym-border text-gym-white text-xs font-semibold tracking-[0.14em] uppercase hover:border-gym-volt hover:text-gym-volt transition-colors">
+                            Trainingsbereiche entdecken
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Sportliches Studio Bild -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-gym-border bg-gym-carbon aspect-[4/4.6]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Modernes Kraft und Athletiktraining im Kinetik Studio" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-gym-obsidian/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 bg-gym-carbon/90 backdrop-blur-sm border border-gym-border rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-display text-sm font-bold uppercase tracking-wider text-gym-white">Limitierte Mitgliederzahl</p>
+                                <p class="text-xs text-gym-silver mt-0.5">Keine Wartezeiten an Racks und Geräten</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-gym-volt text-gym-obsidian font-display text-xs font-bold">
+                                1.400 m²
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Performance Kennzahlen -->
+            <div class="mt-16 pt-8 border-t border-gym-border grid grid-cols-2 sm:grid-cols-4 gap-8">
+                <div>
+                    <p class="font-display text-3xl font-bold text-gym-volt">12 Racks</p>
+                    <p class="text-xs text-gym-silver mt-1">Wettkampf Langhanteln & Plattformen</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl font-bold text-gym-white">45+ Kurse</p>
+                    <p class="text-xs text-gym-silver mt-1">HIIT, Hyrox, Mobility & Reformer</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl font-bold text-gym-white">Sauna & Eisbad</p>
+                    <p class="text-xs text-gym-silver mt-1">Eigener Recovery Bereich inklusive</p>
+                </div>
+                <div>
+                    <p class="font-display text-3xl font-bold text-gym-volt">06 – 23 Uhr</p>
+                    <p class="text-xs text-gym-silver mt-1">An 365 Tagen im Jahr geöffnet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRAININGSBEREICHE MIT BILDERN ==================== -->
+    <section id="bereiche" class="py-20 sm:py-28 bg-gym-carbon border-b border-gym-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gym-volt mb-3">
+                        Zonen & Equipment
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-gym-white leading-tight">
+                        Vier Bereiche für dein komplettes Training.
+                    </h2>
+                </div>
+                <p class="text-sm text-gym-silver max-w-md leading-relaxed">
+                    Von kalibrierten Gewichtsscheiben bis zur finnischen Regeneration: Jeder Quadratmeter ist auf effektive Trainingseinheiten ausgelegt.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Bereich 01 -->
+                <article class="group border border-gym-border bg-gym-obsidian rounded-2xl overflow-hidden">
+                    <div class="aspect-[16/10] overflow-hidden bg-gym-steel relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Freihantelbereich und Langhantel Training" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded bg-gym-obsidian/90 border border-gym-border text-[11px] font-display font-bold uppercase tracking-wider text-gym-volt">
+                            01 · Strength Floor
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-display text-2xl font-bold text-gym-white mb-2">
+                            Freihantel & Kraftbereich
+                        </h3>
+                        <p class="text-sm text-gym-silver leading-relaxed">
+                            Zwölf schwere Half Racks, kalibrierte Wettkampfscheiben, Kurzhanteln bis 60 Kilogramm und ausgewählte Plate Loaded Maschinen für gezielten Muskelaufbau.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Bereich 02 -->
+                <article class="group border border-gym-border bg-gym-obsidian rounded-2xl overflow-hidden">
+                    <div class="aspect-[16/10] overflow-hidden bg-gym-steel relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Athletik und Functional Turf Zone" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded bg-gym-obsidian/90 border border-gym-border text-[11px] font-display font-bold uppercase tracking-wider text-gym-volt">
+                            02 · Athletic Turf
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-display text-2xl font-bold text-gym-white mb-2">
+                            Athletik & Performance Bahn
+                        </h3>
+                        <p class="text-sm text-gym-silver leading-relaxed">
+                            30 Meter Sprintbahn mit Gewichtsschlitten, SkiErg, Assault Bikes, Kettlebells und Ruderergometern für funktionelle Ausdauer und Hyrox Vorbereitung.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Bereich 03 -->
+                <article class="group border border-gym-border bg-gym-obsidian rounded-2xl overflow-hidden">
+                    <div class="aspect-[16/10] overflow-hidden bg-gym-steel relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Boutique Kursraum für Pilates und Mobility" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded bg-gym-obsidian/90 border border-gym-border text-[11px] font-display font-bold uppercase tracking-wider text-gym-volt">
+                            03 · Boutique Studio
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-display text-2xl font-bold text-gym-white mb-2">
+                            Reformer Pilates & Mobility
+                        </h3>
+                        <p class="text-sm text-gym-silver leading-relaxed">
+                            Eigener Kursraum mit zwölf Reformer Geräten, geführten Core Sessions, Breathwork und gezieltem Beweglichkeitstraining in kleinen Gruppen.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Bereich 04 -->
+                <article class="group border border-gym-border bg-gym-obsidian rounded-2xl overflow-hidden">
+                    <div class="aspect-[16/10] overflow-hidden bg-gym-steel relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Regeneration und Recovery Lounge nach dem Workout" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        >
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded bg-gym-obsidian/90 border border-gym-border text-[11px] font-display font-bold uppercase tracking-wider text-gym-volt">
+                            04 · Recovery & Bar
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-display text-2xl font-bold text-gym-white mb-2">
+                            Sauna, Eisbad & Protein Bar
+                        </h3>
+                        <p class="text-sm text-gym-silver leading-relaxed">
+                            Schnellere Regeneration nach harten Einheiten durch finnische Sauna, Kältebecken, Normatec Recovery Boots und frisch gemixte Shakes an der Lounge Bar.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KURSPLAN HIGHLIGHTS ==================== -->
+    <section id="kursplan" class="py-20 sm:py-28 bg-gym-obsidian border-b border-gym-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gym-volt mb-3">
+                        Gruppentraining
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-gym-white">
+                        Ausgewählte Sessions der Woche.
+                    </h2>
+                </div>
+                <p class="text-sm text-gym-silver max-w-sm">
+                    Maximal 14 Teilnehmer pro Kurs für persönliches Coaching und saubere Technik.
+                </p>
+            </div>
+
+            <div class="border-t border-gym-border divide-y divide-gym-border">
+                <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center">
+                    <div class="sm:col-span-3 font-display text-sm font-bold text-gym-volt">
+                        Mo & Mi · 07:00 Uhr
+                    </div>
+                    <div class="sm:col-span-5">
+                        <h3 class="font-display text-xl font-bold text-gym-white">Kinetik Engine (Hyrox Prep)</h3>
+                    </div>
+                    <div class="sm:col-span-4 sm:text-right text-xs text-gym-silver">
+                        60 Min. · Ausdauer, Schlitten & Intervalle
+                    </div>
+                </div>
+
+                <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center">
+                    <div class="sm:col-span-3 font-display text-sm font-bold text-gym-volt">
+                        Di & Do · 18:00 Uhr
+                    </div>
+                    <div class="sm:col-span-5">
+                        <h3 class="font-display text-xl font-bold text-gym-white">Barbell Strength & Hypertrophy</h3>
+                    </div>
+                    <div class="sm:col-span-4 sm:text-right text-xs text-gym-silver">
+                        60 Min. · Grundübungen & Kraftsteigerung
+                    </div>
+                </div>
+
+                <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center">
+                    <div class="sm:col-span-3 font-display text-sm font-bold text-gym-volt">
+                        Mi & Fr · 17:30 Uhr
+                    </div>
+                    <div class="sm:col-span-5">
+                        <h3 class="font-display text-xl font-bold text-gym-white">Reformer Athletic Core</h3>
+                    </div>
+                    <div class="sm:col-span-4 sm:text-right text-xs text-gym-silver">
+                        50 Min. · Rumpfstabilität & Kontrolle
+                    </div>
+                </div>
+
+                <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center">
+                    <div class="sm:col-span-3 font-display text-sm font-bold text-gym-volt">
+                        Samstag · 10:30 Uhr
+                    </div>
+                    <div class="sm:col-span-5">
+                        <h3 class="font-display text-xl font-bold text-gym-white">Weekend Team Sweat</h3>
+                    </div>
+                    <div class="sm:col-span-4 sm:text-right text-xs text-gym-silver">
+                        75 Min. · Ganzkörper Workout & Recovery Drink
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MITGLIEDSCHAFTEN ==================== -->
+    <section id="mitgliedschaft" class="py-20 sm:py-28 bg-gym-carbon border-b border-gym-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gym-volt mb-3">
+                    Tarife & Laufzeiten
+                </p>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-gym-white mb-4">
+                    Transparente Mitgliedschaften.
+                </h2>
+                <p class="text-sm sm:text-base text-gym-silver">
+                    Keine versteckten Servicepauschalen. Alle Mitgliedschaften beinhalten einen kostenfreien Körperanalyse Check und eine persönliche Einweisung zum Start.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+                
+                <!-- Tarif 1 -->
+                <div class="bg-gym-obsidian border border-gym-border rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gym-muted">Open Gym</span>
+                        <h3 class="font-display text-2xl font-bold text-gym-white mt-2 mb-2">Studio Zugang</h3>
+                        <p class="text-xs text-gym-silver leading-relaxed mb-6">
+                            Freies Training auf der gesamten Kraft und Athletikfläche inklusive Sauna und Recovery Lounge.
+                        </p>
+                        <div class="pb-6 mb-6 border-b border-gym-border">
+                            <span class="font-display text-4xl font-bold text-gym-white">69 €</span>
+                            <span class="text-xs text-gym-silver"> / Monat (12 Monate Laufzeit)</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gym-silver">
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Zugang täglich von 06:00 bis 23:00 Uhr</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Nutzung von Sauna & Kältebecken</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Start Analyse & Trainingsplan App</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <a href="#probetraining" data-plan="Open Gym (69 € / Monat)" class="plan-select-btn block w-full text-center py-3.5 rounded-lg border border-gym-border text-xs font-bold uppercase tracking-wider text-gym-white hover:border-gym-volt hover:text-gym-volt transition-colors">
+                            Probetraining starten
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarif 2 -->
+                <div class="bg-gym-obsidian border-2 border-gym-volt rounded-2xl p-8 flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gym-volt">All Inclusive</span>
+                            <span class="px-2.5 py-0.5 rounded bg-gym-volt text-gym-obsidian text-[10px] font-bold uppercase">Beliebt</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-gym-white mt-2 mb-2">Performance Club</h3>
+                        <p class="text-xs text-gym-silver leading-relaxed mb-6">
+                            Unbegrenzter Zugang zu allen Trainingsflächen, allen Gruppenkursen sowie Reformer Pilates.
+                        </p>
+                        <div class="pb-6 mb-6 border-b border-gym-border">
+                            <span class="font-display text-4xl font-bold text-gym-white">99 €</span>
+                            <span class="text-xs text-gym-silver"> / Monat (12 Monate Laufzeit)</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gym-silver">
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Alle Leistungen aus Open Gym</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Unbegrenzte Kurse & Reformer Pilates</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Handtuchservice & Mineralgetränke</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Monatlicher Fortschritts Check</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <a href="#probetraining" data-plan="Performance Club (99 € / Monat)" class="plan-select-btn block w-full text-center py-3.5 rounded-lg bg-gym-volt text-gym-obsidian text-xs font-bold uppercase tracking-wider hover:bg-gym-voltHover transition-colors">
+                            Probetraining starten
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarif 3 -->
+                <div class="bg-gym-obsidian border border-gym-border rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gym-muted">Monatlich Kündbar</span>
+                        <h3 class="font-display text-2xl font-bold text-gym-white mt-2 mb-2">Flex Pass</h3>
+                        <p class="text-xs text-gym-silver leading-relaxed mb-6">
+                            Volle Flexibilität ohne langfristige Bindung für Vielreisende oder Projektphasen.
+                        </p>
+                        <div class="pb-6 mb-6 border-b border-gym-border">
+                            <span class="font-display text-4xl font-bold text-gym-white">119 €</span>
+                            <span class="text-xs text-gym-silver"> / Monat (monatlich kündbar)</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gym-silver">
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Open Gym & alle Performance Kurse</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Sauna, Eisbad & Handtuchservice</span></li>
+                            <li class="flex items-center gap-2.5"><span class="text-gym-volt font-bold">✓</span><span>Jederzeit zum Monatsende pausierbar</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <a href="#probetraining" data-plan="Flex Pass (119 € / Monat)" class="plan-select-btn block w-full text-center py-3.5 rounded-lg border border-gym-border text-xs font-bold uppercase tracking-wider text-gym-white hover:border-gym-volt hover:text-gym-volt transition-colors">
+                            Probetraining starten
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROBETRAINING ANFRAGE ==================== -->
+    <section id="probetraining" class="py-20 sm:py-28 bg-gym-obsidian">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-gym-volt mb-3">
+                            Kennenlernen
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-gym-white leading-tight mb-6">
+                            Erlebe das Studio live vor Ort.
+                        </h2>
+                        <p class="text-sm sm:text-base text-gym-silver leading-relaxed mb-8">
+                            Komm für ein kostenfreies Probetraining oder eine geführte Kurseinheit vorbei. Wir zeigen dir alle Trainingsbereiche und beraten dich persönlich zu deinen Zielen.
+                        </p>
+
+                        <div class="space-y-4 pt-6 border-t border-gym-border text-sm">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-gym-muted mb-1">Standort</p>
+                                <p class="text-gym-white font-medium">Kinetik Studio · Babelsberger Straße 24 · 14473 Potsdam</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-gym-muted mb-1">Öffnungszeiten</p>
+                                <p class="text-gym-silver">Montag bis Sonntag · 06:00 bis 23:00 Uhr</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-gym-border">
+                        <p class="text-xs text-gym-muted leading-relaxed">
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-gym-volt hover:underline">Twin Web Studio</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Formular -->
+                <div class="lg:col-span-7">
+                    <div class="bg-gym-carbon border border-gym-border rounded-2xl p-7 sm:p-10">
+                        <h3 class="font-display text-2xl font-bold text-gym-white mb-1">
+                            Kostenloses Probetraining sichern
+                        </h3>
+                        <p class="text-xs text-gym-silver mb-7">
+                            Unverbindlich und inklusive Handtuch sowie Begrüßungsdrink an der Lounge Bar.
+                        </p>
+
+                        <form id="gymForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="memberName" class="block text-[11px] font-semibold uppercase tracking-widest text-gym-silver mb-2">
+                                        Dein Name *
+                                    </label>
+                                    <input type="text" id="memberName" required placeholder="Jonas Krüger"
+                                        class="w-full px-4 py-3 rounded-lg bg-gym-obsidian border border-gym-border text-sm text-gym-white placeholder-gym-muted focus:outline-none focus:border-gym-volt transition-colors">
+                                </div>
+                                <div>
+                                    <label for="memberEmail" class="block text-[11px] font-semibold uppercase tracking-widest text-gym-silver mb-2">
+                                        E-Mail Adresse *
+                                    </label>
+                                    <input type="email" id="memberEmail" required placeholder="name@beispiel.de"
+                                        class="w-full px-4 py-3 rounded-lg bg-gym-obsidian border border-gym-border text-sm text-gym-white placeholder-gym-muted focus:outline-none focus:border-gym-volt transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="trainingFocus" class="block text-[11px] font-semibold uppercase tracking-widest text-gym-silver mb-2">
+                                        Wofür interessierst du dich?
+                                    </label>
+                                    <select id="trainingFocus"
+                                        class="w-full px-4 py-3 rounded-lg bg-gym-obsidian border border-gym-border text-sm text-gym-white focus:outline-none focus:border-gym-volt transition-colors">
+                                        <option value="Open Gym Probetraining">Open Gym Probetraining</option>
+                                        <option value="Performance & Hyrox Kurs">Performance & Hyrox Kurs</option>
+                                        <option value="Reformer Pilates Session">Reformer Pilates Session</option>
+                                        <option value="Personal Coaching Beratung">Personal Coaching Beratung</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="preferredPlan" class="block text-[11px] font-semibold uppercase tracking-widest text-gym-silver mb-2">
+                                        Gewünschter Tarif (optional)
+                                    </label>
+                                    <select id="preferredPlan"
+                                        class="w-full px-4 py-3 rounded-lg bg-gym-obsidian border border-gym-border text-sm text-gym-white focus:outline-none focus:border-gym-volt transition-colors">
+                                        <option value="Erstmal Probetraining">Erstmal nur Probetraining</option>
+                                        <option value="Open Gym (69 € / Monat)">Open Gym (69 € / Monat)</option>
+                                        <option value="Performance Club (99 € / Monat)">Performance Club (99 € / Monat)</option>
+                                        <option value="Flex Pass (119 € / Monat)">Flex Pass (119 € / Monat)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="memberNotes" class="block text-[11px] font-semibold uppercase tracking-widest text-gym-silver mb-2">
+                                    Wunschtag oder Trainingsziel (optional)
+                                </label>
+                                <textarea id="memberNotes" rows="3" placeholder="z. B. Donnerstag ab 17:30 Uhr, Kraftaufbau oder Ausdauer..."
+                                    class="w-full px-4 py-3 rounded-lg bg-gym-obsidian border border-gym-border text-sm text-gym-white placeholder-gym-muted focus:outline-none focus:border-gym-volt transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3.5 rounded-lg border border-red-800/70 bg-red-950/40 text-xs text-red-300">
+                                Bitte gib deinen Namen und eine gültige E-Mail Adresse an.
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-lg bg-gym-volt text-gym-obsidian text-xs font-bold tracking-[0.14em] uppercase hover:bg-gym-voltHover transition-colors cursor-pointer">
+                                Probetraining verbindlich anfragen
+                            </button>
+                        </form>
+
+                        <!-- Bestätigung -->
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <p class="font-display text-2xl font-bold text-gym-volt mb-2">
+                                Dein Probetraining ist reserviert
+                            </p>
+                            <p id="successText" class="text-sm text-gym-silver max-w-md mx-auto leading-relaxed mb-6">
+                                Stark, dass du dabei bist! Wir haben dir alle Infos und deinen Tagespass per E-Mail gesendet.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg border border-gym-border text-xs font-semibold uppercase tracking-wider text-gym-white hover:border-gym-volt transition-colors cursor-pointer">
+                                Weitere Anfrage senden
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-gym-carbon border-t border-gym-border py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-gym-border">
+                <div>
+                    <span class="font-display text-base font-bold uppercase tracking-wider text-gym-white">
+                        Kinetik Studio · Performance & Athletic Club
+                    </span>
+                    <span class="text-xs text-gym-muted block mt-1">
+                        Babelsberger Straße 24 · 14473 Potsdam
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-medium uppercase tracking-wider text-gym-silver">
+                    <a href="#bereiche" class="hover:text-gym-volt transition-colors">Training</a>
+                    <a href="#kursplan" class="hover:text-gym-volt transition-colors">Kursplan</a>
+                    <a href="#mitgliedschaft" class="hover:text-gym-volt transition-colors">Mitgliedschaft</a>
+                    <a href="mockup.html" class="text-gym-volt font-bold hover:underline">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-gym-muted">
+                <p>Design Beispiel von <a href="index.html" class="text-gym-white hover:underline">Twin Web Studio</a></p>
+                <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-gym-carbon border border-gym-border text-gym-volt shadow-lg hover:border-gym-volt flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Tarif-Auswahl übernimmt Wert ins Formular
+            const planSelect = document.getElementById('preferredPlan');
+            document.querySelectorAll('.plan-select-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedPlan = btn.getAttribute('data-plan');
+                    if (selectedPlan && planSelect) {
+                        planSelect.value = selectedPlan;
+                    }
+                    document.getElementById('probetraining').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // 4. Probetraining Formular Bestätigung
+            const gymForm = document.getElementById('gymForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const successText = document.getElementById('successText');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            gymForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('memberName').value.trim();
+                const email = document.getElementById('memberEmail').value.trim();
+                const focus = document.getElementById('trainingFocus').value;
+
+                if (!name || !email.includes('@')) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                gymForm.classList.add('hidden');
+                successText.textContent = `Stark, ${name}! Deine Anfrage für "${focus}" ist eingegangen. Wir haben dir deinen kostenlosen Tagespass an ${email} gesendet.`;
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                gymForm.reset();
+                formSuccess.classList.add('hidden');
+                gymForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
