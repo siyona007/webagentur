@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auktionshaus von Velden | Kunst, Uhren & Raritäten</title>
+    <meta name="description" content="Auktionshaus von Velden: Kuratierte Auktionen für erlesene Kunstwerke, mechanische Sammleruhren, historische Möbel und seltene Objekte.">
+    
+    <!-- Google Fonts: Cinzel & Cormorant Garamond (Serif) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        velden: {
+                            obsidian: '#11100E',
+                            charcoal: '#191714',
+                            velvet: '#221F1B',
+                            border: '#332E27',
+                            gold: '#C6A267',
+                            goldLight: '#DEC28E',
+                            ivory: '#F4EFE6',
+                            parchment: '#B8B0A2',
+                            muted: '#7D7569'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #11100E;
+            color: #F4EFE6;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-velden-obsidian text-velden-ivory selection:bg-velden-gold selection:text-velden-obsidian">
+
+    <!-- ==================== DEZENTE DEMO-LEISTE ZURÜCK ZU TWIN WEB STUDIO ==================== -->
+    <div class="bg-velden-charcoal border-b border-velden-border py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] tracking-wider uppercase text-velden-parchment">
+            <a href="mockup.html" class="hover:text-velden-gold transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline text-velden-muted">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-velden-obsidian/95 backdrop-blur-md border-b border-velden-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Vintage Emblem & Name -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-full border border-velden-gold/60 flex items-center justify-center text-velden-gold font-display text-sm tracking-widest group-hover:border-velden-gold transition-colors">
+                    V
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display text-sm sm:text-base font-semibold tracking-[0.22em] uppercase text-velden-ivory leading-none">
+                        Von Velden
+                    </span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-velden-gold mt-1">
+                        Auktionshaus seit 1924
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-wider uppercase text-velden-parchment">
+                <a href="#katalog" class="hover:text-velden-gold transition-colors">Katalog</a>
+                <a href="#termine" class="hover:text-velden-gold transition-colors">Auktionen</a>
+                <a href="#einlieferung" class="hover:text-velden-gold transition-colors">Einlieferung</a>
+                <a href="#kontakt" class="ml-2 px-5 py-2.5 border border-velden-gold text-velden-gold text-xs font-medium tracking-[0.16em] uppercase hover:bg-velden-gold hover:text-velden-obsidian transition-colors">
+                    Objekt schätzen lassen
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 text-velden-ivory hover:text-velden-gold focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-velden-charcoal border-b border-velden-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#katalog" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-wider text-velden-ivory border-b border-velden-border">Katalog</a>
+            <a href="#termine" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-wider text-velden-ivory border-b border-velden-border">Auktionen</a>
+            <a href="#einlieferung" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-wider text-velden-ivory border-b border-velden-border">Einlieferung</a>
+            <div class="pt-2">
+                <a href="#kontakt" class="mobile-nav-link block w-full text-center py-3 border border-velden-gold text-velden-gold text-xs uppercase tracking-[0.16em] hover:bg-velden-gold hover:text-velden-obsidian transition-colors">
+                    Objekt schätzen lassen
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-velden-border overflow-hidden">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                
+                <!-- Linke Spalte: Extravagante Typografie (ohne Kursivschrift) -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="w-8 h-[1px] bg-velden-gold"></span>
+                        <span class="text-xs font-medium tracking-[0.22em] uppercase text-velden-gold">
+                            Herbstauktion · Berlin & Digital
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-medium text-velden-ivory leading-[1.12] tracking-wide mb-6">
+                        Werte mit Geschichte in erlesene Hände vermitteln.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-velden-parchment leading-relaxed max-w-2xl mb-10 font-light">
+                        Seit über einem Jahrhundert kuratiert das Auktionshaus von Velden bedeutende Gemälde, historische Zeitmesser, Skulpturen und seltene Sammlerstücke für internationale Liebhaber und Museen.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#katalog" class="inline-flex items-center justify-center px-8 py-4 bg-velden-gold text-velden-obsidian text-xs font-semibold tracking-[0.18em] uppercase hover:bg-velden-goldLight transition-colors">
+                            Aktuellen Katalog entdecken
+                        </a>
+                        <a href="#kontakt" class="inline-flex items-center justify-center px-8 py-4 border border-velden-border text-velden-ivory text-xs font-medium tracking-[0.18em] uppercase hover:border-velden-gold hover:text-velden-gold transition-colors">
+                            Unverbindliche Schätzung
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Dunkles Sammlerobjekt im Rahmen -->
+                <div class="lg:col-span-5">
+                    <div class="relative p-3 border border-velden-border bg-velden-charcoal">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-velden-obsidian">
+                            <img 
+                                src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85" 
+                                alt="Klassisches Ölgemälde als Hauptlos der Herbstauktion" 
+                                class="w-full h-full object-cover object-center"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-velden-obsidian/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between border-t border-velden-gold/40 pt-3.5">
+                                <div>
+                                    <p class="text-[10px] tracking-[0.2em] uppercase text-velden-gold">Hauptlos Nr. 01</p>
+                                    <p class="font-serif text-xl text-velden-ivory mt-0.5">Florales Stillleben, um 1885</p>
+                                </div>
+                                <span class="font-serif text-lg text-velden-goldLight">18.500 €</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dezente Kennzahlen unten -->
+            <div class="mt-16 sm:mt-20 pt-8 border-t border-velden-border grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div>
+                    <p class="font-display text-2xl text-velden-gold">100 Jahre</p>
+                    <p class="text-xs text-velden-parchment mt-1 tracking-wide">Tradition, Diskretion und geprüfte Expertise</p>
+                </div>
+                <div>
+                    <p class="font-display text-2xl text-velden-gold">42 Länder</p>
+                    <p class="text-xs text-velden-parchment mt-1 tracking-wide">Internationale Bieter im Saal und online</p>
+                </div>
+                <div>
+                    <p class="font-display text-2xl text-velden-gold">94 Prozent</p>
+                    <p class="text-xs text-velden-parchment mt-1 tracking-wide">Erfolgreiche Zuschlagsquote in unseren Hauptauktionen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AUSGEWÄHLTE LOSE (KATALOG MIT OBJEKTBILDERN) ==================== -->
+    <section id="katalog" class="py-20 sm:py-28 bg-velden-charcoal border-b border-velden-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            
+            <!-- Überschrift & Filter-Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <p class="text-xs font-medium tracking-[0.22em] uppercase text-velden-gold mb-3">
+                        Auktionskatalog
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-medium text-velden-ivory tracking-wide">
+                        Ausgewählte Objekte der Saison
+                    </h2>
+                </div>
+
+                <!-- Kategorie Filter -->
+                <div class="flex flex-wrap gap-2 text-xs tracking-wider uppercase">
+                    <button type="button" data-filter="alle" class="filter-btn px-4 py-2 border border-velden-gold bg-velden-gold text-velden-obsidian font-semibold transition-colors cursor-pointer">
+                        Alle Lose
+                    </button>
+                    <button type="button" data-filter="kunst" class="filter-btn px-4 py-2 border border-velden-border text-velden-parchment hover:border-velden-gold hover:text-velden-gold transition-colors cursor-pointer">
+                        Gemälde & Skulptur
+                    </button>
+                    <button type="button" data-filter="uhren" class="filter-btn px-4 py-2 border border-velden-border text-velden-parchment hover:border-velden-gold hover:text-velden-gold transition-colors cursor-pointer">
+                        Uhren & Schmuck
+                    </button>
+                    <button type="button" data-filter="interieur" class="filter-btn px-4 py-2 border border-velden-border text-velden-parchment hover:border-velden-gold hover:text-velden-gold transition-colors cursor-pointer">
+                        Möbel & Raritäten
+                    </button>
+                </div>
+            </div>
+
+            <!-- Objekt Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
+                
+                <!-- Objekt 01 -->
+                <article class="lot-card group border border-velden-border bg-velden-obsidian p-4 flex flex-col justify-between transition-colors hover:border-velden-gold/70" data-category="uhren">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-velden-velvet mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=85" 
+                                alt="Mechanischer Chronograph aus Gelbgold" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-velden-obsidian/90 border border-velden-border text-[10px] tracking-[0.18em] uppercase text-velden-gold">
+                                Los 104
+                            </span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-velden-muted mb-1">Genf · um 1962</p>
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory mb-2 group-hover:text-velden-gold transition-colors">
+                            Chronograph in 18 Karat Gelbgold
+                        </h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed mb-6">
+                            Handaufzugswerk mit originalem Zifferblatt, geprägtem Gehäuseboden und dokumentierter Erstauslieferung.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-velden-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-velden-muted block">Schätzpreis</span>
+                            <span class="font-serif text-xl text-velden-goldLight">14.000 €</span>
+                        </div>
+                        <button type="button" data-lot="Los 104: Chronograph in 18 Karat Gelbgold" class="bid-inquiry-btn text-xs uppercase tracking-[0.15em] text-velden-ivory hover:text-velden-gold transition-colors cursor-pointer">
+                            Gebot anfragen →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Objekt 02 -->
+                <article class="lot-card group border border-velden-border bg-velden-obsidian p-4 flex flex-col justify-between transition-colors hover:border-velden-gold/70" data-category="kunst">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-velden-velvet mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=900&q=85" 
+                                alt="Klassische Marmorbüste auf Sockel" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-velden-obsidian/90 border border-velden-border text-[10px] tracking-[0.18em] uppercase text-velden-gold">
+                                Los 118
+                            </span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-velden-muted mb-1">Florenz · 19. Jahrhundert</p>
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory mb-2 group-hover:text-velden-gold transition-colors">
+                            Klassizistische Büste aus Carrara Marmor
+                        </h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed mb-6">
+                            Fein gearbeitete Porträtskulptur auf gedrechseltem Marmorsockel aus einer norddeutschen Privatsammlung.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-velden-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-velden-muted block">Schätzpreis</span>
+                            <span class="font-serif text-xl text-velden-goldLight">9.200 €</span>
+                        </div>
+                        <button type="button" data-lot="Los 118: Klassizistische Büste aus Carrara Marmor" class="bid-inquiry-btn text-xs uppercase tracking-[0.15em] text-velden-ivory hover:text-velden-gold transition-colors cursor-pointer">
+                            Gebot anfragen →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Objekt 03 -->
+                <article class="lot-card group border border-velden-border bg-velden-obsidian p-4 flex flex-col justify-between transition-colors hover:border-velden-gold/70" data-category="interieur">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-velden-velvet mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" 
+                                alt="Antiker Salon Sessel mit Samtbezug" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-velden-obsidian/90 border border-velden-border text-[10px] tracking-[0.18em] uppercase text-velden-gold">
+                                Los 129
+                            </span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-velden-muted mb-1">Wien · um 1910</p>
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory mb-2 group-hover:text-velden-gold transition-colors">
+                            Salon Fauteuil aus massivem Nussbaum
+                        </h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed mb-6">
+                            Aufwendig restauriertes Einzelstück mit handgefertigter Polsterung und feiner Messingeinlage.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-velden-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-velden-muted block">Schätzpreis</span>
+                            <span class="font-serif text-xl text-velden-goldLight">4.800 €</span>
+                        </div>
+                        <button type="button" data-lot="Los 129: Salon Fauteuil aus massivem Nussbaum" class="bid-inquiry-btn text-xs uppercase tracking-[0.15em] text-velden-ivory hover:text-velden-gold transition-colors cursor-pointer">
+                            Gebot anfragen →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Objekt 04 -->
+                <article class="lot-card group border border-velden-border bg-velden-obsidian p-4 flex flex-col justify-between transition-colors hover:border-velden-gold/70" data-category="kunst">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-velden-velvet mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=900&q=85" 
+                                alt="Landschaftsgemälde in historischem Goldrahmen" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-velden-obsidian/90 border border-velden-border text-[10px] tracking-[0.18em] uppercase text-velden-gold">
+                                Los 142
+                            </span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-velden-muted mb-1">Dresden · um 1870</p>
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory mb-2 group-hover:text-velden-gold transition-colors">
+                            Abendstimmung am Flusslauf, Öl auf Leinwand
+                        </h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed mb-6">
+                            Unten rechts signiert, im originalen blattvergoldeten Galerierahmen mit rückseitigem Ausstellungsetikett.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-velden-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-velden-muted block">Schätzpreis</span>
+                            <span class="font-serif text-xl text-velden-goldLight">12.500 €</span>
+                        </div>
+                        <button type="button" data-lot="Los 142: Abendstimmung am Flusslauf" class="bid-inquiry-btn text-xs uppercase tracking-[0.15em] text-velden-ivory hover:text-velden-gold transition-colors cursor-pointer">
+                            Gebot anfragen →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Objekt 05 -->
+                <article class="lot-card group border border-velden-border bg-velden-obsidian p-4 flex flex-col justify-between transition-colors hover:border-velden-gold/70" data-category="uhren">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-velden-velvet mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=900&q=85" 
+                                alt="Historische Taschenuhr mit Sprungdeckel" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-velden-obsidian/90 border border-velden-border text-[10px] tracking-[0.18em] uppercase text-velden-gold">
+                                Los 156
+                            </span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-velden-muted mb-1">Glashütte · um 1905</p>
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory mb-2 group-hover:text-velden-gold transition-colors">
+                            Savonnette Taschenuhr mit Emailzifferblatt
+                        </h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed mb-6">
+                            Dreideckeliges Goldgehäuse mit feiner Guillochierung, gebläuten Stahlzeigern und geprüftem Gangwerk.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-velden-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-velden-muted block">Schätzpreis</span>
+                            <span class="font-serif text-xl text-velden-goldLight">6.400 €</span>
+                        </div>
+                        <button type="button" data-lot="Los 156: Savonnette Taschenuhr mit Emailzifferblatt" class="bid-inquiry-btn text-xs uppercase tracking-[0.15em] text-velden-ivory hover:text-velden-gold transition-colors cursor-pointer">
+                            Gebot anfragen →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Objekt 06 -->
+                <article class="lot-card group border border-velden-border bg-velden-obsidian p-4 flex flex-col justify-between transition-colors hover:border-velden-gold/70" data-category="interieur">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-velden-velvet mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85" 
+                                alt="Seltenes Porzellan und Sammlergefäß" 
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-velden-obsidian/90 border border-velden-border text-[10px] tracking-[0.18em] uppercase text-velden-gold">
+                                Los 171
+                            </span>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-velden-muted mb-1">Meißen · um 1890</p>
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory mb-2 group-hover:text-velden-gold transition-colors">
+                            Paar Deckelvasen mit handgemaltem Dekor
+                        </h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed mb-6">
+                            Unterglasurblaue Schwertermarke, feine Goldstaffage und unbeschädigter Originalzustand aus Adelsbesitz.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-velden-border flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-velden-muted block">Schätzpreis</span>
+                            <span class="font-serif text-xl text-velden-goldLight">7.900 €</span>
+                        </div>
+                        <button type="button" data-lot="Los 171: Paar Deckelvasen mit handgemaltem Dekor" class="bid-inquiry-btn text-xs uppercase tracking-[0.15em] text-velden-ivory hover:text-velden-gold transition-colors cursor-pointer">
+                            Gebot anfragen →
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AUKTIONSTERMINE & VORBESICHTIGUNG ==================== -->
+    <section id="termine" class="py-20 sm:py-28 bg-velden-obsidian border-b border-velden-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-medium tracking-[0.22em] uppercase text-velden-gold mb-3">
+                    Kalender & Vorbesichtigung
+                </p>
+                <h2 class="font-display text-3xl sm:text-4xl font-medium text-velden-ivory tracking-wide">
+                    Kommende Saalauktionen
+                </h2>
+            </div>
+
+            <div class="border-t border-velden-border divide-y divide-velden-border">
+                
+                <!-- Termin 1 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <span class="font-display text-lg text-velden-gold block">14. November</span>
+                        <span class="text-xs text-velden-muted uppercase tracking-wider">15:00 Uhr · Berlin</span>
+                    </div>
+                    <div class="md:col-span-6">
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory">
+                            Alte Meister, Gemälde des 19. Jahrhunderts & Skulptur
+                        </h3>
+                        <p class="text-xs text-velden-parchment mt-1">
+                            Vorbesichtigung täglich von 11:00 bis 18:00 Uhr in unseren Ausstellungsräumen.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3 md:text-right">
+                        <a href="#kontakt" class="inline-block text-xs uppercase tracking-[0.16em] text-velden-gold hover:text-velden-goldLight transition-colors">
+                            Saalplatz reservieren →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Termin 2 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <span class="font-display text-lg text-velden-gold block">28. November</span>
+                        <span class="text-xs text-velden-muted uppercase tracking-wider">16:30 Uhr · Hybrid</span>
+                    </div>
+                    <div class="md:col-span-6">
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory">
+                            Bedeutende Sammleruhren, Juwelen & Silber
+                        </h3>
+                        <p class="text-xs text-velden-parchment mt-1">
+                            Teilnahme im Auktionssaal, telefonisch oder über unser schriftliches Gebotsverfahren.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3 md:text-right">
+                        <a href="#kontakt" class="inline-block text-xs uppercase tracking-[0.16em] text-velden-gold hover:text-velden-goldLight transition-colors">
+                            Katalog anfordern →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Termin 3 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <span class="font-display text-lg text-velden-gold block">12. Dezember</span>
+                        <span class="text-xs text-velden-muted uppercase tracking-wider">14:00 Uhr · Berlin</span>
+                    </div>
+                    <div class="md:col-span-6">
+                        <h3 class="font-serif text-2xl font-semibold text-velden-ivory">
+                            Europäisches Kunsthandwerk, Porzellan & Interieur
+                        </h3>
+                        <p class="text-xs text-velden-parchment mt-1">
+                            Kuratierte Einzelstücke aus privaten Nachlässen und historischen Sammlungen.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3 md:text-right">
+                        <a href="#kontakt" class="inline-block text-xs uppercase tracking-[0.16em] text-velden-gold hover:text-velden-goldLight transition-colors">
+                            Saalplatz reservieren →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EINLIEFERUNG & EXPERTISE ==================== -->
+    <section id="einlieferung" class="py-20 sm:py-28 bg-velden-charcoal border-b border-velden-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <div class="lg:col-span-5">
+                    <p class="text-xs font-medium tracking-[0.22em] uppercase text-velden-gold mb-3">
+                        Einlieferung
+                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-medium text-velden-ivory leading-snug tracking-wide mb-5">
+                        Vertrauen Sie Ihre Sammlerstücke erfahrenen Experten an.
+                    </h2>
+                    <p class="text-sm text-velden-parchment leading-relaxed">
+                        Unsere Kunsthistoriker und Uhrenexperten bewerten Einzelobjekte ebenso sorgfältig wie vollständige Nachlässe. Kostenfrei, vertraulich und auf Wunsch direkt bei Ihnen vor Ort.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2">
+                    <div class="border-l border-velden-gold/50 pl-5">
+                        <span class="text-xs font-display tracking-widest text-velden-gold block mb-2">I. Bewertung</span>
+                        <h3 class="font-serif text-xl font-semibold text-velden-ivory mb-2">Kostenfreie Expertise</h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed">
+                            Senden Sie uns vorab Fotografien und Maße Ihres Objekts für eine fundierte Ersteinschätzung.
+                        </p>
+                    </div>
+
+                    <div class="border-l border-velden-gold/50 pl-5">
+                        <span class="text-xs font-display tracking-widest text-velden-gold block mb-2">II. Präsentation</span>
+                        <h3 class="font-serif text-xl font-semibold text-velden-ivory mb-2">Katalog & Fotografie</h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed">
+                            Jedes Los wird professionell fotografiert, wissenschaftlich beschrieben und international beworben.
+                        </p>
+                    </div>
+
+                    <div class="border-l border-velden-gold/50 pl-5">
+                        <span class="text-xs font-display tracking-widest text-velden-gold block mb-2">III. Versteigerung</span>
+                        <h3 class="font-serif text-xl font-semibold text-velden-ivory mb-2">Internationale Reichweite</h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed">
+                            Durch Saalbieter, Telefongebote und Live Streams erzielen wir bestmögliche Zuschläge.
+                        </p>
+                    </div>
+
+                    <div class="border-l border-velden-gold/50 pl-5">
+                        <span class="text-xs font-display tracking-widest text-velden-gold block mb-2">IV. Abwicklung</span>
+                        <h3 class="font-serif text-xl font-semibold text-velden-ivory mb-2">Diskrete Auszahlung</h3>
+                        <p class="text-xs text-velden-parchment leading-relaxed">
+                            Transparente Abrechnung und pünktliche Auszahlung des Erlöses nach erfolgter Auktion.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAKT & SCHÄTZUNGSANFRAGE ==================== -->
+    <section id="kontakt" class="py-20 sm:py-28 bg-velden-obsidian">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-medium tracking-[0.22em] uppercase text-velden-gold mb-3">
+                            Kontakt & Beratung
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-medium text-velden-ivory leading-snug tracking-wide mb-6">
+                            Persönliches Gespräch vereinbaren.
+                        </h2>
+                        <p class="text-sm text-velden-parchment leading-relaxed mb-8">
+                            Ob Sie ein Gebot für ein bestimmtes Los abgeben oder ein Objekt aus Ihrem Besitz schätzen lassen möchten: Wir nehmen uns gerne Zeit für Ihr Anliegen.
+                        </p>
+
+                        <div class="space-y-4 pt-6 border-t border-velden-border text-sm">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-velden-muted mb-1">Auktionshaus</p>
+                                <p class="text-velden-ivory">Auktionshaus von Velden GmbH</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-velden-muted mb-1">Ausstellungsräume</p>
+                                <p class="text-velden-parchment">Kurfürstendamm 182 · 10707 Berlin</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-velden-muted mb-1">Telefon & Empfang</p>
+                                <p class="text-velden-goldLight">+49 30 884 21 90</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-velden-border">
+                        <p class="text-xs text-velden-muted leading-relaxed">
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-velden-gold hover:underline">Twin Web Studio</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Formular -->
+                <div class="lg:col-span-7">
+                    <div class="border border-velden-border bg-velden-charcoal p-7 sm:p-10">
+                        <h3 class="font-display text-xl font-medium tracking-wide text-velden-ivory mb-1">
+                            Anfrage an unsere Experten
+                        </h3>
+                        <p class="text-xs text-velden-muted mb-7">
+                            Alle Angaben werden streng vertraulich behandelt.
+                        </p>
+
+                        <form id="auctionForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-[11px] uppercase tracking-widest text-velden-parchment mb-2">
+                                        Ihr Name *
+                                    </label>
+                                    <input type="text" id="name" required placeholder="Dr. Arthur von Berg"
+                                        class="w-full px-4 py-3 bg-velden-obsidian border border-velden-border text-sm text-velden-ivory placeholder-velden-muted focus:outline-none focus:border-velden-gold transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-[11px] uppercase tracking-widest text-velden-parchment mb-2">
+                                        E-Mail Adresse *
+                                    </label>
+                                    <input type="email" id="email" required placeholder="name@beispiel.de"
+                                        class="w-full px-4 py-3 bg-velden-obsidian border border-velden-border text-sm text-velden-ivory placeholder-velden-muted focus:outline-none focus:border-velden-gold transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-[11px] uppercase tracking-widest text-velden-parchment mb-2">
+                                    Anliegen
+                                </label>
+                                <select id="subject"
+                                    class="w-full px-4 py-3 bg-velden-obsidian border border-velden-border text-sm text-velden-ivory focus:outline-none focus:border-velden-gold transition-colors">
+                                    <option value="Objekt zur Schätzung einreichen">Objekt zur kostenfreien Schätzung einreichen</option>
+                                    <option value="Schriftliches oder telefonisches Gebot">Schriftliches oder telefonisches Gebot abgeben</option>
+                                    <option value="Termin zur Vorbesichtigung">Persönlichen Termin zur Vorbesichtigung vereinbaren</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-[11px] uppercase tracking-widest text-velden-parchment mb-2">
+                                    Beschreibung des Objekts oder Losnummer *
+                                </label>
+                                <textarea id="message" rows="4" required placeholder="Bitte beschreiben Sie kurz Künstler, Epoche, Maße oder die gewünschte Losnummer..."
+                                    class="w-full px-4 py-3 bg-velden-obsidian border border-velden-border text-sm text-velden-ivory placeholder-velden-muted focus:outline-none focus:border-velden-gold transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3 border border-red-800/70 bg-red-950/40 text-xs text-red-300">
+                                Bitte tragen Sie Ihren Namen, eine gültige E-Mail Adresse und eine kurze Nachricht ein.
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 px-6 bg-velden-gold text-velden-obsidian text-xs font-semibold tracking-[0.18em] uppercase hover:bg-velden-goldLight transition-colors cursor-pointer">
+                                Anfrage absenden
+                            </button>
+                        </form>
+
+                        <!-- Bestätigung -->
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <p class="font-display text-2xl text-velden-gold mb-2">
+                                Vielen Dank für Ihre Nachricht
+                            </p>
+                            <p id="successSummary" class="text-sm text-velden-parchment max-w-md mx-auto leading-relaxed mb-6">
+                                Unser Expertenteam hat Ihre Anfrage erhalten und meldet sich diskret bei Ihnen zurück.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 border border-velden-border text-xs uppercase tracking-widest text-velden-ivory hover:border-velden-gold transition-colors cursor-pointer">
+                                Weitere Anfrage senden
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-velden-charcoal border-t border-velden-border py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-velden-border">
+                <div class="flex items-center gap-3">
+                    <span class="font-display text-sm tracking-[0.22em] uppercase text-velden-ivory">
+                        Auktionshaus von Velden
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-wider text-velden-parchment">
+                    <a href="#katalog" class="hover:text-velden-gold transition-colors">Katalog</a>
+                    <a href="#termine" class="hover:text-velden-gold transition-colors">Auktionen</a>
+                    <a href="#einlieferung" class="hover:text-velden-gold transition-colors">Einlieferung</a>
+                    <a href="mockup.html" class="text-velden-gold hover:text-velden-goldLight transition-colors">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-velden-muted">
+                <p>Auktionshaus von Velden · Beispielseite von Twin Web Studio</p>
+                <p>Alle gezeigten Objekte und Preise dienen als Musterbeispiele.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-velden-charcoal border border-velden-border text-velden-gold shadow-lg hover:border-velden-gold flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Katalog-Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const lotCards = document.querySelectorAll('.lot-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('border-velden-gold', 'bg-velden-gold', 'text-velden-obsidian', 'font-semibold');
+                        b.classList.add('border-velden-border', 'text-velden-parchment');
+                    });
+                    btn.classList.add('border-velden-gold', 'bg-velden-gold', 'text-velden-obsidian', 'font-semibold');
+                    btn.classList.remove('border-velden-border', 'text-velden-parchment');
+
+                    lotCards.forEach(card => {
+                        if (selected === 'alle' || card.getAttribute('data-category') === selected) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Direktes Gebot anfragen füllt das Formular vor
+            const messageInput = document.getElementById('message');
+            const subjectSelect = document.getElementById('subject');
+
+            document.querySelectorAll('.bid-inquiry-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lotTitle = btn.getAttribute('data-lot');
+                    subjectSelect.value = 'Schriftliches oder telefonisches Gebot';
+                    messageInput.value = `Sehr geehrte Damen und Herren, ich interessiere mich für ${lotTitle} und bitte um Informationen zur Gebotsabgabe.`;
+                    document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // 5. Muster-Formular Bestätigung
+            const auctionForm = document.getElementById('auctionForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            auctionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const msg = messageInput.value.trim();
+
+                if (!name || !email.includes('@') || !msg) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                auctionForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                auctionForm.reset();
+                formSuccess.classList.add('hidden');
+                auctionForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
