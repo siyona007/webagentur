@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osteria & Feuer | Saisonale Abendküche & Weinbar</title>
+    <meta name="description" content="Osteria & Feuer: Handgemachte Pasta, offene Feuerküche, kuratierte Naturweine und herzliche Gastfreundschaft am Abend.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        dine: {
+                            night: '#141917',
+                            slate: '#1C2320',
+                            card: '#232B28',
+                            border: '#323D39',
+                            ivory: '#F5F1EB',
+                            mist: '#BDB6AC',
+                            muted: '#857F76',
+                            copper: '#C58B59',
+                            copperLight: '#DCAA7E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #141917;
+            color: #F5F1EB;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-dine-night text-dine-ivory selection:bg-dine-copper selection:text-dine-night">
+
+    <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
+    <div class="bg-dine-slate border-b border-dine-border py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wider uppercase text-dine-mist">
+            <a href="mockup.html" class="hover:text-dine-copper transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline text-dine-muted">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-dine-night/95 backdrop-blur-md border-b border-dine-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Restaurant Name -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-full border border-dine-copper/60 flex items-center justify-center text-dine-copper font-serif text-lg font-semibold group-hover:border-dine-copper transition-colors">
+                    O
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-dine-ivory leading-none">
+                        Osteria & Feuer
+                    </span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-dine-copper mt-1">
+                        Abendküche & Weinbar
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-wider uppercase text-dine-mist">
+                <a href="#menue" class="hover:text-dine-copper transition-colors">Abendkarte</a>
+                <a href="#weinkeller" class="hover:text-dine-copper transition-colors">Weinbar</a>
+                <a href="#zeiten" class="hover:text-dine-copper transition-colors">Öffnungszeiten</a>
+                <a href="#reservieren" class="ml-2 px-5 py-2.5 rounded-lg bg-dine-copper text-dine-night text-xs font-semibold tracking-[0.14em] uppercase hover:bg-dine-copperLight transition-colors">
+                    Tisch reservieren
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 text-dine-ivory hover:text-dine-copper focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dine-slate border-b border-dine-border px-5 pt-3 pb-6 space-y-3">
+            <a href="#menue" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-wider text-dine-ivory border-b border-dine-border">Abendkarte</a>
+            <a href="#weinkeller" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-wider text-dine-ivory border-b border-dine-border">Weinbar</a>
+            <a href="#zeiten" class="mobile-nav-link block py-2.5 text-sm uppercase tracking-wider text-dine-ivory border-b border-dine-border">Öffnungszeiten</a>
+            <div class="pt-2">
+                <a href="#reservieren" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-dine-copper text-dine-night text-xs font-semibold uppercase tracking-[0.14em] hover:bg-dine-copperLight transition-colors">
+                    Tisch reservieren
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28 bg-dine-night border-b border-dine-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="w-8 h-[1px] bg-dine-copper"></span>
+                        <span class="text-xs font-medium tracking-[0.2em] uppercase text-dine-copper">
+                            Dienstag bis Sonntag · Ab 17:30 Uhr
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-dine-ivory leading-[1.08] tracking-tight mb-6">
+                        Offenes Feuer, handgemachte Pasta und ausgewählte Winzerweine.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-dine-mist leading-relaxed max-w-2xl mb-10 font-light">
+                        In der Osteria & Feuer verbinden wir traditionelles Handwerk mit saisonalen Zutaten aus regionaler Landwirtschaft. Gekocht wird auf offenem Buchenholzfeuer, begleitet von offenen Weinen aus kleinen europäischen Weingütern.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#reservieren" class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-dine-copper text-dine-night text-xs font-semibold tracking-[0.16em] uppercase hover:bg-dine-copperLight transition-colors">
+                            Tisch für heute Abend sichern
+                        </a>
+                        <a href="#menue" class="inline-flex items-center justify-center px-8 py-4 rounded-lg border border-dine-border text-dine-ivory text-xs font-medium tracking-[0.16em] uppercase hover:border-dine-copper hover:text-dine-copper transition-colors">
+                            Aktuelle Abendkarte
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Kulinarische Fotografie -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-dine-border bg-dine-slate aspect-[4/4.6]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Abendstimmung und fein angerichtete Speisen im Restaurant" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-dine-night/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 border-t border-dine-copper/40 pt-3.5 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.18em] text-dine-copper">Empfehlung des Küchenchefs</p>
+                                <p class="font-serif text-xl text-dine-ivory mt-0.5">Vier Gang Abendmenü</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight">64 €</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABENDKARTE ==================== -->
+    <section id="menue" class="py-20 sm:py-28 bg-dine-slate border-b border-dine-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-medium tracking-[0.2em] uppercase text-dine-copper mb-3">
+                        Saisonale Auswahl
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-dine-ivory leading-tight">
+                        Auszug aus unserer Abendkarte.
+                    </h2>
+                </div>
+                <p class="text-sm text-dine-mist max-w-sm leading-relaxed">
+                    Alle Gerichte lassen sich wunderbar in der Tischmitte teilen oder als klassische Menüfolge genießen.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                
+                <!-- Vorspeisen & Pasta -->
+                <div>
+                    <h3 class="font-serif text-2xl font-semibold text-dine-copper pb-3 mb-6 border-b border-dine-border">
+                        Antipasti & Handgemachte Pasta
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Gegrillte Burrata auf geschmorten Datteltomaten</p>
+                                <p class="text-xs text-dine-mist mt-1">Basilikumöl, geröstete Pinienkerne und warmes Sauerteigbrot vom Grill</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">14,50 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Rote Bete Carpaccio mit Haselnussvinaigrette</p>
+                                <p class="text-xs text-dine-mist mt-1">Gereifter Bergkäse, eingelegte Senfsaat und frischer Kerbel</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">13,00 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Tagliolini mit brauner Salbeibutter & Trüffel</p>
+                                <p class="text-xs text-dine-mist mt-1">Täglich frisch gewalzte Eiernudeln, 24 Monate gereifter Parmesan</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">21,00 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Handgeformte Ricotta Ravioli</p>
+                                <p class="text-xs text-dine-mist mt-1">Gerösteter Kürbis, Amaretti Brösel und Zitronenthymian</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">19,50 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vom Feuer & Dessert -->
+                <div>
+                    <h3 class="font-serif text-2xl font-semibold text-dine-copper pb-3 mb-6 border-b border-dine-border">
+                        Vom Holzfeuer & Dolce
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Dry Aged Entrecôte vom Buchenholzgrill</p>
+                                <p class="text-xs text-dine-mist mt-1">Rosmarinkartoffeln, geschmorte Schalotten und Rotweinjus</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">32,00 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Im Ganzen gegrillter Wolfsbarsch</p>
+                                <p class="text-xs text-dine-mist mt-1">Fenchelsalat, Amalfi Zitrone, Kapern und Olivenöl</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">28,50 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Blumenkohlsteak aus der Glut (Vegan)</p>
+                                <p class="text-xs text-dine-mist mt-1">Creme von weißen Bohnen, Granatapfel und geröstete Mandeln</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">18,50 €</span>
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div>
+                                <p class="font-medium text-dine-ivory">Hausgemachtes Espresso Tiramisu</p>
+                                <p class="text-xs text-dine-mist mt-1">Mascarponecreme, Amaretto Biskuit und feiner Edelkakao</p>
+                            </div>
+                            <span class="font-serif text-xl text-dine-copperLight shrink-0">9,50 €</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WEINBAR & ATMOSPHÄRE ==================== -->
+    <section id="weinkeller" class="py-20 sm:py-28 bg-dine-night border-b border-dine-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Weinbild -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-dine-border bg-dine-slate aspect-[4/4.3]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85" 
+                            alt="Ausgewählte Rotweine und Weinbar im Kerzenschein" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="lg:col-span-7">
+                    <p class="text-xs font-medium tracking-[0.2em] uppercase text-dine-copper mb-3">
+                        Weinkeller & Bar
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-dine-ivory leading-tight mb-6">
+                        Über 140 Positionen, persönlich verkostet.
+                    </h2>
+                    <div class="space-y-4 text-base text-dine-mist leading-relaxed mb-8">
+                        <p>
+                            Unsere Weinkarte konzentriert sich auf charakterstarke Winzer aus Italien, Deutschland, Österreich und Frankreich, die im Einklang mit der Natur arbeiten.
+                        </p>
+                        <p>
+                            Jeden Abend bieten wir mehr als zwanzig wechselnde Weine glasweise an. Gerne begrüßen wir Sie auch ohne Essensreservierung auf ein Glas am langen Eichentresen unserer Weinbar.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 border-t border-dine-border grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-dine-copperLight">20+ Weine</p>
+                            <p class="text-dine-mist mt-0.5">Täglich glasweise im offenen Ausschank</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-dine-copperLight">18 Plätze</p>
+                            <p class="text-dine-mist mt-0.5">An der Weinbar für spontane Gäste</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-semibold text-dine-copperLight">Sommelier</p>
+                            <p class="text-dine-mist mt-0.5">Persönliche Weinbegleitung zum Menü</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÖFFNUNGSZEITEN & TISCHRESERVIERUNG ==================== -->
+    <section id="zeiten" class="py-20 sm:py-28 bg-dine-slate">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-medium tracking-[0.2em] uppercase text-dine-copper mb-3">
+                            Besuch & Kontakt
+                        </p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-dine-ivory leading-tight mb-6">
+                            Wir decken für Sie ein.
+                        </h2>
+                        <p class="text-sm sm:text-base text-dine-mist leading-relaxed mb-8">
+                            Für ein entspanntes Abendessen empfehlen wir eine Tischreservierung vorab. Für private Feiern oder Firmendinner bis zu 24 Personen öffnen wir gerne unser separates Kaminzimmer.
+                        </p>
+
+                        <div class="space-y-4 pt-6 border-t border-dine-border text-sm">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-dine-muted mb-1">Adresse</p>
+                                <p class="text-dine-ivory">Osteria & Feuer · Jägerallee 18 · 14469 Potsdam</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-dine-muted mb-1">Öffnungszeiten</p>
+                                <p class="text-dine-mist">Dienstag bis Sonntag · 17:30 bis 23:30 Uhr</p>
+                                <p class="text-dine-muted text-xs mt-0.5">Montag Ruhetag · Warme Küche bis 22:00 Uhr</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-dine-muted mb-1">Telefon</p>
+                                <p class="text-dine-copperLight">0331 620 48 90</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-dine-border">
+                        <p class="text-xs text-dine-muted leading-relaxed">
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-dine-copper hover:underline">Twin Web Studio</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Reservierungsformular -->
+                <div id="reservieren" class="lg:col-span-7">
+                    <div class="border border-dine-border bg-dine-night rounded-2xl p-7 sm:p-10">
+                        <h3 class="font-serif text-2xl font-semibold text-dine-ivory mb-1">
+                            Online Tischreservierung
+                        </h3>
+                        <p class="text-xs text-dine-muted mb-7">
+                            Sie erhalten umgehend eine Bestätigung per E-Mail.
+                        </p>
+
+                        <form id="restaurantForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="guestName" class="block text-[11px] uppercase tracking-widest text-dine-mist mb-2">
+                                        Ihr Name *
+                                    </label>
+                                    <input type="text" id="guestName" required placeholder="Elena Hartmann"
+                                        class="w-full px-4 py-3 rounded-lg bg-dine-slate border border-dine-border text-sm text-dine-ivory placeholder-dine-muted focus:outline-none focus:border-dine-copper transition-colors">
+                                </div>
+                                <div>
+                                    <label for="guestEmail" class="block text-[11px] uppercase tracking-widest text-dine-mist mb-2">
+                                        E-Mail Adresse *
+                                    </label>
+                                    <input type="email" id="guestEmail" required placeholder="name@beispiel.de"
+                                        class="w-full px-4 py-3 rounded-lg bg-dine-slate border border-dine-border text-sm text-dine-ivory placeholder-dine-muted focus:outline-none focus:border-dine-copper transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="guestsCount" class="block text-[11px] uppercase tracking-widest text-dine-mist mb-2">
+                                        Personenanzahl
+                                    </label>
+                                    <select id="guestsCount"
+                                        class="w-full px-4 py-3 rounded-lg bg-dine-slate border border-dine-border text-sm text-dine-ivory focus:outline-none focus:border-dine-copper transition-colors">
+                                        <option value="2 Personen">2 Personen</option>
+                                        <option value="3 Personen">3 Personen</option>
+                                        <option value="4 Personen">4 Personen</option>
+                                        <option value="5 bis 8 Personen">5 bis 8 Personen</option>
+                                        <option value="Kaminzimmer (ab 9 Personen)">Kaminzimmer (ab 9 Personen)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="dateTime" class="block text-[11px] uppercase tracking-widest text-dine-mist mb-2">
+                                        Datum & Uhrzeit *
+                                    </label>
+                                    <input type="text" id="dateTime" required placeholder="z. B. Freitag, 19:30 Uhr"
+                                        class="w-full px-4 py-3 rounded-lg bg-dine-slate border border-dine-border text-sm text-dine-ivory placeholder-dine-muted focus:outline-none focus:border-dine-copper transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="notes" class="block text-[11px] uppercase tracking-widest text-dine-mist mb-2">
+                                    Anlass oder Unverträglichkeiten (optional)
+                                </label>
+                                <textarea id="notes" rows="3" placeholder="Geburtstag, Wunschplatz am Fenster oder vegetarisches Menü..."
+                                    class="w-full px-4 py-3 rounded-lg bg-dine-slate border border-dine-border text-sm text-dine-ivory placeholder-dine-muted focus:outline-none focus:border-dine-copper transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3.5 rounded-lg border border-red-800/70 bg-red-950/40 text-xs text-red-300">
+                                Bitte tragen Sie Ihren Namen, eine gültige E-Mail Adresse und Datum sowie Uhrzeit ein.
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-lg bg-dine-copper text-dine-night text-xs font-semibold tracking-[0.16em] uppercase hover:bg-dine-copperLight transition-colors cursor-pointer">
+                                Tisch verbindlich anfragen
+                            </button>
+                        </form>
+
+                        <!-- Bestätigung -->
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <p class="font-serif text-2xl font-semibold text-dine-copper mb-2">
+                                Wir freuen uns auf Ihren Abend bei uns
+                            </p>
+                            <p id="successText" class="text-sm text-dine-mist max-w-md mx-auto leading-relaxed mb-6">
+                                Vielen Dank für Ihre Reservierung. Eine Bestätigung wurde an Ihre E-Mail Adresse gesendet.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg border border-dine-border text-xs uppercase tracking-widest text-dine-ivory hover:border-dine-copper transition-colors cursor-pointer">
+                                Weitere Reservierung senden
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dine-night border-t border-dine-border py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-dine-border">
+                <div>
+                    <span class="font-serif text-lg font-semibold text-dine-ivory">
+                        Osteria & Feuer · Abendküche & Weinbar
+                    </span>
+                    <span class="text-xs text-dine-muted block mt-1">
+                        Jägerallee 18 · 14469 Potsdam
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-wider text-dine-mist">
+                    <a href="#menue" class="hover:text-dine-copper transition-colors">Abendkarte</a>
+                    <a href="#weinkeller" class="hover:text-dine-copper transition-colors">Weinbar</a>
+                    <a href="#zeiten" class="hover:text-dine-copper transition-colors">Öffnungszeiten</a>
+                    <a href="mockup.html" class="text-dine-copper hover:text-dine-copperLight transition-colors">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-dine-muted">
+                <p>Design Beispiel von <a href="index.html" class="text-dine-ivory hover:underline">Twin Web Studio</a></p>
+                <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-dine-slate border border-dine-border text-dine-copper shadow-lg hover:border-dine-copper flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Tischreservierung Bestätigung
+            const restaurantForm = document.getElementById('restaurantForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const successText = document.getElementById('successText');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            restaurantForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('guestName').value.trim();
+                const email = document.getElementById('guestEmail').value.trim();
+                const count = document.getElementById('guestsCount').value;
+                const dateTime = document.getElementById('dateTime').value.trim();
+
+                if (!name || !email.includes('@') || !dateTime) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                restaurantForm.classList.add('hidden');
+                successText.textContent = `Vielen Dank, ${name}. Ihre Reservierung für ${count} (${dateTime}) ist eingegangen. Wir freuen uns auf Ihren Besuch!`;
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                restaurantForm.reset();
+                formSuccess.classList.add('hidden');
+                restaurantForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
