@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hannah Lindner | Praxis für Psychotherapie, Beratung & Achtsamkeit</title>
+    <meta name="description" content="Praxis für Psychotherapie und systemische Beratung von Hannah Lindner: Ein geschützter Raum für Klarheit, innere Ruhe und persönliche Weiterentwicklung.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        calm: {
+                            linen: '#F9F7F3',
+                            sand: '#F1EDE4',
+                            paper: '#FDFCFA',
+                            stone: '#E3DDD2',
+                            ink: '#242926',
+                            moss: '#4D5751',
+                            muted: '#7B857F',
+                            sage: '#5C7466',
+                            sageDark: '#485C50',
+                            sageSoft: '#EDF2EF',
+                            sageBorder: '#D5E0D9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F3;
+            color: #242926;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sanftes Einblenden für den Pfeil nach oben */
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-calm-linen text-calm-ink selection:bg-calm-sage selection:text-white">
+
+    <!-- ==================== DEZENTE STUDIO-LEISTE ZURÜCK ZU MOCKUP.HTML ==================== -->
+    <div class="bg-calm-sand border-b border-calm-stone py-2 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide text-calm-muted">
+            <a href="mockup.html" class="hover:text-calm-sage transition-colors flex items-center gap-2">
+                <span>← Zurück zur Mockup Übersicht</span>
+            </a>
+            <span class="hidden sm:inline">Design Konzept · Twin Web Studio</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-calm-linen/95 backdrop-blur-md border-b border-calm-stone">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Organisches Symbol & Praxisname -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-10 h-10 rounded-full bg-calm-sageSoft border border-calm-sageBorder flex items-center justify-center text-calm-sage transition-colors group-hover:bg-calm-sage group-hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 20c4.5-3.5 7-7.5 7-11a7 7 0 10-14 0c0 3.5 2.5 7.5 7 11z"/>
+                        <circle cx="12" cy="9" r="2.2"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold text-calm-ink leading-none">
+                        Hannah Lindner
+                    </span>
+                    <span class="text-[10px] tracking-[0.16em] uppercase text-calm-muted mt-1">
+                        Psychotherapie & Beratung
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-calm-moss">
+                <a href="#schwerpunkte" class="hover:text-calm-sage transition-colors">Schwerpunkte</a>
+                <a href="#ablauf" class="hover:text-calm-sage transition-colors">Arbeitsweise</a>
+                <a href="#ueber-mich" class="hover:text-calm-sage transition-colors">Über mich</a>
+                <a href="#erstgespraech" class="ml-2 px-5 py-2.5 rounded-full bg-calm-sage text-white text-[13px] font-medium tracking-wide hover:bg-calm-sageDark transition-colors">
+                    Erstgespräch anfragen
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-calm-ink hover:bg-calm-sand focus:outline-none" aria-label="Menü öffnen">
+                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-calm-linen border-b border-calm-stone px-5 pt-3 pb-6 space-y-3">
+            <a href="#schwerpunkte" class="mobile-nav-link block py-2.5 text-base font-medium text-calm-ink border-b border-calm-stone/70">Schwerpunkte</a>
+            <a href="#ablauf" class="mobile-nav-link block py-2.5 text-base font-medium text-calm-ink border-b border-calm-stone/70">Arbeitsweise</a>
+            <a href="#ueber-mich" class="mobile-nav-link block py-2.5 text-base font-medium text-calm-ink border-b border-calm-stone/70">Über mich</a>
+            <div class="pt-2">
+                <a href="#erstgespraech" class="mobile-nav-link block w-full text-center py-3 rounded-full bg-calm-sage text-white text-sm font-medium hover:bg-calm-sageDark transition-colors">
+                    Erstgespräch vereinbaren
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-14 pb-20 sm:pt-22 sm:pb-28 bg-calm-linen border-b border-calm-stone">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-calm-sage"></span>
+                        <span class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage">
+                            Praxis in Potsdam & Online Begleitung
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold text-calm-ink leading-[1.1] tracking-tight mb-6">
+                        Ein geschützter Raum für innere Ruhe und neue Perspektiven.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-calm-moss leading-relaxed max-w-2xl mb-9 font-normal">
+                        Manchmal gerät das eigene Gleichgewicht aus dem Takt. In meiner Praxis begleite ich Sie einfühlsam, auf Augenhöhe und ohne Zeitdruck dabei, belastende Muster zu verstehen und eigene Ressourcen wieder zu entdecken.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#erstgespraech" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-calm-sage text-white text-sm font-medium tracking-wide hover:bg-calm-sageDark transition-colors">
+                            Unverbindliches Erstgespräch
+                        </a>
+                        <a href="#schwerpunkte" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-calm-paper text-calm-ink border border-calm-stone text-sm font-medium tracking-wide hover:border-calm-sage transition-colors">
+                            Themen & Schwerpunkte
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Ruhiger Praxisraum -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-[28px] overflow-hidden border border-calm-stone bg-calm-sand aspect-[4/4.5] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Heller, ruhiger Therapie und Gesprächsraum mit natürlichen Materialien" 
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <div class="absolute bottom-5 left-5 right-5 bg-calm-paper/95 backdrop-blur-sm border border-calm-stone rounded-2xl px-5 py-4">
+                            <p class="font-serif text-lg font-semibold text-calm-ink">Präsenz & Videosprechstunde</p>
+                            <p class="text-xs text-calm-muted mt-0.5">Diskrete Termine nach persönlicher Vereinbarung</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THERAPEUTISCHE SCHWERPUNKTE ==================== -->
+    <section id="schwerpunkte" class="py-20 sm:py-28 bg-calm-paper border-b border-calm-stone">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage mb-3">
+                    Begleitung & Themenfelder
+                </p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-calm-ink leading-tight mb-4">
+                    Wobei ich Sie unterstützen kann.
+                </h2>
+                <p class="text-sm sm:text-base text-calm-moss leading-relaxed">
+                    Jeder Lebensweg bringt Phasen mit sich, in denen ein geschützter Blick von außen entlastend wirkt. Gemeinsam finden wir einen Weg, der zu Ihrer aktuellen Situation passt.
+                </p>
+            </div>
+
+            <!-- Sanfte, boxenfreie Auflistung -->
+            <div class="border-t border-calm-stone divide-y divide-calm-stone">
+                
+                <!-- Thema 01 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-1 text-xs font-semibold tracking-widest text-calm-sage">
+                        01
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl font-semibold text-calm-ink">
+                            Erschöpfung & Überlastung
+                        </h3>
+                    </div>
+                    <div class="md:col-span-7">
+                        <p class="text-sm sm:text-[15px] text-calm-moss leading-relaxed">
+                            Wenn berufliche oder private Anforderungen dauerhaft überhandnehmen, helfen strukturierte Entlastung, Achtsamkeitsübungen und klare Grenzen dabei, wieder neue Kraft zu schöpfen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thema 02 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-1 text-xs font-semibold tracking-widest text-calm-sage">
+                        02
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl font-semibold text-calm-ink">
+                            Ängste & innere Unruhe
+                        </h3>
+                    </div>
+                    <div class="md:col-span-7">
+                        <p class="text-sm sm:text-[15px] text-calm-moss leading-relaxed">
+                            Anhaltendes Grübeln, Sorgen oder körperliche Anspannung lassen sich Schritt für Schritt beruhigen, indem wir Auslöser behutsam einordnen und Sicherheit im Alltag aufbauen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thema 03 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-1 text-xs font-semibold tracking-widest text-calm-sage">
+                        03
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl font-semibold text-calm-ink">
+                            Lebensübergänge & Krisen
+                        </h3>
+                    </div>
+                    <div class="md:col-span-7">
+                        <p class="text-sm sm:text-[15px] text-calm-moss leading-relaxed">
+                            Trennungen, berufliche Neuorientierung oder Verluste erfordern Zeit zur Neuausrichtung. Ich begleite Sie verlässlich durch Zeiten des Wandels und der Entscheidungsfindung.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Thema 04 -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                    <div class="md:col-span-1 text-xs font-semibold tracking-widest text-calm-sage">
+                        04
+                    </div>
+                    <div class="md:col-span-4">
+                        <h3 class="font-serif text-2xl font-semibold text-calm-ink">
+                            Selbstwert & Beziehungen
+                        </h3>
+                    </div>
+                    <div class="md:col-span-7">
+                        <p class="text-sm sm:text-[15px] text-calm-moss leading-relaxed">
+                            In der systemischen Einzel und Paarberatung beleuchten wir wiederkehrende Kommunikationsmuster und stärken einen wohlwollenden, klaren Umgang mit sich selbst und anderen.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ARBEITSWEISE & ABLAUF ==================== -->
+    <section id="ablauf" class="py-20 sm:py-24 bg-calm-linen border-b border-calm-stone">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage mb-3">
+                    Der gemeinsame Weg
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-calm-ink">
+                    Wie unsere Zusammenarbeit abläuft.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pt-8 border-t border-calm-stone">
+                <div>
+                    <span class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage block mb-3">
+                        01 · Kennenlernen
+                    </span>
+                    <h3 class="font-serif text-2xl font-semibold text-calm-ink mb-2.5">Geschütztes Erstgespräch</h3>
+                    <p class="text-sm text-calm-moss leading-relaxed">
+                        In einem ersten 50 minütigen Gespräch schildern Sie in Ruhe Ihr Anliegen. Wir prüfen gemeinsam, ob die persönliche Chemie stimmt und welche Form der Begleitung hilfreich ist.
+                    </p>
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage block mb-3">
+                        02 · Orientierung
+                    </span>
+                    <h3 class="font-serif text-2xl font-semibold text-calm-ink mb-2.5">Individueller Rhythmus</h3>
+                    <p class="text-sm text-calm-moss leading-relaxed">
+                        Sie bestimmen das Tempo. Ob einzelne klärende Sitzungen oder eine regelmäßige Begleitung über mehrere Monate: Wir passen die Abstände flexibel an Ihren Bedarf an.
+                    </p>
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage block mb-3">
+                        03 · Integration
+                    </span>
+                    <h3 class="font-serif text-2xl font-semibold text-calm-ink mb-2.5">Stärkung im Alltag</h3>
+                    <p class="text-sm text-calm-moss leading-relaxed">
+                        Neben dem therapeutischen Gespräch erhalten Sie alltagstaugliche Impulse aus der kognitiven Verhaltenstherapie, systemischen Arbeit und Achtsamkeitspraxis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÜBER MICH ==================== -->
+    <section id="ueber-mich" class="py-20 sm:py-28 bg-calm-paper border-b border-calm-stone">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Porträtbild -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-[28px] overflow-hidden border border-calm-stone bg-calm-sand aspect-[4/5]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85" 
+                            alt="Hannah Lindner, Heilpraktikerin für Psychotherapie und systemische Beraterin" 
+                            class="w-full h-full object-cover object-top"
+                        >
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="lg:col-span-7">
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage mb-3">
+                        Über mich
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-calm-ink leading-tight mb-3">
+                        Hannah Lindner
+                    </h2>
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-calm-sage mb-6">
+                        Heilpraktikerin für Psychotherapie · Systemische Therapeutin
+                    </p>
+
+                    <div class="space-y-4 text-base text-calm-moss leading-relaxed mb-8">
+                        <p>
+                            In meiner therapeutischen Arbeit begegne ich jedem Menschen mit unvoreingenommener Wertschätzung, Ruhe und Klarheit. Mir ist wichtig, dass Sie sich nicht auf eine Diagnose reduziert fühlen, sondern in Ihrer gesamten Lebensgeschichte gesehen werden.
+                        </p>
+                        <p>
+                            Durch meine Ausbildungen in systemischer Therapie, gesprächspsychotherapeutischer Beratung sowie achtsamkeitsbasierter Stressreduktion verbinde ich wissenschaftlich fundierte Methoden mit einer warmen, geerdeten Haltung.
+                        </p>
+                    </div>
+
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-calm-stone text-xs">
+                        <div>
+                            <dt class="text-calm-muted mb-0.5">Abrechnung</dt>
+                            <dd class="font-semibold text-calm-ink">Selbstzahler & private Zusatzversicherungen</dd>
+                        </div>
+                        <div>
+                            <dt class="text-calm-muted mb-0.5">Schweigepflicht</dt>
+                            <dd class="font-semibold text-calm-ink">100 Prozent vertraulich ohne Weitergabe an Dritte</dd>
+                        </div>
+                    </dl>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAKT & ERSTGESPRÄCH ==================== -->
+    <section id="erstgespraech" class="py-20 sm:py-28 bg-calm-sand/70">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Linke Spalte -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-semibold tracking-[0.16em] uppercase text-calm-sage mb-3">
+                            Kontakt & Termin
+                        </p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-calm-ink leading-tight mb-6">
+                            Der erste Schritt darf ganz leise sein.
+                        </h2>
+                        <p class="text-base text-calm-moss leading-relaxed mb-8">
+                            Schreiben Sie mir gerne eine kurze Nachricht, wenn Sie ein unverbindliches Erstgespräch vereinbaren möchten oder vorab Fragen zum Ablauf haben.
+                        </p>
+
+                        <div class="space-y-4 pt-6 border-t border-calm-stone text-sm">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-calm-muted mb-1">Praxisräume</p>
+                                <p class="text-calm-ink">Gutenbergstraße 28 · 14467 Potsdam</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-calm-muted mb-1">Telefonische Sprechzeit</p>
+                                <p class="text-calm-moss">Dienstag & Donnerstag · 12:00 bis 13:00 Uhr</p>
+                                <p class="text-calm-sage font-medium mt-0.5">0331 740 82 15</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-calm-stone">
+                        <p class="text-xs text-calm-muted leading-relaxed">
+                            Diese Seite ist ein Design Beispiel von <a href="index.html" class="text-calm-sage font-medium hover:underline">Twin Web Studio</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte: Formular -->
+                <div class="lg:col-span-7">
+                    <div class="bg-calm-paper border border-calm-stone rounded-3xl p-7 sm:p-10 shadow-xs">
+                        <h3 class="font-serif text-2xl font-semibold text-calm-ink mb-1">
+                            Anfrage für ein Erstgespräch
+                        </h3>
+                        <p class="text-xs text-calm-muted mb-7">
+                            Ihre Nachricht wird vertraulich behandelt und unterliegt der gesetzlichen Schweigepflicht.
+                        </p>
+
+                        <form id="therapyForm" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold text-calm-ink mb-2">
+                                        Ihr Name *
+                                    </label>
+                                    <input type="text" id="name" required placeholder="Anna Weber"
+                                        class="w-full px-4 py-3 rounded-xl bg-calm-linen border border-calm-stone text-sm text-calm-ink placeholder-calm-muted/70 focus:outline-none focus:bg-white focus:border-calm-sage transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold text-calm-ink mb-2">
+                                        E-Mail Adresse *
+                                    </label>
+                                    <input type="email" id="email" required placeholder="name@beispiel.de"
+                                        class="w-full px-4 py-3 rounded-xl bg-calm-linen border border-calm-stone text-sm text-calm-ink placeholder-calm-muted/70 focus:outline-none focus:bg-white focus:border-calm-sage transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="setting" class="block text-xs font-semibold text-calm-ink mb-2">
+                                    Gewünschte Form des Gesprächs
+                                </label>
+                                <select id="setting"
+                                    class="w-full px-4 py-3 rounded-xl bg-calm-linen border border-calm-stone text-sm text-calm-ink focus:outline-none focus:bg-white focus:border-calm-sage transition-colors">
+                                    <option value="Vor Ort in der Praxis in Potsdam">Vor Ort in der Praxis in Potsdam</option>
+                                    <option value="Online per geschützter Videosprechstunde">Online per geschützter Videosprechstunde</option>
+                                    <option value="Noch offen">Noch offen</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold text-calm-ink mb-2">
+                                    Ihre Nachricht (optional auch nur Terminwunsch) *
+                                </label>
+                                <textarea id="message" rows="4" required placeholder="Sie müssen hier noch keine Details teilen. Ein kurzer Hinweis zu Ihren zeitlichen Möglichkeiten genügt vollkommen..."
+                                    class="w-full px-4 py-3 rounded-xl bg-calm-linen border border-calm-stone text-sm text-calm-ink placeholder-calm-muted/70 focus:outline-none focus:bg-white focus:border-calm-sage transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                                Bitte tragen Sie Ihren Namen, eine gültige E-Mail Adresse und eine kurze Nachricht ein.
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-full bg-calm-sage text-white text-sm font-medium tracking-wide hover:bg-calm-sageDark transition-colors cursor-pointer">
+                                Nachricht vertraulich absenden
+                            </button>
+                        </form>
+
+                        <!-- Bestätigung -->
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <div class="w-12 h-12 rounded-full bg-calm-sageSoft text-calm-sage mx-auto flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl font-semibold text-calm-ink mb-2">
+                                Vielen Dank für Ihr Vertrauen
+                            </h4>
+                            <p class="text-sm text-calm-moss max-w-md mx-auto leading-relaxed mb-6">
+                                Ihre Nachricht ist eingegangen. Ich melde mich innerhalb von ein bis zwei Werktagen persönlich mit Terminvorschlägen bei Ihnen zurück.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-full border border-calm-stone text-xs font-medium text-calm-ink hover:border-calm-sage transition-colors cursor-pointer">
+                                Weitere Nachricht senden
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-calm-linen border-t border-calm-stone py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-calm-stone">
+                <div>
+                    <span class="font-serif text-lg font-semibold text-calm-ink">
+                        Hannah Lindner · Praxis für Psychotherapie & Beratung
+                    </span>
+                    <span class="text-xs text-calm-muted block mt-1">
+                        Gutenbergstraße 28 · 14467 Potsdam
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-calm-moss">
+                    <a href="#schwerpunkte" class="hover:text-calm-sage transition-colors">Schwerpunkte</a>
+                    <a href="#ablauf" class="hover:text-calm-sage transition-colors">Arbeitsweise</a>
+                    <a href="#ueber-mich" class="hover:text-calm-sage transition-colors">Über mich</a>
+                    <a href="mockup.html" class="text-calm-sage font-semibold hover:underline">Alle Mockups</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-calm-muted">
+                <p>Design Beispiel von <a href="index.html" class="text-calm-ink font-medium hover:underline">Twin Web Studio</a></p>
+                <p>Alle Angaben auf dieser Seite dienen als Musterbeispiel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SIMPLER PFEIL NACH OBEN (UNTEN RECHTS) ==================== -->
+    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-calm-paper border border-calm-stone text-calm-ink shadow-md hover:border-calm-sage hover:text-calm-sage flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobiles Menü
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                menuIconOpen.classList.toggle('hidden', isHidden);
+                menuIconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Pfeil nach oben
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 350) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. Kontaktformular Bestätigung
+            const therapyForm = document.getElementById('therapyForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            therapyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const msg = document.getElementById('message').value.trim();
+
+                if (!name || !email.includes('@') || !msg) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                therapyForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                therapyForm.reset();
+                formSuccess.classList.add('hidden');
+                therapyForm.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
