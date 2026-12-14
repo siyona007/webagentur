@@ -82,12 +82,12 @@
 </head>
 <body class="bg-studio-white text-studio-ink selection:bg-studio-blue selection:text-white">
 
-    <!-- ==================== STICKY HEADER ==================== -->
+<!-- ==================== STICKY HEADER ==================== -->
     <header id="top" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-studio-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
             
-            <!-- Brand Logo (Two intertwined rings matching the invoices) -->
-            <a href="#" class="flex items-center gap-3.5 group focus:outline-none" aria-label="Twin Web Studio Startseite">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none" aria-label="Twin Web Studio Home">
                 <svg width="38" height="24" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-300 group-hover:scale-105">
                     <circle cx="13" cy="12" r="9.5" stroke="#1A1A1A" stroke-width="1.6"/>
                     <circle cx="25" cy="12" r="9.5" stroke="#4D97A1" stroke-width="1.6"/>
@@ -97,44 +97,60 @@
                         Twin Web Studio
                     </span>
                     <span class="text-[10px] tracking-[0.12em] uppercase text-studio-muted mt-1 hidden sm:block">
-                        Design · Entwicklung · Beratung
+                        Design · Development · Consulting
                     </span>
                 </div>
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-studio-slate">
-                <a href="#leistungen" class="hover:text-studio-blue transition-colors">Leistungen</a>
-                <a href="#das-team" class="hover:text-studio-blue transition-colors">Das Team</a>
-                <a href="#arbeitsweise" class="hover:text-studio-blue transition-colors">Arbeitsweise</a>
-                <a href="mockup.html" class="hover:text-studio-blue transition-colors">Mockups</a>
-                <a href="#pakete" class="hover:text-studio-blue transition-colors">Pakete</a>
-                <a href="#kontakt" class="ml-2 px-5 py-2.5 rounded-lg bg-studio-ink text-white text-[14px] font-medium tracking-wide hover:bg-studio-blue transition-colors">
-                    Projekt anfragen
+            <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-studio-slate">
+                <a href="#services" class="hover:text-studio-blue transition-colors">Services</a>
+                <a href="#team" class="hover:text-studio-blue transition-colors">Team</a>
+                <a href="#reviews" class="hover:text-studio-blue transition-colors">Reviews</a>
+                <a href="../mockup.html" class="hover:text-studio-blue transition-colors">Mockups</a>
+                <a href="#packages" class="hover:text-studio-blue transition-colors">Packages</a>
+
+                <!-- Language Switcher DE / EN -->
+                <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider border-l border-studio-border pl-5">
+                    <a href="../" class="text-studio-muted hover:text-studio-blue transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
+                    <span class="text-studio-border">|</span>
+                    <span class="text-studio-ink">EN</span>
+                </div>
+
+                <a href="#contact" class="ml-1 px-5 py-2.5 rounded-lg bg-studio-ink text-white text-[14px] font-medium tracking-wide hover:bg-studio-blue transition-colors">
+                    Start a Project
                 </a>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg text-studio-ink hover:bg-studio-subtle transition-colors focus:outline-none" aria-label="Menü öffnen" aria-expanded="false">
-                <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
-                </svg>
-                <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
+            <!-- Mobile Right Controls -->
+            <div class="flex items-center gap-3 md:hidden">
+                <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider">
+                    <a href="../" class="text-studio-muted hover:text-studio-blue transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
+                    <span class="text-studio-border">|</span>
+                    <span class="text-studio-ink">EN</span>
+                </div>
+
+                <button id="mobileMenuBtn" type="button" class="p-2.5 rounded-lg text-studio-ink hover:bg-studio-subtle transition-colors focus:outline-none" aria-label="Open menu" aria-expanded="false">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Dropdown Navigation -->
         <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-studio-border px-5 pt-3 pb-6 space-y-3">
-            <a href="#leistungen" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Leistungen</a>
-            <a href="#das-team" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Das Team</a>
-            <a href="#arbeitsweise" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Arbeitsweise</a>
-            <a href="mockup.html" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Mockups</a>
-            <a href="#pakete" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Pakete & Angebote</a>
+            <a href="#services" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Services</a>
+            <a href="#team" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Team</a>
+            <a href="#reviews" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Reviews</a>
+            <a href="../mockup.html" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Mockups</a>
+            <a href="#packages" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Packages & Quotes</a>
             <div class="pt-2">
-                <a href="#kontakt" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-studio-ink text-white text-sm font-medium hover:bg-studio-blue transition-colors">
-                    Unverbindlich Projekt anfragen
+                <a href="#contact" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-studio-ink text-white text-sm font-medium hover:bg-studio-blue transition-colors">
+                    Request a Free Quote
                 </a>
             </div>
         </div>
