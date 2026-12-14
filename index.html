@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twin Web Studio | Webdesign, Entwicklung & Persönliche Betreuung</title>
-    <meta name="description" content="Twin Web Studio: Maßgeschneidertes Webdesign, flexible Entwicklung (WordPress, eigener Code, Shopify, Wix), Kassensysteme, Software-Entwicklung und persönliche Betreuung.">
+    <title>Twin Web Studio | Web Design, Development & Personal Support</title>
+    <meta name="description" content="Twin Web Studio: Bespoke web design, flexible development (WordPress, custom code, Shopify, Wix), POS systems, software development, and personal support.">
     
-    <!-- Google Fonts: Urbanist (500 Medium für Überschriften) & Plus Jakarta Sans (Fließtext) -->
+    <!-- Google Fonts: Urbanist (500 Medium for Headings) & Plus Jakarta Sans (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +42,6 @@
     </script>
 
     <style>
-        /* Grundschrift um 2px erhöht (18px statt 16px, skaliert alle rem-Texte sauber mit) */
         html {
             font-size: 18px;
         }
@@ -58,7 +57,6 @@
             border-color: #E5E7EB;
         }
 
-        /* Subtle smooth fade-in for Back to Top button */
         #backToTop {
             transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
@@ -73,16 +71,29 @@
             transform: translateY(0);
         }
 
-        /* Custom checkbox styling */
         .custom-checkbox:checked {
             background-color: #4D97A1;
             border-color: #4D97A1;
+        }
+
+        .review-slide {
+            animation: fadeSlide 0.35s ease-out;
+        }
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 <body class="bg-studio-white text-studio-ink selection:bg-studio-blue selection:text-white">
 
-<!-- ==================== STICKY HEADER ==================== -->
+    <!-- ==================== STICKY HEADER (ENGLISH) ==================== -->
     <header id="top" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-studio-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
             
@@ -112,7 +123,7 @@
 
                 <!-- Language Switcher DE / EN -->
                 <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider border-l border-studio-border pl-5">
-                    <a href="../" class="text-studio-muted hover:text-studio-blue transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
+                    <a href="../index.html" class="text-studio-muted hover:text-studio-blue transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
                     <span class="text-studio-border">|</span>
                     <span class="text-studio-ink">EN</span>
                 </div>
@@ -125,7 +136,7 @@
             <!-- Mobile Right Controls -->
             <div class="flex items-center gap-3 md:hidden">
                 <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider">
-                    <a href="../" class="text-studio-muted hover:text-studio-blue transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
+                    <a href="../index.html" class="text-studio-muted hover:text-studio-blue transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
                     <span class="text-studio-border">|</span>
                     <span class="text-studio-ink">EN</span>
                 </div>
@@ -147,7 +158,7 @@
             <a href="#team" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Team</a>
             <a href="#reviews" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Reviews</a>
             <a href="../mockup.html" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Mockups</a>
-            <a href="#packages" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Packages & Quotes</a>
+            <a href="#packages" class="mobile-nav-link block py-2.5 text-base font-medium text-studio-ink border-b border-studio-border/60">Packages & Guidelines</a>
             <div class="pt-2">
                 <a href="#contact" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-studio-ink text-white text-sm font-medium hover:bg-studio-blue transition-colors">
                     Request a Free Quote
@@ -156,55 +167,48 @@
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION WITH STUDIO IMAGE ==================== -->
+    <!-- ==================== HERO SECTION ==================== -->
     <section class="relative bg-studio-white pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-studio-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
                 
-                <!-- Left Column: Urbanist Medium Headline & CTA -->
                 <div class="lg:col-span-7">
-                    <!-- Eyebrow label -->
                     <div class="inline-flex items-center gap-2.5 mb-5">
                         <span class="w-1.5 h-1.5 rounded-full bg-studio-blue"></span>
                         <span class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue">
-                            Webagentur & Digitalstudio
+                            Web Agency & Digital Studio
                         </span>
                     </div>
 
-                    <!-- Main Headline in Urbanist Medium 500 -->
                     <h1 class="font-heading text-3xl sm:text-5xl lg:text-[52px] font-medium text-studio-ink leading-[1.12] tracking-[-0.015em] mb-6">
-                        Webdesign mit Klarheit, Struktur und <span class="font-medium text-studio-blue">persönlicher Handschrift.</span>
+                        Web design with clarity, structure, and a <span class="font-medium text-studio-blue">personal signature.</span>
                     </h1>
 
-                    <!-- Subheadline -->
                     <p class="text-base sm:text-[19px] text-studio-slate leading-relaxed max-w-2xl mb-9 font-normal">
-                        Wir gestalten und entwickeln individuelle Websites, Shops, Kassensysteme und Softwarelösungen für Unternehmen, Selbstständige und Marken. Systemunabhängig, funktional durchdacht und mit einer festen Ansprechpartnerin von der ersten Idee bis weit über den Launch hinaus.
+                        We design and build bespoke websites, online shops, POS systems, and custom software for businesses, freelancers, and brands. Platform-independent, thoughtfully engineered, and guided by one dedicated point of contact from the first idea well beyond launch.
                     </p>
 
-                    <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                        <a href="#kontakt" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-studio-ink text-white text-sm font-medium tracking-wide hover:bg-studio-blue transition-colors shadow-sm">
-                            Unverbindlich anfragen
+                        <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-studio-ink text-white text-sm font-medium tracking-wide hover:bg-studio-blue transition-colors shadow-sm">
+                            Request a Quote
                         </a>
-                        <a href="#leistungen" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white text-studio-ink border border-studio-border text-sm font-medium tracking-wide hover:border-studio-ink transition-colors">
-                            Leistungen entdecken
+                        <a href="#services" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white text-studio-ink border border-studio-border text-sm font-medium tracking-wide hover:border-studio-ink transition-colors">
+                            Explore Services
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Column: Professional Studio Visual -->
                 <div class="lg:col-span-5">
                     <div class="relative rounded-2xl overflow-hidden border border-studio-border bg-studio-offwhite aspect-[4/3] lg:aspect-[4/4.5] shadow-sm">
                         <img 
                             src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=85" 
-                            alt="Minimalistischer Arbeitsplatz im Twin Web Studio für modernes Webdesign und Webentwicklung" 
+                            alt="Minimalist workspace at Twin Web Studio for modern web design and development" 
                             class="w-full h-full object-cover object-center"
                         >
-                        <!-- Subtle Editorial Caption Overlay -->
                         <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm border border-studio-border rounded-xl px-4 py-3 flex items-center justify-between">
                             <div>
                                 <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-studio-ink">Twin Web Studio</p>
-                                <p class="text-xs text-studio-muted mt-0.5">UI-Konzept · Entwicklung · Betreuung</p>
+                                <p class="text-xs text-studio-muted mt-0.5">UI Concept · Development · Ongoing Care</p>
                             </div>
                             <span class="w-2.5 h-2.5 rounded-full bg-studio-blue shrink-0"></span>
                         </div>
@@ -213,176 +217,166 @@
 
             </div>
 
-            <!-- Trust Highlights Strip (Clean editorial columns without boxes) -->
             <div class="mt-16 sm:mt-20 pt-8 border-t border-studio-border grid grid-cols-1 sm:grid-cols-3 gap-8">
                 <div class="flex items-start gap-3.5">
                     <span class="mt-2 w-2 h-2 rounded-full bg-studio-blue shrink-0"></span>
                     <div>
-                        <p class="font-heading text-base font-medium text-studio-ink">Persönliche Ansprechpartnerin</p>
-                        <p class="text-xs text-studio-muted mt-1 leading-relaxed">Direkte Abstimmung mit Inhaberin Siyona Wongkongkaew ohne Umwege.</p>
+                        <p class="font-heading text-base font-medium text-studio-ink">Dedicated Contact Person</p>
+                        <p class="text-xs text-studio-muted mt-1 leading-relaxed">Direct coordination with founder Siyona Wongkongkaew—no middlemen.</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-3.5">
                     <span class="mt-2 w-2 h-2 rounded-full bg-studio-blue shrink-0"></span>
                     <div>
-                        <p class="font-heading text-base font-medium text-studio-ink">Volle Systemfreiheit</p>
-                        <p class="text-xs text-studio-muted mt-1 leading-relaxed">WordPress, eigener Code, Shopify, Wix, Kassensysteme oder eigene Software.</p>
+                        <p class="font-heading text-base font-medium text-studio-ink">Full Platform Freedom</p>
+                        <p class="text-xs text-studio-muted mt-1 leading-relaxed">WordPress, custom code, Shopify, Wix, POS systems, or bespoke software.</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-3.5">
                     <span class="mt-2 w-2 h-2 rounded-full bg-studio-blue shrink-0"></span>
                     <div>
-                        <p class="font-heading text-base font-medium text-studio-ink">Individuelle Angebote</p>
-                        <p class="text-xs text-studio-muted mt-1 leading-relaxed">Maßgeschneiderte Kalkulation nach Bedarf, inklusive Übersetzung und Support.</p>
+                        <p class="font-heading text-base font-medium text-studio-ink">Tailored Proposals</p>
+                        <p class="text-xs text-studio-muted mt-1 leading-relaxed">Custom pricing based on your exact scope, including translations and support.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== LEISTUNGEN & TECHNOLOGIEN (EDITORIAL LIST WITHOUT BOXES) ==================== -->
-    <section id="leistungen" class="py-20 sm:py-28 bg-studio-offwhite border-b border-studio-border">
+    <!-- ==================== SERVICES ==================== -->
+    <section id="services" class="py-20 sm:py-28 bg-studio-offwhite border-b border-studio-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             
-            <!-- Section Header -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
                 <div class="max-w-2xl">
                     <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
-                        Leistungsübersicht
+                        Services Overview
                     </p>
                     <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em]">
-                        Alles aus einer Hand, flexibel auf Ihre Wünsche abgestimmt.
+                        Everything from one source, tailored to your goals.
                     </h2>
                 </div>
                 <p class="text-sm text-studio-slate max-w-md leading-relaxed">
-                    Ob klarer Unternehmensauftritt, Restaurant-Kassensystem, Online Shop oder individuelle Software: Wir richten Design und Technik nach Ihren Zielen aus.
+                    Whether you need a crisp company website, restaurant POS system, online store, or custom software: we align design and technology with your workflow.
                 </p>
             </div>
 
-            <!-- Invoice-Inspired Editorial Line-Item List (No Boxes) -->
             <div class="border-t border-studio-border divide-y divide-studio-border">
                 
-                <!-- Item 01 -->
                 <div class="py-8 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline group hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg">
                     <div class="md:col-span-1 text-xs font-semibold tracking-widest uppercase text-studio-blue">
                         01
                     </div>
                     <div class="md:col-span-4">
                         <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink group-hover:text-studio-blue transition-colors">
-                            Webdesign & UI-Konzept
+                            Web Design & UI Concept
                         </h3>
                         <p class="text-xs text-studio-muted mt-1">
-                            Desktop & Mobil · Markenidentität · Struktur
+                            Desktop & Mobile · Brand Identity · Structure
                         </p>
                     </div>
                     <div class="md:col-span-7">
                         <p class="text-sm sm:text-[16px] text-studio-slate leading-relaxed">
-                            Wir entwerfen individuelle Designkonzepte ohne starre Schablonen. Jedes Layout wird ästhetisch, benutzerfreundlich und auf Desktop, Tablet sowie Smartphone perfekt lesbar gestaltet.
+                            We craft custom design concepts without rigid templates. Every layout is built to be aesthetic, intuitive, and effortlessly readable across desktop, tablet, and mobile devices.
                         </p>
                     </div>
                 </div>
 
-                <!-- Item 02 -->
                 <div class="py-8 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline group hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg">
                     <div class="md:col-span-1 text-xs font-semibold tracking-widest uppercase text-studio-blue">
                         02
                     </div>
                     <div class="md:col-span-4">
                         <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink group-hover:text-studio-blue transition-colors">
-                            Websites & Software-Entwicklung
+                            Websites & Software Development
                         </h3>
                         <p class="text-xs text-studio-muted mt-1">
-                            Eigener Code · WordPress · Shopify · Wix
+                            Custom Code · WordPress · Shopify · Wix
                         </p>
                     </div>
                     <div class="md:col-span-7">
                         <p class="text-sm sm:text-[16px] text-studio-slate leading-relaxed">
-                            Wir entwickeln Ihre Website, Plattform oder maßgeschneiderte Software exakt auf dem System, das am besten zu Ihrem Alltag passt, ob sauber selbst programmiert, mit WordPress, Shopify oder Wix.
+                            We build your website, platform, or bespoke software on the exact stack that fits your daily operations—whether clean custom code, WordPress, Shopify, or Wix.
                         </p>
                     </div>
                 </div>
 
-                <!-- Item 03 -->
                 <div class="py-8 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline group hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg">
                     <div class="md:col-span-1 text-xs font-semibold tracking-widest uppercase text-studio-blue">
                         03
                     </div>
                     <div class="md:col-span-4">
                         <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink group-hover:text-studio-blue transition-colors">
-                            Kassensysteme & Spezialfunktionen
+                            POS Systems & Special Features
                         </h3>
                         <p class="text-xs text-studio-muted mt-1">
-                            Gastronomie-Kassen · Buchung · Übersetzungen
+                            Restaurant POS · Booking · Translations
                         </p>
                     </div>
                     <div class="md:col-span-7">
                         <p class="text-sm sm:text-[16px] text-studio-slate leading-relaxed">
-                            Wir richten digitale Kassensysteme für Restaurants und Gastronomie ein, integrieren Terminkalender, Zahlungsanbindungen und übernehmen professionelle Übersetzungen für mehrsprachige Auftritte.
+                            We set up digital point-of-sale (POS) systems for restaurants and hospitality, integrate booking calendars and payment gateways, and provide professional translations for multilingual websites.
                         </p>
                     </div>
                 </div>
 
-                <!-- Item 04 -->
                 <div class="py-8 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline group hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg">
                     <div class="md:col-span-1 text-xs font-semibold tracking-widest uppercase text-studio-blue">
                         04
                     </div>
                     <div class="md:col-span-4">
                         <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink group-hover:text-studio-blue transition-colors">
-                            SEO-Grundoptimierung
+                            Foundational SEO
                         </h3>
                         <p class="text-xs text-studio-muted mt-1">
-                            Meta-Daten · Ladezeit · Indexierung
+                            Metadata · Page Speed · Indexing
                         </p>
                     </div>
                     <div class="md:col-span-7">
                         <p class="text-sm sm:text-[16px] text-studio-slate leading-relaxed">
-                            Eine gute Seite muss gefunden werden. Wir sorgen für saubere Meta-Daten, schnelle Ladezeiten, logische Überschriftenstrukturen und eine fachgerechte Indexierung für Suchmaschinen.
+                            A great website deserves to be found. We implement clean metadata, fast loading times, logical heading hierarchies, and proper search engine indexing.
                         </p>
                     </div>
                 </div>
 
-                <!-- Item 05 -->
                 <div class="py-8 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline group hover:bg-white/60 transition-colors px-2 -mx-2 rounded-lg">
                     <div class="md:col-span-1 text-xs font-semibold tracking-widest uppercase text-studio-blue">
                         05
                     </div>
                     <div class="md:col-span-4">
                         <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink group-hover:text-studio-blue transition-colors">
-                            Betreuung, Pflege & Updates
+                            Care, Maintenance & Updates
                         </h3>
                         <p class="text-xs text-studio-muted mt-1">
-                            Shops · Auktionshäuser · Laufender Support
+                            Shops · Auction Houses · Ongoing Support
                         </p>
                     </div>
                     <div class="md:col-span-7">
                         <p class="text-sm sm:text-[16px] text-studio-slate leading-relaxed">
-                            Auch nach dem Launch lassen wir Sie nicht allein. Je nach Projektumfang ist Support bereits inklusive, und für Online-Shops oder Auktionshäuser bieten wir regelmäßige Änderungen, Pflege und Updates im monatlichen Service an.
+                            We stay by your side after launch. Depending on project scope, support is included free of charge—and for online shops or auction houses, we offer regular updates and ongoing maintenance on a monthly retainer.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Clean Typographic Line for Custom Wishes & Systems -->
             <div class="mt-10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-studio-slate">
                 <p>
-                    <strong class="font-semibold text-studio-ink">Flexible Umsetzung:</strong> WordPress · Eigener Code · Shopify · Wix · Restaurant-Kassensysteme · Software-Entwicklung · Übersetzungen
+                    <strong class="font-semibold text-studio-ink">Flexible Tech Stack:</strong> WordPress · Custom Code · Shopify · Wix · Restaurant POS Systems · Custom Software · Translations
                 </p>
-                <a href="#kontakt" class="font-semibold text-studio-blue hover:underline shrink-0">
-                    Wunschprojekt besprechen →
+                <a href="#contact" class="font-semibold text-studio-blue hover:underline shrink-0">
+                    Discuss your project →
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ==================== DAS TEAM (BOX-FREE EDITORIAL LAYOUT) ==================== -->
-    <section id="das-team" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
+    <!-- ==================== THE TEAM ==================== -->
+    <section id="team" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 
-                <!-- Left Editorial Column: Owner Profile without heavy card box -->
                 <div class="lg:col-span-5 lg:border-r lg:border-studio-border lg:pr-12">
                     <div class="mb-7 flex items-center gap-3">
                         <svg width="42" height="26" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -390,7 +384,7 @@
                             <circle cx="25" cy="12" r="9.5" stroke="#4D97A1" stroke-width="1.5"/>
                         </svg>
                         <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-studio-muted">
-                            Inhaberin & Leitung
+                            Founder & Lead
                         </span>
                     </div>
 
@@ -398,64 +392,61 @@
                         Siyona Wongkongkaew
                     </h3>
                     <p class="text-xs font-medium uppercase tracking-[0.12em] text-studio-blue mb-6">
-                        Client Managerin · Webdesignerin & Entwicklerin
+                        Client Manager · Web Designer & Developer
                     </p>
 
                     <blockquote class="font-heading text-lg font-medium text-studio-ink leading-relaxed mb-8 pl-4 border-l-2 border-studio-blue">
-                        „Gute Zusammenarbeit entsteht, wenn kreative Gestaltung auf klare Kommunikation und verlässliche Organisation trifft.“
+                        “Great collaboration happens when creative design meets clear communication and reliable organization.”
                     </blockquote>
 
-                    <!-- Structured Key Facts List -->
                     <dl class="space-y-3 pt-6 border-t border-studio-border text-xs">
                         <div class="flex items-center justify-between">
-                            <dt class="text-studio-muted">Position</dt>
-                            <dd class="font-medium text-studio-ink">Inhaberin & Projektleitung</dd>
+                            <dt class="text-studio-muted">Role</dt>
+                            <dd class="font-medium text-studio-ink">Founder & Project Lead</dd>
                         </div>
                         <div class="flex items-center justify-between">
-                            <dt class="text-studio-muted">Arbeitsweise</dt>
-                            <dd class="font-medium text-studio-ink">Persönliche Beratung + Spezialisten</dd>
+                            <dt class="text-studio-muted">Approach</dt>
+                            <dd class="font-medium text-studio-ink">Personal Consulting + Specialists</dd>
                         </div>
                         <div class="flex items-center justify-between">
-                            <dt class="text-studio-muted">Verfügbarkeit</dt>
-                            <dd class="font-medium text-studio-ink">Deutschlandweit & digital</dd>
+                            <dt class="text-studio-muted">Availability</dt>
+                            <dd class="font-medium text-studio-ink">Germany-wide & Remote</dd>
                         </div>
                     </dl>
                 </div>
 
-                <!-- Right Content Column: Story & Team Structure -->
                 <div class="lg:col-span-7">
                     <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
-                        Das Team
+                        The Team
                     </p>
                     <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em] mb-6">
-                        Ihre feste Ansprechpartnerin, gestärkt durch ein qualifiziertes Team.
+                        One dedicated partner, backed by a skilled specialist team.
                     </h2>
 
                     <div class="space-y-5 text-base text-studio-slate leading-relaxed">
                         <p>
-                            Als Inhaberin von <strong class="font-semibold text-studio-ink">Twin Web Studio</strong> verbinde ich freiberufliches Webdesign und Webentwicklung mit einer strukturierten, verbindlichen Kundenbetreuung. Durch meine Erfahrung im Client Management, der persönlichen Kundenberatung sowie mein juristisches Studium lege ich besonderen Wert auf Präzision, Verlässlichkeit und transparente Abläufe.
+                            As the founder of <strong class="font-semibold text-studio-ink">Twin Web Studio</strong>, I combine freelance web design and development with structured, dependable client care. Drawing on my background in client management, personal consulting, and legal studies, I place strong emphasis on precision, reliability, and transparent workflows.
                         </p>
                         <p>
-                            Damit jedes Projekt unabhängig von Designstil oder technischer Komplexität auf höchstem Niveau umgesetzt wird, leite ich ein qualifiziertes Team aus erfahrenen Entwicklern und Designern. Ich nehme Ihre Wünsche persönlich auf, übersetze sie in ein klares Konzept und steuere die gesamte Umsetzung nach Ihren Vorgaben.
+                            To ensure every project is delivered at the highest standard—regardless of visual style or technical complexity—I lead a trusted team of experienced developers and designers. I capture your requirements personally, translate them into a clear concept, and oversee the entire execution to your specifications.
                         </p>
                         <p>
-                            Für Sie bedeutet das: Sie müssen sich nicht mit technischen Fachbegriffen oder wechselnden Kontakten auseinandersetzen. Sie sprechen direkt mit mir und profitieren gleichzeitig von der Umsetzungskraft eines eingespielten Teams.
+                            For you, that means no technical jargon and no rotating contacts: you speak directly with me while benefiting from the execution power of a coordinated team.
                         </p>
                     </div>
 
-                    <!-- 3 Core Values List -->
                     <div class="mt-10 pt-8 border-t border-studio-border grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <div>
-                            <p class="font-heading text-lg font-medium text-studio-ink mb-1">Klare Struktur</p>
-                            <p class="text-xs text-studio-muted leading-relaxed">Saubere Projektplanung, verbindliche Absprachen und individuelle Angebote.</p>
+                            <p class="font-heading text-lg font-medium text-studio-ink mb-1">Clear Structure</p>
+                            <p class="text-xs text-studio-muted leading-relaxed">Clean project roadmaps, reliable timelines, and tailored proposals.</p>
                         </div>
                         <div>
-                            <p class="font-heading text-lg font-medium text-studio-ink mb-1">Hohe Flexibilität</p>
-                            <p class="text-xs text-studio-muted leading-relaxed">Wir richten uns nach Ihren Designvorstellungen und Ihrem bevorzugten System.</p>
+                            <p class="font-heading text-lg font-medium text-studio-ink mb-1">High Flexibility</p>
+                            <p class="text-xs text-studio-muted leading-relaxed">We adapt to your visual preferences and your preferred platform.</p>
                         </div>
                         <div>
-                            <p class="font-heading text-lg font-medium text-studio-ink mb-1">Verlässlicher Support</p>
-                            <p class="text-xs text-studio-muted leading-relaxed">Auch nach Fertigstellung bleiben wir Ihre direkte Anlaufstelle für neue Wünsche.</p>
+                            <p class="font-heading text-lg font-medium text-studio-ink mb-1">Reliable Support</p>
+                            <p class="text-xs text-studio-muted leading-relaxed">Even after launch, we remain your direct contact for new ideas.</p>
                         </div>
                     </div>
                 </div>
@@ -464,125 +455,115 @@
         </div>
     </section>
 
-    <!-- ==================== ARBEITSWEISE (CLEAN LIST WITHOUT BOXES) ==================== -->
-    <section id="arbeitsweise" class="py-20 sm:py-24 bg-studio-offwhite border-b border-studio-border">
+    <!-- ==================== PROCESS ==================== -->
+    <section id="process" class="py-20 sm:py-24 bg-studio-offwhite border-b border-studio-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="max-w-2xl mb-14">
                 <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
-                    Zusammenarbeit
+                    How We Work
                 </p>
                 <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em]">
-                    In drei klaren Schritten zu Ihrer digitalen Lösung.
+                    Three clear steps to your digital solution.
                 </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pt-8 border-t border-studio-border">
-                <!-- Step 1 -->
                 <div>
                     <span class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue block mb-3">
-                        Schritt 01
+                        Step 01
                     </span>
-                    <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink mb-2.5">Kennenlernen & Angebot</h3>
+                    <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink mb-2.5">Discovery & Proposal</h3>
                     <p class="text-sm text-studio-slate leading-relaxed">
-                        Wir besprechen Ihre Ziele, Designwünsche und benötigten Funktionen wie Kassensystem, Shop, Übersetzung oder Software und erstellen Ihr individuelles Angebot.
+                        We discuss your goals, design preferences, and required features—such as POS systems, online shops, translations, or software—and prepare your bespoke quote.
                     </p>
                 </div>
 
-                <!-- Step 2 -->
                 <div>
                     <span class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue block mb-3">
-                        Schritt 02
+                        Step 02
                     </span>
-                    <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink mb-2.5">Design & Umsetzung</h3>
+                    <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink mb-2.5">Design & Build</h3>
                     <p class="text-sm text-studio-slate leading-relaxed">
-                        Unter meiner Leitung gestalten und entwickeln wir Ihre Lösung responsive für alle Endgeräte, inklusive SEO-Grundoptimierung und enger Abstimmung.
+                        Under my direction, we design and develop your solution responsively for all devices, including foundational SEO and close feedback loops.
                     </p>
                 </div>
 
-                <!-- Step 3 -->
                 <div>
                     <span class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue block mb-3">
-                        Schritt 03
+                        Step 03
                     </span>
-                    <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink mb-2.5">Launch & Betreuung</h3>
+                    <h3 class="font-heading text-xl sm:text-2xl font-medium text-studio-ink mb-2.5">Launch & Care</h3>
                     <p class="text-sm text-studio-slate leading-relaxed">
-                        Nach finaler Prüfung geht Ihr Projekt live. Je nach Paket erhalten Sie kostenfreien Support oder unsere laufende Pflege und Betreuung für Shops und Plattformen.
+                        After final review, your project goes live. Depending on your package, you receive complimentary support or ongoing maintenance for shops and platforms.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== MOCKUPS & KONZEPTE (GESTAPELTER FOTO-ORDNER) ==================== -->
+    <!-- ==================== MOCKUPS & CONCEPTS ==================== -->
     <section id="mockups" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 
-                <!-- Linke Seite: Text & Direktlink zu mockup.html -->
                 <div class="lg:col-span-5">
                     <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
-                        Design & Konzepte
+                        Design & Concepts
                     </p>
                     <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em] mb-5">
-                        Einblicke in unsere Design-Welt.
+                        A glimpse into our design world.
                     </h2>
                     <p class="text-sm sm:text-base text-studio-slate leading-relaxed mb-8">
-                        Ob minimalistisch, klassisch oder modern: Stöbern Sie durch ausgewählte Website-Mockups und Design-Konzepte aus verschiedenen Branchen und Systemen.
+                        Minimalist, classic, or contemporary: browse selected website mockups and design concepts across industries and platforms.
                     </p>
-                    <a href="mockup.html" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-studio-ink text-white text-sm font-medium tracking-wide hover:bg-studio-blue transition-colors shadow-sm">
-                        <span>Alle Mockups ansehen</span>
+                    <a href="../mockup.html" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-studio-ink text-white text-sm font-medium tracking-wide hover:bg-studio-blue transition-colors shadow-sm">
+                        <span>View All Mockups</span>
                         <span aria-hidden="true">→</span>
                     </a>
                 </div>
 
-                <!-- Rechte Seite: Interaktiver gestapelter Foto-Ordner -->
                 <div class="lg:col-span-7 flex justify-center lg:justify-end">
-                    <a href="mockup.html" class="group relative block w-full max-w-[440px] pt-6 pb-8 px-4 focus:outline-none" aria-label="Mockup-Ordner öffnen">
+                    <a href="../mockup.html" class="group relative block w-full max-w-[440px] pt-6 pb-8 px-4 focus:outline-none" aria-label="Open Mockup Archive">
                         
-                        <!-- Stapel-Container -->
                         <div class="relative h-[260px] sm:h-[300px] w-full">
                             
-                            <!-- Hinteres Bild (Links geneigt - Restaurant) -->
                             <div class="absolute inset-0 rounded-2xl overflow-hidden border border-studio-border bg-studio-offwhite shadow-sm transform -rotate-6 -translate-x-3 translate-y-2 transition-all duration-500 ease-out group-hover:-rotate-12 group-hover:-translate-x-7 group-hover:translate-y-1">
                                 <img 
                                     src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85" 
-                                    alt="Website Mockup Restaurant Vorschau" 
+                                    alt="Restaurant Website Mockup Preview" 
                                     class="w-full h-full object-cover opacity-90"
                                 >
                             </div>
 
-                            <!-- Mittleres Bild (Rechts geneigt - Hotel) -->
                             <div class="absolute inset-0 rounded-2xl overflow-hidden border border-studio-border bg-studio-offwhite shadow-md transform rotate-6 translate-x-3 translate-y-1 transition-all duration-500 ease-out group-hover:rotate-12 group-hover:translate-x-7 group-hover:translate-y-0">
                                 <img 
                                     src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" 
-                                    alt="Website Mockup Boutique Hotel Vorschau" 
+                                    alt="Boutique Hotel Website Mockup Preview" 
                                     class="w-full h-full object-cover opacity-95"
                                 >
                             </div>
 
-                            <!-- Vorderes Hauptbild (Gerade mit Ordner-Etikett - Café) -->
                             <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-studio-border bg-white shadow-lg transform transition-all duration-500 ease-out group-hover:-translate-y-2">
                                 <img 
                                     src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" 
-                                    alt="Website Mockup Café Vorschau" 
+                                    alt="Café Website Mockup Preview" 
                                     class="w-full h-full object-cover"
                                 >
                                 
-                                <!-- Dezentes Ordner-Label unten -->
                                 <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-sm border border-studio-border rounded-xl px-4 py-3 flex items-center justify-between">
                                     <div class="flex items-center gap-2.5">
                                         <span class="w-2 h-2 rounded-full bg-studio-blue"></span>
                                         <div>
                                             <p class="text-xs font-semibold uppercase tracking-[0.14em] text-studio-ink">
-                                                Mockup-Archiv
+                                                Mockup Archive
                                             </p>
                                             <p class="text-[11px] text-studio-muted">
-                                                Design-Konzepte & Layouts öffnen
+                                                Open design concepts & layouts
                                             </p>
                                         </div>
                                     </div>
                                     <span class="text-xs font-semibold text-studio-blue group-hover:translate-x-1 transition-transform">
-                                        Öffnen →
+                                        Open →
                                     </span>
                                 </div>
                             </div>
@@ -595,18 +576,202 @@
         </div>
     </section>
 
-    <!-- ==================== PAKETE & INDIVIDUELLE ANGEBOTE ==================== -->
-    <section id="pakete" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
+    <!-- ==================== CLIENT REFERENCES & 5-STAR REVIEWS ==================== -->
+    <section id="reviews" class="py-20 sm:py-28 bg-studio-offwhite border-b border-studio-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue">
+                            References & Reviews
+                        </span>
+                        <span class="text-xs text-studio-muted">·</span>
+                        <span class="text-xs font-semibold text-studio-ink flex items-center gap-1">
+                            5.0
+                            <svg class="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            Google Reviews
+                        </span>
+                    </div>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em]">
+                        What our clients say.
+                    </h2>
+                </div>
+
+                <!-- Prev / Next Arrow Buttons -->
+                <div class="flex items-center gap-3 self-start md:self-end">
+                    <button type="button" id="prevReviewBtn" aria-label="Previous reference"
+                        class="w-11 h-11 rounded-full bg-white border border-studio-border text-studio-ink hover:border-studio-blue hover:text-studio-blue flex items-center justify-center transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <button type="button" id="nextReviewBtn" aria-label="Next reference"
+                        class="w-11 h-11 rounded-full bg-white border border-studio-border text-studio-ink hover:border-studio-blue hover:text-studio-blue flex items-center justify-center transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slideshow Card Container -->
+            <div id="reviewSliderContainer" class="bg-white border border-studio-border rounded-2xl p-6 sm:p-11 shadow-xs">
+                
+                <!-- Slide 1: Claudio De Letto / Dieter Lettau -->
+                <div class="review-slide" data-slide="0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 mb-6 sm:mb-7 border-b border-studio-border">
+                        <div class="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span class="text-xs font-medium text-studio-muted ml-2">5.0 · Verified Google Review</span>
+                        </div>
+                        <span class="text-xs font-medium px-3 py-1 rounded-md bg-studio-blueLight text-studio-blue self-start sm:self-auto">
+                            Dance Studio & Culture · WordPress
+                        </span>
+                    </div>
+
+                    <blockquote class="font-heading text-[15px] sm:text-2xl font-medium text-studio-ink leading-relaxed mb-6 sm:mb-7">
+                        “Great team: fast implementation of my project; very good and prompt communication. Everything truly top-notch.”
+                    </blockquote>
+
+                    <!-- Homepage Preview -->
+                    <a href="https://lamilonguitatradicional.de/" target="_blank" rel="noopener noreferrer"
+                        class="group block mb-6 sm:mb-7 rounded-xl overflow-hidden border border-studio-border bg-studio-offwhite shadow-xs hover:border-studio-blue transition-colors">
+                        <div class="px-3.5 py-2 bg-studio-offwhite border-b border-studio-border flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-studio-border"></span>
+                                <span class="w-2 h-2 rounded-full bg-studio-border"></span>
+                                <span class="w-2 h-2 rounded-full bg-studio-border"></span>
+                            </div>
+                            <span class="text-[11px] text-studio-muted font-medium">lamilonguitatradicional.de</span>
+                            <span class="w-8"></span>
+                        </div>
+                        <div class="overflow-hidden aspect-[16/8.5] bg-white">
+                            <img src="../ref-milonguita.jpg"
+                                alt="Homepage Tanzhaus La Milonguita Tradicional Bremen"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]">
+                        </div>
+                    </a>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-full bg-studio-ink text-white font-heading font-medium text-sm flex items-center justify-center shrink-0">
+                                CL
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-studio-ink">
+                                    Claudio De Letto <span class="font-normal text-studio-muted">(Dieter Lettau)</span>
+                                </p>
+                                <p class="text-xs text-studio-slate">
+                                    Tanzhaus La Milonguita Tradicional · Bremen
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://lamilonguitatradicional.de/" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 text-xs font-semibold text-studio-blue hover:text-studio-blueDark transition-colors">
+                            <span>Visit lamilonguitatradicional.de</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Laza Radul - Auktionshaus Weser -->
+                <div class="review-slide hidden" data-slide="1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 mb-6 sm:mb-7 border-b border-studio-border">
+                        <div class="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span class="text-xs font-medium text-studio-muted ml-2">5.0 · Verified Google Review</span>
+                        </div>
+                        <span class="text-xs font-medium px-3 py-1 rounded-md bg-studio-blueLight text-studio-blue self-start sm:self-auto">
+                            Auction House · Web Design & Care
+                        </span>
+                    </div>
+
+                    <blockquote class="font-heading text-[15px] sm:text-xl font-medium text-studio-ink leading-relaxed mb-6 sm:mb-7">
+                        “Thank you very much for the wonderful work! The website looks modern, elegant, and professional. Changes were always implemented quickly, and working together was straightforward and pleasant. Twin Web Studio is truly highly recommended and knows what they are doing! Every wish can be realized!”
+                    </blockquote>
+
+                    <!-- Homepage Preview -->
+                    <a href="https://auktionshaus-weser.de" target="_blank" rel="noopener noreferrer"
+                        class="group block mb-6 sm:mb-7 rounded-xl overflow-hidden border border-studio-border bg-studio-offwhite shadow-xs hover:border-studio-blue transition-colors">
+                        <div class="px-3.5 py-2 bg-studio-offwhite border-b border-studio-border flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-studio-border"></span>
+                                <span class="w-2 h-2 rounded-full bg-studio-border"></span>
+                                <span class="w-2 h-2 rounded-full bg-studio-border"></span>
+                            </div>
+                            <span class="text-[11px] text-studio-muted font-medium">auktionshaus-weser.de</span>
+                            <span class="w-8"></span>
+                        </div>
+                        <div class="overflow-hidden aspect-[16/8.5] bg-white">
+                            <img src="../ref-auktionshaus.jpg"
+                                alt="Homepage Auktionshaus Weser Bremen"
+                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]">
+                        </div>
+                    </a>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-full bg-studio-blue text-white font-heading font-medium text-sm flex items-center justify-center shrink-0">
+                                LR
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-studio-ink">
+                                    Laza Radul
+                                </p>
+                                <p class="text-xs text-studio-slate">
+                                    Auktionshaus Weser · Bremen
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://auktionshaus-weser.de" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 text-xs font-semibold text-studio-blue hover:text-studio-blueDark transition-colors">
+                            <span>Visit auktionshaus-weser.de</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Slide Indicator Dots & Counter -->
+            <div class="mt-6 flex items-center justify-between">
+                <div class="flex items-center gap-2" role="tablist" aria-label="Select reference">
+                    <button type="button" class="review-dot w-7 h-2 rounded-full bg-studio-blue transition-all cursor-pointer" data-target="0" aria-label="Show review 1"></button>
+                    <button type="button" class="review-dot w-2 h-2 rounded-full bg-studio-border hover:bg-studio-muted transition-all cursor-pointer" data-target="1" aria-label="Show review 2"></button>
+                </div>
+                <span id="reviewCounter" class="text-xs font-medium text-studio-muted">
+                    01 / 02
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== PACKAGES & GUIDELINES ==================== -->
+    <section id="packages" class="py-20 sm:py-28 bg-studio-white border-b border-studio-border">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="max-w-2xl mb-14">
                 <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
-                    Leistungspakete & Konditionen
+                    Packages & Starting Guidelines
                 </p>
                 <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em] mb-4">
-                    Individuelle Angebote, exakt nach Ihrem Bedarf.
+                    Transparent starting points, tailored quote upon request.
                 </h2>
                 <p class="text-sm sm:text-base text-studio-slate leading-relaxed">
-                    Jedes Projekt ist einzigartig. Deshalb arbeiten wir ohne starre Preislisten und erstellen Ihnen nach einem kurzen Gespräch ein maßgeschneidertes Angebot – je nach Umfang inklusive kostenfreiem Support.
+                    The figures below serve as an initial guideline. We calculate your exact price individually based on your requirements and desired feature scope—including complimentary support depending on the project.
                 </p>
             </div>
 
@@ -619,37 +784,37 @@
                             <span class="text-xs font-semibold uppercase tracking-widest text-studio-muted">Starter</span>
                             <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-studio-border text-studio-slate">One-Pager</span>
                         </div>
-                        <h3 class="font-heading text-2xl font-medium text-studio-ink mb-2">Kompakter Webauftritt</h3>
+                        <h3 class="font-heading text-2xl font-medium text-studio-ink mb-2">Compact Web Presence</h3>
                         <p class="text-xs text-studio-slate leading-relaxed mb-6">
-                            Ideal für Selbstständige, Beratungen und Neugründungen mit Fokus auf eine klare, überzeugende Startseite.
+                            Ideal for freelancers, consultants, and startups focused on a clear, compelling landing page.
                         </p>
                         <div class="pb-6 mb-6 border-b border-studio-border">
-                            <span class="text-xs text-studio-muted block">Konditionen</span>
-                            <span class="font-heading text-2xl sm:text-3xl font-medium text-studio-ink">Auf Anfrage</span>
-                            <span class="text-xs text-studio-muted block mt-1">Individuelles Angebot nach Erstgespräch</span>
+                            <span class="text-xs text-studio-muted block">Starting Guideline</span>
+                            <span class="font-heading text-2xl sm:text-3xl font-medium text-studio-ink">from €650.00</span>
+                            <span class="text-xs text-studio-muted block mt-1">excl. VAT · Exact quote upon inquiry</span>
                         </div>
                         <ul class="space-y-3 text-sm text-studio-slate">
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Individuelles One-Page UI-Konzept</span>
+                                <span>Bespoke one-page UI concept</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Responsive Umsetzung für Desktop & Mobil</span>
+                                <span>Responsive build for desktop & mobile</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Kontaktformular & rechtliche Basis-Seiten</span>
+                                <span>Contact form & essential legal pages</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>SEO-Grundoptimierung & Ladezeit-Check</span>
+                                <span>Foundational SEO & page-speed check</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-8 pt-4">
-                        <a href="#kontakt" data-preset="Kompakter Webauftritt (Starter)" class="package-select-btn block w-full text-center py-3 rounded-lg bg-white border border-studio-border text-sm font-medium text-studio-ink hover:border-studio-ink transition-colors">
-                            Individuelles Angebot anfragen
+                        <a href="#contact" data-preset="Compact Web Presence (One-Pager, starting from €650)" class="package-select-btn block w-full text-center py-3 rounded-lg bg-white border border-studio-border text-sm font-medium text-studio-ink hover:border-studio-ink transition-colors">
+                            Request Custom Quote
                         </a>
                     </div>
                 </div>
@@ -658,133 +823,130 @@
                 <div class="bg-white rounded-2xl border-2 border-studio-blue p-8 flex flex-col justify-between shadow-sm relative">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-semibold uppercase tracking-widest text-studio-blue">Beliebte Wahl</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-studio-blueLight text-studio-blue font-medium">Mehrseitig</span>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-studio-blue">Popular Choice</span>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-studio-blueLight text-studio-blue font-medium">Multi-Page</span>
                         </div>
                         <h3 class="font-heading text-2xl font-medium text-studio-ink mb-2">Business Website</h3>
                         <p class="text-xs text-studio-slate leading-relaxed mb-6">
-                            Ganzheitlicher Unternehmensauftritt mit klarer Seitenstruktur, individuellem Design und technischer Suchmaschinen-Basis.
+                            Comprehensive company presence with clear page architecture, bespoke design, and technical SEO setup.
                         </p>
                         <div class="pb-6 mb-6 border-b border-studio-border">
-                            <span class="text-xs text-studio-muted block">Konditionen</span>
-                            <span class="font-heading text-2xl sm:text-3xl font-medium text-studio-ink">Auf Anfrage</span>
-                            <span class="text-xs text-studio-muted block mt-1">Je nach Umfang inklusive kostenlosem Support</span>
+                            <span class="text-xs text-studio-muted block">Starting Guideline</span>
+                            <span class="font-heading text-2xl sm:text-3xl font-medium text-studio-ink">from €1,200.00</span>
+                            <span class="text-xs text-studio-muted block mt-1">excl. VAT · Exact quote upon inquiry</span>
                         </div>
                         <ul class="space-y-3 text-sm text-studio-slate">
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span><strong>Webdesign & UI-Konzept</strong> für Desktop & Mobil</span>
+                                <span><strong>Web Design & UI Concept</strong> for desktop & mobile</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span><strong>Responsive Entwicklung</strong> nach Wunschumfang</span>
+                                <span><strong>Responsive Development</strong> tailored to your scope</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>System nach Wahl (WordPress, Code, Wix)</span>
+                                <span>Platform of choice (WordPress, Custom Code, Wix)</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span><strong>SEO-Grundoptimierung</strong> & Übersetzung auf Wunsch</span>
+                                <span><strong>Foundational SEO</strong> & translation on request</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Integration von Formularen oder Terminkalender</span>
+                                <span>Integration of forms or booking calendars</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-8 pt-4">
-                        <a href="#kontakt" data-preset="Business Website" class="package-select-btn block w-full text-center py-3 rounded-lg bg-studio-ink text-white text-sm font-medium hover:bg-studio-blue transition-colors">
-                            Individuelles Angebot anfragen
+                        <a href="#contact" data-preset="Business Website (starting from €1,200)" class="package-select-btn block w-full text-center py-3 rounded-lg bg-studio-ink text-white text-sm font-medium hover:bg-studio-blue transition-colors">
+                            Request Custom Quote
                         </a>
                     </div>
                 </div>
 
-                <!-- Package 3: Custom Platform / Shop / Kassensystem / Software -->
+                <!-- Package 3: Shop, POS & Software -->
                 <div class="bg-studio-offwhite/60 rounded-2xl border border-studio-border p-8 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-semibold uppercase tracking-widest text-studio-muted">Maßgeschneidert</span>
-                            <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-studio-border text-studio-slate">Shop & Systeme</span>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-studio-muted">Tailor-Made</span>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-studio-border text-studio-slate">Shops & Systems</span>
                         </div>
-                        <h3 class="font-heading text-2xl font-medium text-studio-ink mb-2">Shop, Kasse & Software</h3>
+                        <h3 class="font-heading text-2xl font-medium text-studio-ink mb-2">Shop, POS & Software</h3>
                         <p class="text-xs text-studio-slate leading-relaxed mb-6">
-                            Für Online-Shops, Auktionshäuser, Restaurant-Kassensysteme und sonstige individuelle Software-Entwicklung.
+                            For larger projects, online stores, auction houses, restaurant POS systems, and custom software development.
                         </p>
                         <div class="pb-6 mb-6 border-b border-studio-border">
-                            <span class="text-xs text-studio-muted block">Konditionen</span>
-                            <span class="font-heading text-2xl sm:text-3xl font-medium text-studio-ink">Auf Anfrage</span>
-                            <span class="text-xs text-studio-muted block mt-1">Individuelles Angebot nach Erstgespräch</span>
+                            <span class="text-xs text-studio-muted block">Pricing</span>
+                            <span class="font-heading text-2xl sm:text-3xl font-medium text-studio-ink">On Request</span>
+                            <span class="text-xs text-studio-muted block mt-1">Bespoke quote after initial consultation</span>
                         </div>
                         <ul class="space-y-3 text-sm text-studio-slate">
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Shopify-Setup, Auktionsplattform oder eigener Code</span>
+                                <span>Shopify setup, auction platform, or custom code</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Einrichtung von Kassensystemen für Restaurants</span>
+                                <span>POS system setup for restaurants & hospitality</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Individuelle Software-Entwicklung & Schnittstellen</span>
+                                <span>Custom software development & API integrations</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-studio-blue font-bold">✓</span>
-                                <span>Mehrsprachigkeit & professionelle Übersetzung</span>
+                                <span>Multilingual architecture & professional translation</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-8 pt-4">
-                        <a href="#kontakt" data-preset="Shop, Kassensystem oder Software-Entwicklung" class="package-select-btn block w-full text-center py-3 rounded-lg bg-white border border-studio-border text-sm font-medium text-studio-ink hover:border-studio-ink transition-colors">
-                            Individuelles Angebot anfragen
+                        <a href="#contact" data-preset="Large Project, Online Shop, POS System, or Custom Software" class="package-select-btn block w-full text-center py-3 rounded-lg bg-white border border-studio-border text-sm font-medium text-studio-ink hover:border-studio-ink transition-colors">
+                            Request Custom Quote
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Ongoing Support Line for Shops & Auction Houses -->
             <div class="mt-10 pt-6 border-t border-studio-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-studio-slate">
                 <p>
-                    <strong class="font-semibold text-studio-ink">Pflege & Betreuung nach dem Launch:</strong> Je nach Projektumfang ist Support bereits kostenfrei enthalten. Für Online-Shops und Auktionshäuser übernehmen wir regelmäßige Änderungen, Pflege und Updates für <strong class="text-studio-ink">250,00 € monatlich</strong> (ohne USt.).
+                    <strong class="font-semibold text-studio-ink">Post-Launch Care & Maintenance:</strong> Depending on project scope, support is included free of charge. For online shops, auction houses, and large projects, we handle regular changes, maintenance, and updates for <strong class="text-studio-ink">€250.00/month</strong> (excl. VAT).
                 </p>
                 <span class="text-studio-muted shrink-0">
-                    Gemäß § 19 UStG ohne USt.
+                    No VAT charged pursuant to § 19 UStG
                 </span>
             </div>
         </div>
     </section>
 
-    <!-- ==================== KONTAKT & PROJEKTANFRAGE ==================== -->
-    <section id="kontakt" class="py-20 sm:py-28 bg-studio-offwhite">
+    <!-- ==================== CONTACT & PROJECT INQUIRY ==================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-studio-offwhite">
         <div class="max-w-5xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 
-                <!-- Left Column: Warm Invitation & Contact Info -->
                 <div class="lg:col-span-5 flex flex-col justify-between">
                     <div>
                         <p class="text-xs font-semibold tracking-[0.16em] uppercase text-studio-blue mb-3">
-                            Kontakt aufnehmen
+                            Get in Touch
                         </p>
                         <h2 class="font-heading text-2xl sm:text-4xl font-medium text-studio-ink leading-[1.15] tracking-[-0.015em] mb-6">
-                            Lassen Sie uns Ihr Projekt zum Leben erwecken.
+                            Let’s bring your digital project to life.
                         </h2>
                         <p class="text-base text-studio-slate leading-relaxed mb-8">
-                            Auch vor und nach dem Launch sind wir jederzeit für Sie da. Melden Sie sich bei jeder Frage, jeder Idee und jedem neuen Wunsch einfach unverbindlich für ein individuelles Angebot bei uns.
+                            Both before and after launch, we are always here for you. Reach out anytime with your questions, ideas, or new requests for a non-binding, tailored proposal.
                         </p>
 
-                        <!-- Direct Studio Details -->
                         <div class="space-y-5 pt-6 border-t border-studio-border text-sm">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">Studio & Leitung</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">Studio & Direction</p>
                                 <p class="font-medium text-studio-ink">Twin Web Studio · Siyona Wongkongkaew</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">Anschrift</p>
-                                <p class="text-studio-slate">Ketziner Str. 100 · 14476 Potsdam</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">Address</p>
+                                <p class="text-studio-slate">Ketziner Str. 100 · 14476 Potsdam · Germany</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">E-Mail</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">Email</p>
                                 <a href="mailto:wongkongkaew.siyona@gmail.com" class="text-studio-blue font-medium hover:underline break-all">
                                     wongkongkaew.siyona@gmail.com
                                 </a>
@@ -792,127 +954,117 @@
                         </div>
                     </div>
 
-                    <!-- Personal Note (Clean editorial sign-off without box) -->
                     <div class="mt-10 pt-6 border-t border-studio-border">
                         <p class="font-heading text-lg font-medium text-studio-ink mb-1">
-                            „Wir freuen uns auf Ihr Projekt.“
+                            “We look forward to your project.”
                         </p>
                         <p class="text-xs text-studio-slate leading-relaxed">
-                            Sie erhalten in der Regel innerhalb von 24 Stunden eine persönliche Rückmeldung von mir.
+                            You will typically receive a personal reply from me within 24 hours.
                         </p>
                         <p class="text-xs font-semibold text-studio-ink mt-2.5">
-                            Herzlichst, Ihr Twin Web Studio Team
+                            Warm regards, Your Twin Web Studio Team
                         </p>
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive Project Inquiry Form (Connected to Formspree) -->
                 <div class="lg:col-span-7">
                     <div class="bg-white border border-studio-border rounded-2xl p-7 sm:p-10 shadow-sm">
                         <h3 class="font-heading text-2xl font-medium text-studio-ink mb-1">
-                            Individuelles Angebot anfragen
+                            Request a Custom Quote
                         </h3>
                         <p class="text-xs text-studio-muted mb-7">
-                            Erzählen Sie mir kurz von Ihrem Vorhaben, gerne auch, wenn noch nicht alle Details feststehen.
+                            Tell me briefly about your plans—even if not every detail is finalized yet.
                         </p>
 
                         <form id="contactForm" action="https://formspree.io/f/xaeolddk" method="POST" class="space-y-5" novalidate>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <!-- Name -->
                                 <div>
                                     <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-studio-ink mb-2">
-                                        Ihr Name *
+                                        Your Name *
                                     </label>
-                                    <input type="text" id="name" name="name" required placeholder="Max Mustermann"
+                                    <input type="text" id="name" name="name" required placeholder="Alex Morgan"
                                         class="w-full px-4 py-3 rounded-lg bg-studio-offwhite/60 border border-studio-border text-sm text-studio-ink placeholder-studio-muted/70 focus:outline-none focus:bg-white focus:border-studio-blue transition-colors">
                                 </div>
 
-                                <!-- Email -->
                                 <div>
                                     <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-studio-ink mb-2">
-                                        E-Mail-Adresse *
+                                        Email Address *
                                     </label>
-                                    <input type="email" id="email" name="email" required placeholder="name@unternehmen.de"
+                                    <input type="email" id="email" name="email" required placeholder="name@company.com"
                                         class="w-full px-4 py-3 rounded-lg bg-studio-offwhite/60 border border-studio-border text-sm text-studio-ink placeholder-studio-muted/70 focus:outline-none focus:bg-white focus:border-studio-blue transition-colors">
                                 </div>
                             </div>
 
-                            <!-- Preferred System -->
                             <div>
                                 <label for="system" class="block text-xs font-semibold uppercase tracking-wider text-studio-ink mb-2">
-                                    Gewünschtes System oder Bereich
+                                    Preferred Platform or Scope
                                 </label>
                                 <select id="system" name="system"
                                     class="w-full px-4 py-3 rounded-lg bg-studio-offwhite/60 border border-studio-border text-sm text-studio-ink focus:outline-none focus:bg-white focus:border-studio-blue transition-colors">
-                                    <option value="Noch offen / Beratung gewünscht">Noch offen, ich wünsche mir eine Empfehlung</option>
+                                    <option value="Open / Consultation requested">Not sure yet, I’d like a recommendation</option>
                                     <option value="WordPress">WordPress</option>
-                                    <option value="Individuell programmiert (Eigener Code)">Individuell programmiert (Eigener Code)</option>
-                                    <option value="Shopify / Online Shop / Auktionshaus">Shopify / Online Shop / Auktionshaus</option>
+                                    <option value="Custom Coded">Custom Coded</option>
+                                    <option value="Shopify / Online Shop / Auction House">Shopify / Online Shop / Auction House</option>
                                     <option value="Wix">Wix</option>
-                                    <option value="Kassensystem für Restaurant / Gastronomie">Kassensystem für Restaurant / Gastronomie</option>
-                                    <option value="Individuelle Software-Entwicklung">Individuelle Software-Entwicklung</option>
+                                    <option value="POS System for Restaurant / Hospitality">POS System for Restaurant / Hospitality</option>
+                                    <option value="Custom Software Development">Custom Software Development</option>
                                 </select>
                             </div>
 
-                            <!-- Desired Features Checkboxes -->
                             <div>
                                 <span class="block text-xs font-semibold uppercase tracking-wider text-studio-ink mb-2.5">
-                                    Gewünschte Leistungen & Funktionen (optional)
+                                    Desired Services & Features (optional)
                                 </span>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-studio-slate">
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors">
-                                        <input type="checkbox" name="funktionen" value="Kontakt- und Anfrageformulare" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Kontakt- & Anfrageformulare</span>
+                                        <input type="checkbox" name="funktionen" value="Contact & Inquiry Forms" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Contact & Inquiry Forms</span>
                                     </label>
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors">
-                                        <input type="checkbox" name="funktionen" value="Termin- und Buchungskalender" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Termin- & Buchungskalender</span>
+                                        <input type="checkbox" name="funktionen" value="Appointment & Booking Calendar" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Booking & Appointment Calendar</span>
                                     </label>
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors">
-                                        <input type="checkbox" name="funktionen" value="Online Shop / Auktionshaus" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Online Shop & Zahlungsfunktion</span>
+                                        <input type="checkbox" name="funktionen" value="Online Shop / Auction House" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Online Shop & Payments</span>
                                     </label>
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors">
-                                        <input type="checkbox" name="funktionen" value="Kassensystem für Restaurants" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Kassensystem für Restaurants</span>
+                                        <input type="checkbox" name="funktionen" value="Restaurant POS System" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Restaurant POS System</span>
                                     </label>
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors">
-                                        <input type="checkbox" name="funktionen" value="Individuelle Software-Entwicklung" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Software-Entwicklung nach Maß</span>
+                                        <input type="checkbox" name="funktionen" value="Custom Software Development" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Bespoke Software Development</span>
                                     </label>
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors">
-                                        <input type="checkbox" name="funktionen" value="Übersetzung / Mehrsprachigkeit" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Übersetzung & Mehrsprachigkeit</span>
+                                        <input type="checkbox" name="funktionen" value="Translation / Multilingual" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Translation & Multilingual Setup</span>
                                     </label>
                                     <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-studio-border bg-studio-offwhite/40 cursor-pointer hover:border-studio-blue/50 transition-colors sm:col-span-2">
-                                        <input type="checkbox" name="funktionen" value="Pflege & Betreuung (250 € / Monat für Shops & Auktionshäuser)" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
-                                        <span>Laufende Pflege, Änderungen & Updates (250 € / Monat für Shops & Auktionshäuser)</span>
+                                        <input type="checkbox" name="funktionen" value="Care & Maintenance (€250/month for Shops & Auction Houses)" class="custom-checkbox w-4 h-4 rounded border-studio-border text-studio-blue focus:ring-0">
+                                        <span>Ongoing Care, Changes & Updates (€250/month for Shops & Auction Houses)</span>
                                     </label>
                                 </div>
                             </div>
 
-                            <!-- Message -->
                             <div>
                                 <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-studio-ink mb-2">
-                                    Ihre Nachricht / Projektbeschreibung *
+                                    Your Message / Project Description *
                                 </label>
-                                <textarea id="message" name="nachricht" rows="4" required placeholder="Beschreiben Sie kurz Ihr Unternehmen, Ihren gewünschten Stil oder Ihre offenen Fragen..."
+                                <textarea id="message" name="nachricht" rows="4" required placeholder="Briefly describe your business, desired style, or any open questions..."
                                     class="w-full px-4 py-3 rounded-lg bg-studio-offwhite/60 border border-studio-border text-sm text-studio-ink placeholder-studio-muted/70 focus:outline-none focus:bg-white focus:border-studio-blue transition-colors"></textarea>
                             </div>
 
-                            <!-- Inline Validation / Submission Error Box -->
                             <div id="formError" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
-                                Bitte füllen Sie Ihren Namen, eine gültige E-Mail-Adresse und eine kurze Nachricht aus.
+                                Please enter your name, a valid email address, and a brief message.
                             </div>
 
-                            <!-- Submit Button -->
                             <button type="submit" id="submitBtn"
                                 class="w-full py-3.5 px-6 rounded-lg bg-studio-ink text-white text-sm font-medium tracking-wide hover:bg-studio-blue transition-colors cursor-pointer">
-                                Anfrage unverbindlich absenden
+                                Send Non-Binding Inquiry
                             </button>
                         </form>
 
-                        <!-- Confirmation Message (Shown after successful submission) -->
                         <div id="formSuccess" class="hidden py-8 text-center">
                             <div class="w-12 h-12 rounded-full bg-studio-blueLight text-studio-blue mx-auto flex items-center justify-center mb-4">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -920,13 +1072,13 @@
                                 </svg>
                             </div>
                             <h4 class="font-heading text-2xl font-medium text-studio-ink mb-2">
-                                Vielen Dank für Ihre Anfrage!
+                                Thank you for your inquiry!
                             </h4>
                             <p id="successSummary" class="text-sm text-studio-slate max-w-md mx-auto leading-relaxed mb-6">
-                                Ihre Nachricht ist erfolgreich eingegangen. Ich melde mich in Kürze persönlich bei Ihnen zurück.
+                                Your message has been received. I will get back to you personally shortly.
                             </p>
                             <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg border border-studio-border text-xs font-medium text-studio-ink hover:border-studio-ink transition-colors">
-                                Weitere Nachricht senden
+                                Send Another Message
                             </button>
                         </div>
                     </div>
@@ -941,7 +1093,6 @@
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-studio-border">
                 
-                <!-- Footer Logo -->
                 <div class="flex items-center gap-3">
                     <svg width="32" height="20" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="13" cy="12" r="9.5" stroke="#1A1A1A" stroke-width="1.6"/>
@@ -952,90 +1103,87 @@
                     </span>
                 </div>
 
-                <!-- Legal & Quick Links -->
                 <div class="flex flex-wrap items-center gap-6 text-xs text-studio-slate">
-                    <a href="#leistungen" class="hover:text-studio-ink transition-colors">Leistungen</a>
-                    <a href="#das-team" class="hover:text-studio-ink transition-colors">Das Team</a>
-                    <a href="#pakete" class="hover:text-studio-ink transition-colors">Pakete</a>
+                    <a href="#services" class="hover:text-studio-ink transition-colors">Services</a>
+                    <a href="#team" class="hover:text-studio-ink transition-colors">Team</a>
+                    <a href="#reviews" class="hover:text-studio-ink transition-colors">Reviews</a>
+                    <a href="#packages" class="hover:text-studio-ink transition-colors">Packages</a>
                     <button type="button" onclick="openLegalModal('impressum')" class="hover:text-studio-blue transition-colors cursor-pointer">
-                        Impressum
+                        Legal Notice
                     </button>
                     <button type="button" onclick="openLegalModal('datenschutz')" class="hover:text-studio-blue transition-colors cursor-pointer">
-                        Datenschutz
+                        Privacy Policy
                     </button>
                 </div>
             </div>
 
-            <!-- Bottom Invoice-Style Line -->
             <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-studio-muted">
-                <p>Twin Web Studio · Siyona Wongkongkaew · Ketziner Str. 100 · 14476 Potsdam</p>
-                <p>© <span id="currentYear"></span> Twin Web Studio. Alle Rechte vorbehalten.</p>
+                <p>Twin Web Studio · Siyona Wongkongkaew · Ketziner Str. 100 · 14476 Potsdam · Germany</p>
+                <p>© <span id="currentYear"></span> Twin Web Studio. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== SIMPLE BACK-TO-TOP ARROW BUTTON (BOTTOM RIGHT) ==================== -->
-    <button id="backToTop" type="button" aria-label="Nach oben scrollen"
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button id="backToTop" type="button" aria-label="Scroll to top"
         class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white border border-studio-border text-studio-ink shadow-md hover:border-studio-blue hover:text-studio-blue flex items-center justify-center cursor-pointer focus:outline-none">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
         </svg>
     </button>
 
-    <!-- ==================== LEGAL MODAL (IMPRESSUM / DATENSCHUTZ) ==================== -->
+    <!-- ==================== LEGAL MODAL ==================== -->
     <div id="legalModal" class="hidden fixed inset-0 z-50 bg-studio-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white border border-studio-border rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-xl relative">
             <div class="flex items-center justify-between pb-4 mb-5 border-b border-studio-border">
-                <h3 id="legalModalTitle" class="font-heading text-2xl font-medium text-studio-ink">Impressum</h3>
-                <button type="button" onclick="closeLegalModal()" class="p-2 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-subtle transition-colors" aria-label="Schließen">
+                <h3 id="legalModalTitle" class="font-heading text-2xl font-medium text-studio-ink">Legal Notice</h3>
+                <button type="button" onclick="closeLegalModal()" class="p-2 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-subtle transition-colors" aria-label="Close">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
             </div>
 
-            <!-- Impressum Content -->
             <div id="impressumContent" class="space-y-4 text-xs sm:text-sm text-studio-slate leading-relaxed">
-                <p class="font-semibold text-studio-ink">Angaben gemäß § 5 DDG</p>
+                <p class="font-semibold text-studio-ink">Information pursuant to § 5 DDG (German Digital Services Act)</p>
                 <p>
                     Twin Web Studio<br>
-                    Inhaberin: Siyona Wongkongkaew<br>
+                    Owner: Siyona Wongkongkaew<br>
                     Ketziner Str. 100<br>
-                    14476 Potsdam
+                    14476 Potsdam, Germany
                 </p>
-                <p class="font-semibold text-studio-ink pt-2">Kontakt</p>
+                <p class="font-semibold text-studio-ink pt-2">Contact</p>
                 <p>
-                    E-Mail: wongkongkaew.siyona@gmail.com
+                    Email: wongkongkaew.siyona@gmail.com
                 </p>
-                <p class="font-semibold text-studio-ink pt-2">Umsatzsteuer-Hinweis</p>
+                <p class="font-semibold text-studio-ink pt-2">VAT Notice</p>
                 <p>
-                    Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).
+                    Pursuant to § 19 UStG (German Small Business Regulation), no value-added tax (VAT) is charged.
                 </p>
-                <p class="font-semibold text-studio-ink pt-2">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</p>
+                <p class="font-semibold text-studio-ink pt-2">Person responsible for content pursuant to § 18 (2) MStV</p>
                 <p>
-                    Siyona Wongkongkaew, Ketziner Str. 100, 14476 Potsdam
+                    Siyona Wongkongkaew, Ketziner Str. 100, 14476 Potsdam, Germany
                 </p>
             </div>
 
-            <!-- Datenschutz Content -->
             <div id="datenschutzContent" class="hidden space-y-4 text-xs sm:text-sm text-studio-slate leading-relaxed">
-                <p class="font-semibold text-studio-ink">1. Datenschutz auf einen Blick</p>
+                <p class="font-semibold text-studio-ink">1. Privacy at a Glance</p>
                 <p>
-                    Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften (DSGVO) sowie dieser Datenschutzerklärung.
+                    Protecting your personal data is a top priority for us. We treat your personal data confidentially and in accordance with statutory data protection regulations (GDPR) and this privacy policy.
                 </p>
-                <p class="font-semibold text-studio-ink pt-2">2. Verantwortliche Stelle</p>
+                <p class="font-semibold text-studio-ink pt-2">2. Responsible Controller</p>
                 <p>
                     Twin Web Studio · Siyona Wongkongkaew<br>
-                    Ketziner Str. 100, 14476 Potsdam<br>
-                    E-Mail: wongkongkaew.siyona@gmail.com
+                    Ketziner Str. 100, 14476 Potsdam, Germany<br>
+                    Email: wongkongkaew.siyona@gmail.com
                 </p>
-                <p class="font-semibold text-studio-ink pt-2">3. Kontaktformular & E-Mail-Kontakt</p>
+                <p class="font-semibold text-studio-ink pt-2">3. Contact Form & Email Inquiries</p>
                 <p>
-                    Wenn Sie uns per Kontaktformular oder E-Mail Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Für den Versand des Kontaktformulars nutzen wir den Dienst Formspree. Diese Daten geben wir nicht ohne Ihre Einwilligung an unbeteiligte Dritte weiter.
+                    If you send us inquiries via the contact form or email, your details from the inquiry form—including the contact details you provide—will be stored by us for the purpose of processing the inquiry and in case of follow-up questions. We use Formspree to transmit contact form submissions. We do not share this data with third parties without your consent.
                 </p>
-                <p class="font-semibold text-studio-ink pt-2">4. Ihre Rechte</p>
+                <p class="font-semibold text-studio-ink pt-2">4. Your Rights</p>
                 <p>
-                    Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder Löschung dieser Daten.
+                    Under applicable legal provisions, you have the right at any time to free information about your stored personal data, its origin and recipient, and the purpose of data processing, as well as a right to rectification or erasure of this data.
                 </p>
             </div>
         </div>
@@ -1044,10 +1192,8 @@
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Set current year in footer
             document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-            // 2. Mobile Navigation Toggle
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const mobileMenu = document.getElementById('mobileMenu');
             const menuIconOpen = document.getElementById('menuIconOpen');
@@ -1078,7 +1224,6 @@
                 });
             });
 
-            // 3. Back-to-Top Arrow Button (Bottom Right)
             const backToTopBtn = document.getElementById('backToTop');
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 350) {
@@ -1094,19 +1239,79 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            // 4. Pre-fill message when clicking a Package button
+            // Reviews Slideshow
+            const reviewSlides = document.querySelectorAll('.review-slide');
+            const reviewDots = document.querySelectorAll('.review-dot');
+            const prevReviewBtn = document.getElementById('prevReviewBtn');
+            const nextReviewBtn = document.getElementById('nextReviewBtn');
+            const reviewCounter = document.getElementById('reviewCounter');
+            const sliderContainer = document.getElementById('reviewSliderContainer');
+            let currentSlideIndex = 0;
+
+            function showReviewSlide(index) {
+                const total = reviewSlides.length;
+                currentSlideIndex = (index + total) % total;
+
+                reviewSlides.forEach((slide, i) => {
+                    slide.classList.toggle('hidden', i !== currentSlideIndex);
+                });
+
+                reviewDots.forEach((dot, i) => {
+                    if (i === currentSlideIndex) {
+                        dot.classList.remove('w-2', 'bg-studio-border', 'hover:bg-studio-muted');
+                        dot.classList.add('w-7', 'bg-studio-blue');
+                    } else {
+                        dot.classList.remove('w-7', 'bg-studio-blue');
+                        dot.classList.add('w-2', 'bg-studio-border', 'hover:bg-studio-muted');
+                    }
+                });
+
+                if (reviewCounter) {
+                    reviewCounter.textContent = `0${currentSlideIndex + 1} / 0${total}`;
+                }
+            }
+
+            if (prevReviewBtn && nextReviewBtn) {
+                prevReviewBtn.addEventListener('click', () => showReviewSlide(currentSlideIndex - 1));
+                nextReviewBtn.addEventListener('click', () => showReviewSlide(currentSlideIndex + 1));
+            }
+
+            reviewDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const target = parseInt(dot.getAttribute('data-target'), 10);
+                    if (!isNaN(target)) showReviewSlide(target);
+                });
+            });
+
+            if (sliderContainer) {
+                let touchStartX = 0;
+                sliderContainer.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                sliderContainer.addEventListener('touchend', (e) => {
+                    const diffX = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(diffX) > 45) {
+                        if (diffX < 0) {
+                            showReviewSlide(currentSlideIndex + 1);
+                        } else {
+                            showReviewSlide(currentSlideIndex - 1);
+                        }
+                    }
+                }, { passive: true });
+            }
+
             const packageBtns = document.querySelectorAll('.package-select-btn');
             const messageInput = document.getElementById('message');
             packageBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const preset = btn.getAttribute('data-preset');
                     if (preset && messageInput) {
-                        messageInput.value = `Hallo Siyona, ich interessiere mich für den Bereich "${preset}". Gerne möchte ich ein individuelles Angebot anfragen.`;
+                        messageInput.value = `Hello Siyona, I am interested in "${preset}" and would love to request a tailored quote.`;
                     }
                 });
             });
 
-            // 5. Interactive Contact Form Validation & Formspree AJAX Submission
             const contactForm = document.getElementById('contactForm');
             const formError = document.getElementById('formError');
             const formSuccess = document.getElementById('formSuccess');
@@ -1123,7 +1328,7 @@
                 const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
                 if (!name || !emailValid || !message) {
-                    formError.textContent = 'Bitte füllen Sie Ihren Namen, eine gültige E-Mail-Adresse und eine kurze Nachricht aus.';
+                    formError.textContent = 'Please enter your name, a valid email address, and a brief message.';
                     formError.classList.remove('hidden');
                     return;
                 }
@@ -1131,7 +1336,7 @@
                 formError.classList.add('hidden');
                 const originalBtnText = submitBtn.textContent;
                 submitBtn.disabled = true;
-                submitBtn.textContent = 'Wird gesendet...';
+                submitBtn.textContent = 'Sending...';
 
                 try {
                     const formData = new FormData(contactForm);
@@ -1145,19 +1350,19 @@
 
                     if (response.ok) {
                         contactForm.classList.add('hidden');
-                        successSummary.textContent = `Vielen Dank, ${name}! Ihre unverbindliche Anfrage ist erfolgreich eingegangen. Ich melde mich in Kürze unter ${email} persönlich bei Ihnen zurück.`;
+                        successSummary.textContent = `Thank you, ${name}! Your non-binding inquiry has been received. I will get back to you personally at ${email} shortly.`;
                         formSuccess.classList.remove('hidden');
                     } else {
                         const data = await response.json().catch(() => ({}));
                         if (data && data.errors) {
                             formError.textContent = data.errors.map(err => err.message).join(', ');
                         } else {
-                            formError.textContent = 'Beim Senden ist ein Problem aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie direkt an wongkongkaew.siyona@gmail.com.';
+                            formError.textContent = 'Something went wrong while sending. Please try again or email wongkongkaew.siyona@gmail.com directly.';
                         }
                         formError.classList.remove('hidden');
                     }
                 } catch (error) {
-                    formError.textContent = 'Verbindungsfehler beim Senden. Bitte prüfen Sie Ihre Internetverbindung oder schreiben Sie direkt an wongkongkaew.siyona@gmail.com.';
+                    formError.textContent = 'Connection error while sending. Please check your internet connection or email wongkongkaew.siyona@gmail.com directly.';
                     formError.classList.remove('hidden');
                 } finally {
                     submitBtn.disabled = false;
@@ -1172,7 +1377,6 @@
             });
         });
 
-        // 6. Legal Modal Functions (Impressum & Datenschutz)
         const legalModal = document.getElementById('legalModal');
         const legalModalTitle = document.getElementById('legalModalTitle');
         const impressumContent = document.getElementById('impressumContent');
@@ -1180,11 +1384,11 @@
 
         function openLegalModal(type) {
             if (type === 'impressum') {
-                legalModalTitle.textContent = 'Impressum';
+                legalModalTitle.textContent = 'Legal Notice';
                 impressumContent.classList.remove('hidden');
                 datenschutzContent.classList.add('hidden');
             } else {
-                legalModalTitle.textContent = 'Datenschutzerklärung';
+                legalModalTitle.textContent = 'Privacy Policy';
                 datenschutzContent.classList.remove('hidden');
                 impressumContent.classList.add('hidden');
             }
@@ -1197,7 +1401,6 @@
             document.body.style.overflow = '';
         }
 
-        // Close modal when clicking outside content box or pressing Escape
         legalModal.addEventListener('click', (e) => {
             if (e.target === legalModal) {
                 closeLegalModal();
