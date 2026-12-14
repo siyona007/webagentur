@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Concepts & Mockups | Twin Web Studio</title>
+    <meta name="description" content="Selected website concepts and mockups by Twin Web Studio: Auction House, Medical Practice, Therapy, Café, Boutique Hotel, Airbnb, Restaurant, and Gym.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        wellness: {
+                            cream: '#FAF7F2',
+                            sand: '#F3ECE1',
+                            linen: '#FDFBF7',
+                            stone: '#E5DDD1',
+                            ink: '#262320',
+                            taupe: '#57514A',
+                            muted: '#827A71',
+                            teal: '#4D97A1',
+                            tealSoft: '#EBF3F4',
+                            terracotta: '#B8896B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #262320;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #backToTop {
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        #backToTop.hidden-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        #backToTop.visible-btn {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .custom-checkbox:checked {
+            background-color: #4D97A1;
+            border-color: #4D97A1;
+        }
+    </style>
+</head>
+<body class="bg-wellness-cream text-wellness-ink selection:bg-wellness-teal selection:text-white">
+
+    <!-- ==================== STICKY HEADER (ENGLISH) ==================== -->
+    <header id="top" class="sticky top-0 z-40 bg-wellness-cream/95 backdrop-blur-md border-b border-wellness-stone">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo (Back to English Homepage index.html) -->
+            <a href="index.html" class="flex items-center gap-3.5 group focus:outline-none" aria-label="Back to Twin Web Studio Homepage">
+                <svg width="38" height="24" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-300 group-hover:scale-105">
+                    <circle cx="13" cy="12" r="9.5" stroke="#262320" stroke-width="1.6"/>
+                    <circle cx="25" cy="12" r="9.5" stroke="#4D97A1" stroke-width="1.6"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="text-sm sm:text-[15px] font-semibold tracking-[0.18em] uppercase text-wellness-ink leading-none">
+                        Twin Web Studio
+                    </span>
+                    <span class="text-[10px] tracking-[0.12em] uppercase text-wellness-muted mt-1 hidden sm:block">
+                        Design · Development · Consulting
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium text-wellness-taupe">
+                <a href="index.html" class="hover:text-wellness-teal transition-colors">← Home</a>
+                <a href="#gallery" class="hover:text-wellness-teal transition-colors">Mockup Gallery</a>
+                <a href="index.html#packages" class="hover:text-wellness-teal transition-colors">Packages</a>
+
+                <!-- Language Switcher DE / EN -->
+                <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider border-l border-wellness-stone pl-5">
+                    <a href="../mockup.html" class="text-wellness-muted hover:text-wellness-teal transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
+                    <span class="text-wellness-stone">|</span>
+                    <span class="text-wellness-ink">EN</span>
+                </div>
+
+                <a href="#contact" class="ml-1 px-5 py-2.5 rounded-lg bg-wellness-ink text-wellness-linen text-[13px] font-medium tracking-wide hover:bg-wellness-teal transition-colors">
+                    Start Your Project
+                </a>
+            </nav>
+
+            <!-- Mobile Right Controls -->
+            <div class="flex items-center gap-3 md:hidden">
+                <div class="flex items-center gap-1.5 text-xs font-semibold tracking-wider">
+                    <a href="../mockup.html" class="text-wellness-muted hover:text-wellness-teal transition-colors" aria-label="Auf Deutsch wechseln">DE</a>
+                    <span class="text-wellness-stone">|</span>
+                    <span class="text-wellness-ink">EN</span>
+                </div>
+
+                <button id="mobileMenuBtn" type="button" class="p-2.5 rounded-lg text-wellness-ink hover:bg-wellness-sand transition-colors focus:outline-none" aria-label="Open menu" aria-expanded="false">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-wellness-cream border-b border-wellness-stone px-5 pt-3 pb-6 space-y-3">
+            <a href="index.html" class="mobile-nav-link block py-2.5 text-base font-medium text-wellness-ink border-b border-wellness-stone/70">← Back to Home</a>
+            <a href="#gallery" class="mobile-nav-link block py-2.5 text-base font-medium text-wellness-ink border-b border-wellness-stone/70">Mockup Gallery</a>
+            <a href="index.html#packages" class="mobile-nav-link block py-2.5 text-base font-medium text-wellness-ink border-b border-wellness-stone/70">Packages & Guidelines</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link block w-full text-center py-3 rounded-lg bg-wellness-ink text-wellness-linen text-sm font-medium hover:bg-wellness-teal transition-colors">
+                    Start Your Project
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO HEADER ==================== -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-wellness-stone bg-gradient-to-b from-wellness-linen to-wellness-cream">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 mb-5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-wellness-teal"></span>
+                    <span class="text-xs font-semibold tracking-[0.16em] uppercase text-wellness-teal">
+                        Design Archive & Inspiration
+                    </span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-wellness-ink leading-[1.08] tracking-tight mb-5">
+                    Spaces, brands, and <span class="italic font-medium text-wellness-teal">digital experiences.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-wellness-taupe leading-relaxed max-w-2xl">
+                    Every industry carries its own atmosphere. Take your time exploring eight curated website concepts and click any preview to open the live demo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8 MOCKUP PREVIEWS ==================== -->
+    <section id="gallery" class="py-16 sm:py-24 border-b border-wellness-stone">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 sm:gap-y-16">
+                
+                <!-- 01: Auction House -->
+                <a href="../auktionshaus.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Auction House Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">01</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Auction House
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Fine art, collectibles & catalog presentation</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 02: Medical Practice -->
+                <a href="../arztpraxis.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Medical Practice Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">02</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Medical Practice
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Trustworthy patient guidance & online appointment booking</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 03: Therapy & Practice Space -->
+                <a href="../therapie.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Therapy Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">03</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Therapy & Counseling
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Calm aesthetics, initial consultation & clear orientation</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 04: Café & Roastery -->
+                <a href="../cafe.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Café Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">04</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Café & Roastery
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Warm visual storytelling, daily menu & location info</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 05: Boutique Hotel -->
+                <a href="../hotel.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Boutique Hotel Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">05</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Boutique Hotel
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Room showcase, spa retreat & direct booking</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 06: Airbnb & Holiday Apartment -->
+                <a href="../airbnb.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Airbnb & Holiday Apartment Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">06</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Airbnb & Holiday Stay
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Personal host showcase with availability calendar</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 07: Restaurant & Dining -->
+                <a href="../restaurant.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Restaurant Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">07</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Restaurant & Fine Dining
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Menu presentation, table reservations & evening ambiance</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 08: Gym & Boutique Studio -->
+                <a href="../gym.html" class="group block focus:outline-none">
+                    <div class="relative overflow-hidden rounded-2xl border border-wellness-stone bg-wellness-sand aspect-[16/10] shadow-xs">
+                        <img 
+                            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" 
+                            alt="Gym & Fitness Studio Website Mockup" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        >
+                        <div class="absolute inset-0 bg-wellness-ink/0 group-hover:bg-wellness-ink/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="pt-4 pb-3 border-b border-wellness-stone flex items-baseline justify-between gap-4">
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-xs font-semibold tracking-widest text-wellness-teal">08</span>
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-wellness-ink group-hover:text-wellness-teal transition-colors">
+                                    Gym & Boutique Studio
+                                </h2>
+                                <p class="text-xs text-wellness-muted mt-0.5">Class schedule, memberships & trial session booking</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-wellness-taupe group-hover:text-wellness-teal group-hover:translate-x-1 transition-all shrink-0">
+                            View concept →
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & FORMSPREE FORM ==================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-wellness-sand/70">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-semibold tracking-[0.16em] uppercase text-wellness-teal mb-3">
+                            Your Own Project
+                        </p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-wellness-ink leading-tight mb-6">
+                            Inspired by our work? We’d love to build yours!
+                        </h2>
+                        <p class="text-base text-wellness-taupe leading-relaxed mb-8">
+                            Whether one of these styles speaks directly to you or you have a completely original vision in mind: we design and build your website individually, flexibly, and with personal guidance.
+                        </p>
+
+                        <div class="space-y-4 pt-6 border-t border-wellness-stone text-sm">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-wellness-muted mb-1">Your Contact</p>
+                                <p class="font-medium text-wellness-ink">Siyona Wongkongkaew · Twin Web Studio</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-wellness-muted mb-1">Direct Email</p>
+                                <a href="mailto:wongkongkaew.siyona@gmail.com" class="text-wellness-teal font-medium hover:underline break-all">
+                                    wongkongkaew.siyona@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-wellness-stone">
+                        <p class="font-serif text-lg italic text-wellness-ink mb-1">
+                            “We look forward to your ideas.”
+                        </p>
+                        <p class="text-xs text-wellness-taupe leading-relaxed">
+                            Send a non-binding inquiry—you will typically receive a personal reply within 24 hours.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-wellness-linen border border-wellness-stone rounded-2xl p-7 sm:p-10 shadow-sm">
+                        <h3 class="font-serif text-2xl font-semibold text-wellness-ink mb-1">
+                            Non-Binding Project Inquiry
+                        </h3>
+                        <p class="text-xs text-wellness-muted mb-7">
+                            Let me know which concept caught your eye or what you are planning for your business.
+                        </p>
+
+                        <form id="contactForm" action="https://formspree.io/f/xaeolddk" method="POST" class="space-y-5" novalidate>
+                            <input type="hidden" name="seite" value="Mockup Gallery EN (en/mockup.html)">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-wellness-ink mb-2">
+                                        Your Name *
+                                    </label>
+                                    <input type="text" id="name" name="name" required placeholder="Alex Morgan"
+                                        class="w-full px-4 py-3 rounded-lg bg-wellness-cream border border-wellness-stone text-sm text-wellness-ink placeholder-wellness-muted/70 focus:outline-none focus:bg-white focus:border-wellness-teal transition-colors">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-wellness-ink mb-2">
+                                        Email Address *
+                                    </label>
+                                    <input type="email" id="email" name="email" required placeholder="name@company.com"
+                                        class="w-full px-4 py-3 rounded-lg bg-wellness-cream border border-wellness-stone text-sm text-wellness-ink placeholder-wellness-muted/70 focus:outline-none focus:bg-white focus:border-wellness-teal transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inspiration" class="block text-xs font-semibold uppercase tracking-wider text-wellness-ink mb-2">
+                                    Which mockup inspired you most? (optional)
+                                </label>
+                                <select id="inspiration" name="inspiration"
+                                    class="w-full px-4 py-3 rounded-lg bg-wellness-cream border border-wellness-stone text-sm text-wellness-ink focus:outline-none focus:bg-white focus:border-wellness-teal transition-colors">
+                                    <option value="None specific / Own idea">None specific, I have my own idea</option>
+                                    <option value="01 – Auction House">01 · Auction House</option>
+                                    <option value="02 – Medical Practice">02 · Medical Practice</option>
+                                    <option value="03 – Therapy & Counseling">03 · Therapy & Counseling</option>
+                                    <option value="04 – Café & Roastery">04 · Café & Roastery</option>
+                                    <option value="05 – Boutique Hotel">05 · Boutique Hotel</option>
+                                    <option value="06 – Airbnb & Holiday Stay">06 · Airbnb & Holiday Stay</option>
+                                    <option value="07 – Restaurant & Fine Dining">07 · Restaurant & Fine Dining</option>
+                                    <option value="08 – Gym & Boutique Studio">08 · Gym & Boutique Studio</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-wellness-ink mb-2">
+                                    Your Message / Project Description *
+                                </label>
+                                <textarea id="message" name="nachricht" rows="4" required placeholder="Tell me briefly about your plans, desired features, or any open questions..."
+                                    class="w-full px-4 py-3 rounded-lg bg-wellness-cream border border-wellness-stone text-sm text-wellness-ink placeholder-wellness-muted/70 focus:outline-none focus:bg-white focus:border-wellness-teal transition-colors"></textarea>
+                            </div>
+
+                            <div id="formError" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                                Please enter your name, a valid email address, and a brief message.
+                            </div>
+
+                            <button type="submit" id="submitBtn"
+                                class="w-full py-3.5 px-6 rounded-lg bg-wellness-ink text-wellness-linen text-sm font-medium tracking-wide hover:bg-wellness-teal transition-colors cursor-pointer">
+                                Send Non-Binding Inquiry
+                            </button>
+                        </form>
+
+                        <div id="formSuccess" class="hidden py-8 text-center">
+                            <div class="w-12 h-12 rounded-full bg-wellness-tealSoft text-wellness-teal mx-auto flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl font-semibold text-wellness-ink mb-2">
+                                Thank you for your inquiry!
+                            </h4>
+                            <p id="successSummary" class="text-sm text-wellness-taupe max-w-md mx-auto leading-relaxed mb-6">
+                                Your message has been received. I will get back to you personally shortly.
+                            </p>
+                            <button type="button" id="resetFormBtn" class="px-5 py-2.5 rounded-lg border border-wellness-stone text-xs font-medium text-wellness-ink hover:border-wellness-ink transition-colors">
+                                Send Another Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-wellness-cream border-t border-wellness-stone py-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-wellness-stone">
+                
+                <a href="index.html" class="flex items-center gap-3">
+                    <svg width="32" height="20" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13" cy="12" r="9.5" stroke="#262320" stroke-width="1.6"/>
+                        <circle cx="25" cy="12" r="9.5" stroke="#4D97A1" stroke-width="1.6"/>
+                    </svg>
+                    <span class="text-xs font-semibold tracking-[0.18em] uppercase text-wellness-ink">
+                        Twin Web Studio
+                    </span>
+                </a>
+
+                <div class="flex flex-wrap items-center gap-6 text-xs text-wellness-taupe">
+                    <a href="index.html" class="hover:text-wellness-ink transition-colors">Home</a>
+                    <a href="index.html#services" class="hover:text-wellness-ink transition-colors">Services</a>
+                    <a href="index.html#packages" class="hover:text-wellness-ink transition-colors">Packages</a>
+                    <button type="button" onclick="openLegalModal('impressum')" class="hover:text-wellness-teal transition-colors cursor-pointer">
+                        Legal Notice
+                    </button>
+                    <button type="button" onclick="openLegalModal('datenschutz')" class="hover:text-wellness-teal transition-colors cursor-pointer">
+                        Privacy Policy
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-wellness-muted">
+                <p>Twin Web Studio · Siyona Wongkongkaew · Ketziner Str. 100 · 14476 Potsdam · Germany</p>
+                <p>© <span id="currentYear"></span> Twin Web Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button id="backToTop" type="button" aria-label="Scroll to top"
+        class="hidden-btn fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-wellness-linen border border-wellness-stone text-wellness-ink shadow-md hover:border-wellness-teal hover:text-wellness-teal flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== LEGAL MODAL ==================== -->
+    <div id="legalModal" class="hidden fixed inset-0 z-50 bg-wellness-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-wellness-linen border border-wellness-stone rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-xl relative">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-wellness-stone">
+                <h3 id="legalModalTitle" class="font-serif text-2xl font-semibold text-wellness-ink">Legal Notice</h3>
+                <button type="button" onclick="closeLegalModal()" class="p-2 rounded-lg text-wellness-muted hover:text-wellness-ink hover:bg-wellness-sand transition-colors" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="impressumContent" class="space-y-4 text-xs sm:text-sm text-wellness-taupe leading-relaxed">
+                <p class="font-semibold text-wellness-ink">Information pursuant to § 5 DDG (German Digital Services Act)</p>
+                <p>
+                    Twin Web Studio<br>
+                    Owner: Siyona Wongkongkaew<br>
+                    Ketziner Str. 100<br>
+                    14476 Potsdam, Germany
+                </p>
+                <p class="font-semibold text-wellness-ink pt-2">Contact</p>
+                <p>
+                    Email: wongkongkaew.siyona@gmail.com
+                </p>
+                <p class="font-semibold text-wellness-ink pt-2">VAT Notice</p>
+                <p>
+                    Pursuant to § 19 UStG (German Small Business Regulation), no value-added tax (VAT) is charged.
+                </p>
+                <p class="font-semibold text-wellness-ink pt-2">Person responsible for content pursuant to § 18 (2) MStV</p>
+                <p>
+                    Siyona Wongkongkaew, Ketziner Str. 100, 14476 Potsdam, Germany
+                </p>
+            </div>
+
+            <div id="datenschutzContent" class="hidden space-y-4 text-xs sm:text-sm text-wellness-taupe leading-relaxed">
+                <p class="font-semibold text-wellness-ink">1. Privacy at a Glance</p>
+                <p>
+                    Protecting your personal data is a top priority for us. We treat your personal data confidentially and in accordance with statutory data protection regulations (GDPR) and this privacy policy.
+                </p>
+                <p class="font-semibold text-wellness-ink pt-2">2. Responsible Controller</p>
+                <p>
+                    Twin Web Studio · Siyona Wongkongkaew<br>
+                    Ketziner Str. 100, 14476 Potsdam, Germany<br>
+                    Email: wongkongkaew.siyona@gmail.com
+                </p>
+                <p class="font-semibold text-wellness-ink pt-2">3. Contact Form & Email Inquiries</p>
+                <p>
+                    If you send us inquiries via the contact form or email, your details from the inquiry form—including the contact details you provide—will be stored by us for the purpose of processing the inquiry and in case of follow-up questions. We use Formspree to transmit contact form submissions. We do not share this data with third parties without your consent.
+                </p>
+                <p class="font-semibold text-wellness-ink pt-2">4. Your Rights</p>
+                <p>
+                    Under applicable legal provisions, you have the right at any time to free information about your stored personal data, its origin and recipient, and the purpose of data processing, as well as a right to rectification or erasure of this data.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIconOpen.classList.add('hidden');
+                    menuIconClose.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden-btn');
+                    backToTopBtn.classList.add('visible-btn');
+                } else {
+                    backToTopBtn.classList.add('hidden-btn');
+                    backToTopBtn.classList.remove('visible-btn');
+                }
+            }, { passive: true });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            const contactForm = document.getElementById('contactForm');
+            const formError = document.getElementById('formError');
+            const formSuccess = document.getElementById('formSuccess');
+            const successSummary = document.getElementById('successSummary');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+                const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+                if (!name || !emailValid || !message) {
+                    formError.textContent = 'Please enter your name, a valid email address, and a brief message.';
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                formError.classList.add('hidden');
+                const originalBtnText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+
+                try {
+                    const formData = new FormData(contactForm);
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        contactForm.classList.add('hidden');
+                        successSummary.textContent = `Thank you, ${name}! Your non-binding inquiry has been received. I will get back to you personally at ${email} shortly.`;
+                        formSuccess.classList.remove('hidden');
+                    } else {
+                        const data = await response.json().catch(() => ({}));
+                        if (data && data.errors) {
+                            formError.textContent = data.errors.map(err => err.message).join(', ');
+                        } else {
+                            formError.textContent = 'Something went wrong while sending. Please try again or email wongkongkaew.siyona@gmail.com directly.';
+                        }
+                        formError.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    formError.textContent = 'Connection error while sending. Please check your internet connection or email wongkongkaew.siyona@gmail.com directly.';
+                    formError.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText;
+                }
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                contactForm.reset();
+                formSuccess.classList.add('hidden');
+                contactForm.classList.remove('hidden');
+            });
+        });
+
+        const legalModal = document.getElementById('legalModal');
+        const legalModalTitle = document.getElementById('legalModalTitle');
+        const impressumContent = document.getElementById('impressumContent');
+        const datenschutzContent = document.getElementById('datenschutzContent');
+
+        function openLegalModal(type) {
+            if (type === 'impressum') {
+                legalModalTitle.textContent = 'Legal Notice';
+                impressumContent.classList.remove('hidden');
+                datenschutzContent.classList.add('hidden');
+            } else {
+                legalModalTitle.textContent = 'Privacy Policy';
+                datenschutzContent.classList.remove('hidden');
+                impressumContent.classList.add('hidden');
+            }
+            legalModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegalModal() {
+            legalModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        legalModal.addEventListener('click', (e) => {
+            if (e.target === legalModal) {
+                closeLegalModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !legalModal.classList.contains('hidden')) {
+                closeLegalModal();
+            }
+        });
+    </script>
+</body>
+</html>
